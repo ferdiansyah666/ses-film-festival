@@ -312,7 +312,7 @@ Lengkapnya ada di `schema.sql` (MySQL 8, sudah diuji dimuat dan diuji kunci unik
 | 3 | Konfirmasi harga: Student Rp100.000 dan Parents Rp200.000 | Asumsi, perlu konfirmasi |
 | 4 | Nilai passkey (sama dengan portal SES) dan siapa yang mengisinya di sistem | Perlu dari SES |
 | 5 | Satu atau beberapa rekening/QRIS, siapa yang memegang akun admin | Terbuka |
-| 6 | Tanggal, venue, jumlah film, jadwal per studio | Terbuka |
+| 6 | Venue, jumlah film, jadwal per studio (tanggal sudah pasti: 8 Desember 2026) | Terbuka |
 | 7 | Showcase atau kompetisi (menentukan perlu voting/awards) | Terbuka |
 | 8 | Domain (usulan: subdomain domain sekolah, atau `sesfilmfest.com`) dan penyedia SMTP email | Terbuka |
 | 9 | Nama resmi dan logo sekolah, palet warna, font | Ditentukan user |

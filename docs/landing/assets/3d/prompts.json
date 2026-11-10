@@ -1,0 +1,214 @@
+{
+  "project": "SES Short Film Festival",
+  "brief": "docs/landing/brief-ilustrasi-3d.md",
+  "tool": "built-in image_gen.imagegen",
+  "character_lock": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.",
+  "export_note": "Native source files preserved unchanged under _sources/. Deliverable PNGs resampled with bicubic interpolation onto a 2048px-longest-edge canvas, with at least 5% transparent padding for cutouts. Export resolution is not native generated resolution.",
+  "assets": [
+    {
+      "name": "maskot-hero",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-fa934d4e-2e56-4ebb-bc1c-5adb8ec5b7f0.png",
+      "width": 1638,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: background-extraction. Edit attached hero mascot ONLY to clean its transparent cutout. Preserve EXACT pose, face, costume, colors, megaphone in right paw, blank clapperboard in left arm, tail, shoes and full-body proportions. Keep all visible cap and button complete. Remove every stray detached bright/white/yellow/magenta pixel, white edge halo, white fragments below shoes, leftover floor and background OUTSIDE the physical character and props. Character must have a clean continuous silhouette with fine short felt edge texture, and fully transparent alpha outside that silhouette and between limbs/props. No floating debris. No aura, glow, floor, cast shadow, white border or outline. Keep top-left lighting on surfaces, no bloom. Center full character in portrait 4:5 PNG, 10% empty transparent margin on all sides, desired 1638x2048. No added text, logo, letters or numbers. Do not change anatomy or add objects.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "maskot-hero-v2",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-e9742972-dd2f-4a9f-bbdb-efc231a0c493.png",
+      "width": 1638,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.\nInput reference is the approved base mascot identity; preserve exact face, eye shape, stripe patterns, cap, pocket arrangement, costume and materials. ONE alternate full-body hero, three-quarter view with a slightly more dynamic forward step. Anatomical right paw holds yellow-white-blue megaphone at shoulder height, left arm hugs completely BLANK clapperboard, just diagonal white stripes on hinged bar. Warm open-mouth smile showing only small friendly teeth. Exactly two arms/two legs/one tail. Full body from cap button to soles completely visible. Portrait 4:5, target 1638x2048. Zoom out so full silhouette occupies only 80% canvas, 10% empty transparent margin on ALL sides. No cropped cap or feet.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "kursi-sutradara",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-8c403f5c-3978-4c8a-b955-9aca82b09d90.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. ONE freestanding director's chair for SES school film festival landing page. Premium soft 3D clay-toy world, rounded chunky proportions. Warm honey-colored wooden folding frame with coherent physically correct crossed X side supports, four feet, two armrests, taut blank mustard-yellow #ecca44 canvas backrest and yellow seat; small rounded blue #3c70dd hinges. Single chair three-quarter front view, camera slightly above seat, elegant balanced silhouette. Soft studio light from top-left, gentle lavender-purple rim light from behind, smooth matte wood, canvas softly felt textured. Match palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Square 2048x2048 PNG with true transparent alpha background. Entire chair including four feet visible with 5 percent clear margin. No floor, no drop shadow, no background, no checkerboard, no white halo. NO text, letters, numbers, logo or watermark, backrest entirely blank. No character or additional props.",
+      "reference_images": []
+    },
+    {
+      "name": "kursi-sutradara-v2",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-a89a71b1-8c8e-46c6-9f5a-37458619f2e5.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. ONE freestanding director's chair for SES school film festival landing page. Premium soft 3D clay-toy world, rounded chunky proportions. Warm honey-colored wooden folding frame with coherent physically correct crossed X side supports, four feet, two armrests, taut blank mustard-yellow #ecca44 canvas backrest and yellow seat; small rounded blue #3c70dd hinges. Single chair three-quarter front view, camera slightly above seat, elegant balanced silhouette. Soft studio light from top-left, gentle lavender-purple rim light from behind, smooth matte wood, canvas softly felt textured. Match palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Square 2048x2048 PNG with true transparent alpha background. Entire chair including four feet visible with 5 percent clear margin. No floor, no drop shadow, no background, no checkerboard, no white halo. NO text, letters, numbers, logo or watermark, backrest entirely blank. No character or additional props.\nUse attached chair as design/material reference, keep same frame thickness, yellow upholstery, honey wood and blue hardware. Make a SECOND distinct three-quarter angle viewed from the opposite front corner. Chair remains physically coherent with four feet, two armrests, two crossed pairs of folding legs. Camera slightly farther back, chair fills just 80% of square canvas. Generous empty transparent padding, no floor shadow. Square 2048x2048.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-8c403f5c-3978-4c8a-b955-9aca82b09d90.png"
+      ]
+    },
+    {
+      "name": "maskot-tiket",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-1e05a2a3-e62c-476c-9830-610d8ce327ab.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.\nInput reference is the approved base mascot identity; preserve exact face, eye shape, blue stripe patterns, cap, pocket arrangement, costume and materials. ONE joyful full-body mascot holding ONE oversized yellow #ecca44 blank cinema ticket horizontally with both paws in front of lower chest. Ticket thick softly rounded card with semicircular cutouts on left/right edges, perforation dots allowed, absolutely no printing, no letters or digits. Eyes visible, happy smile. No megaphone or clapperboard. Full tail and shoes visible. Square 2048x2048, zoom out so entire subject occupies 80% of canvas and 10% empty transparent margin on all sides.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "maskot-kamera",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-485f5a0f-2477-441d-8b36-b7d86fe4761e.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.\nInput reference is the approved base mascot identity; preserve exact face, eye shape, blue stripe patterns, cap, pocket arrangement, costume and materials. ONE waist-up mascot filmmaking pose holding a chunky classic twin-reel movie camera #142d87 and #3c70dd with yellow controls. Camera supported naturally by right shoulder and both paws: one under camera body, other gripping side handle; lens pointed slightly toward viewer left. Both eyes and full face remain visible beside the camera. Exactly two arms, natural hands; no extra paws. Show entire cap, ears, camera and torso through waist, intentional waist-up portrait. No megaphone, ticket or clapperboard. Square 2048x2048; generous 10% transparent padding around entire combined silhouette. Blank surfaces, no text.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-megafon",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-67129aee-6c23-4c6f-88a1-a159f8e87d0c.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. One freestanding cinema prop, SES Short Film Festival soft 3D clay-toy world. Attached mascot is MATERIAL, LIGHTING and COLOR REFERENCE ONLY; DO NOT include any character, clothing, paws or body parts. Rounded chunky sculpted forms, premium smooth matte-glossy plastic with subtle surface texture. Palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Three-quarter view, camera slightly above object, soft studio light from upper left, subtle purple rim light behind, gentle self-shading. Genuine transparent alpha background, no floor, no cast/drop shadow, no background, no checkerboard. Square 2048x2048 PNG; complete silhouette occupies 80% canvas, 10% empty transparent margin all sides. Absolutely no text, letters, numbers, logos or watermarks. Single isolated object only.\nONE handheld megaphone matching reference: flared white cone, thick yellow #ecca44 rim, blue #3c70dd rear body with yellow band, blue handle. Cone facing up-left, handle visible.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-clapperboard",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-130570ac-a9e1-4b84-8f70-0966f12be08b.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. One freestanding cinema prop, SES Short Film Festival soft 3D clay-toy world. Attached mascot is MATERIAL, LIGHTING and COLOR REFERENCE ONLY; DO NOT include any character, clothing, paws or body parts. Rounded chunky sculpted forms, premium smooth matte-glossy plastic with subtle surface texture. Palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Three-quarter view, camera slightly above object, soft studio light from upper left, subtle purple rim light behind, gentle self-shading. Genuine transparent alpha background, no floor, no cast/drop shadow, no background, no checkerboard. Square 2048x2048 PNG; complete silhouette occupies 80% canvas, 10% empty transparent margin all sides. Absolutely no text, letters, numbers, logos or watermarks. Single isolated object only.\nONE chunky film clapperboard, dark navy #241453 blank slate, hinged clapper open about 25 degrees, alternating ivory white and dark diagonal stripes ONLY on top bars, small round hinge. Slate body ENTIRELY BLANK with NO writing, rules or marks.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-reel",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-8b2afeca-7ace-4191-a1c4-b0e790763942.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. One freestanding cinema prop, SES Short Film Festival soft 3D clay-toy world. Attached mascot is MATERIAL, LIGHTING and COLOR REFERENCE ONLY; DO NOT include any character, clothing, paws or body parts. Rounded chunky sculpted forms, premium smooth matte-glossy plastic with subtle surface texture. Palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Three-quarter view, camera slightly above object, soft studio light from upper left, subtle purple rim light behind, gentle self-shading. Genuine transparent alpha background, no floor, no cast/drop shadow, no background, no checkerboard. Square 2048x2048 PNG; complete silhouette occupies 80% canvas, 10% empty transparent margin all sides. Absolutely no text, letters, numbers, logos or watermarks. Single isolated object only.\nONE classic circular movie-film reel in lavender #a786dd and rich blue #3c70dd with five evenly spaced circular holes and central hub, yellow #ecca44 axle detail, short curling dark purple film leader with square sprocket perforations. No canister or extra reels.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-popcorn",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-80a57df3-4aad-4fd8-848a-ef9db9eae9f2.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "undefinedONE plump round cinema popcorn bucket with vertical alternating yellow #ecca44 and pink #eb59a4 stripes, blue #3c70dd thick rounded base and rim. Filled with fluffy creamy white popcorn kernels with buttery yellow highlights; no kernels floating outside, no face. Blank bucket.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-tiket",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-99bfe734-0204-4dcc-8916-98646750f6f4.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. One freestanding cinema prop, SES Short Film Festival soft 3D clay-toy world. Attached mascot is MATERIAL, LIGHTING and COLOR REFERENCE ONLY; DO NOT include any character, clothing, paws or body parts. Rounded chunky sculpted forms, premium smooth matte-glossy plastic with subtle surface texture. Palette #241453 #6f31ac #9e46e8 #a786dd #ecca44 #eb59a4 #3c70dd #142d87 #f5f5f5. Three-quarter view, camera slightly above object, soft studio light from upper left, subtle purple rim light behind, gentle self-shading. Genuine transparent alpha background, no floor, no cast/drop shadow, no background, no checkerboard. Square 2048x2048 PNG; complete silhouette occupies 80% canvas, 10% empty transparent margin all sides. Absolutely no text, letters, numbers, logos or watermarks. Single isolated object only.\n\nONE SINGLE OBJECT ONLY: an isolated blank yellow #ecca44 cinema admission ticket, a thick rounded rectangular card, semicircular notches centered at short edges, two lines of small perforation holes near ends, smooth unprinted face, tilted diagonally in a three-quarter view showing thickness. Entire ticket floating alone at center. The ticket must be the ONLY visible subject. NO mascot, NO tiger, NO animals, NO humans, NO body parts, NO other props. Generous 10% transparent margin. Truly transparent background, no drop shadow. Soft top-left light and faint purple rim, 3D clay soft plastic. 2048 square.",
+      "reference_images": []
+    },
+    {
+      "name": "prop-kacamata3d",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-a12b2387-8ea7-4794-b562-4eb67d9850ee.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "A single isolated pair of 3D cinema glasses, chunky rounded DARK NAVY BLUE #142d87 molded plastic frame and arms, mustard yellow #ecca44 ear tips, translucent candy pink #eb59a4 left lens and royal blue #3c70dd right lens. Three-quarter product view, both temples open, coherent bridge and hinges. Premium clay toy aesthetic, smooth matte plastic, soft top-left studio lighting, faint lavender surface highlights. Square 2048x2048 PNG. Fully transparent alpha background, clean smooth edges and fully transparent spaces between the arms. No white parts, no gray parts, no glow, no halo, no aura, no shadow, no floor. One pair of glasses only, no tiger, no person, no text, no lettering, no logo, no watermark. Frame and lenses centered within middle 80 percent of canvas.",
+      "reference_images": []
+    },
+    {
+      "name": "prop-kamera",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-432d1ba9-2e97-452f-b3ce-9afe9c94e6f8.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "undefinedONE classic twin-reel movie camera, exactly two circular reels mounted on top of a single chunky dark navy #142d87 camera body with royal blue #3c70dd side panels, short cylindrical lens with lavender glass, yellow #ecca44 knobs and rear grip. No tripod. Compact rounded toy geometry, physically coherent connected parts. Three-quarter front view, lens pointing left.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "prop-bintang",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-1bf3730b-d89e-4fcd-b1d8-7a5ef48d0e9a.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Generate a BRAND NEW image, not an edit of any prior mascot image. ONE SINGLE OBJECT ONLY: a four-point sparkle star, long upper and lower point and two shorter side points, mustard yellow #ecca44. A soft inflated clay toy star with rounded tips, smooth subtly textured matte-glossy plastic, gentle three-quarter tilt showing soft thickness. Soft upper-left studio light and faint lavender-purple rim light behind. This star is the ONLY subject in the image, isolated centrally with 10% empty transparent padding on all sides. Genuine transparent alpha background. NO mascot, NO tiger, NO animal, NO human, NO face, NO hands, NO body parts, NO other props, NO letters, NO digits, NO text, NO logos, NO watermark, NO floor, NO drop shadow. Square 2048x2048 PNG.",
+      "reference_images": []
+    },
+    {
+      "name": "prop-bintang-pink",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-249aea0f-e104-4398-89ce-32c4a9098a33.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Generate a BRAND NEW image, not an edit of any prior mascot image. ONE SINGLE OBJECT ONLY: a five-point small decorative star, candy pink #eb59a4. A soft inflated clay toy star with rounded tips, smooth subtly textured matte-glossy plastic, gentle three-quarter tilt showing soft thickness. Soft upper-left studio light and faint lavender-purple rim light behind. This star is the ONLY subject in the image, isolated centrally with 10% empty transparent padding on all sides. Genuine transparent alpha background. NO mascot, NO tiger, NO animal, NO human, NO face, NO hands, NO body parts, NO other props, NO letters, NO digits, NO text, NO logos, NO watermark, NO floor, NO drop shadow. Square 2048x2048 PNG.",
+      "reference_images": []
+    },
+    {
+      "name": "maskot-faq",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-d83b6a99-73c2-48ec-bbe6-db5a28220cc9.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: background-extraction. Edit attached mascot. Keep EXACT same pink tiger with blue stripes, friendly tilted head and crossed arms, yellow cap, white shirt, navy utility vest, yellow tabs, pink trousers, white-yellow sneakers, single curved tail. Keep the existing face, proportions, full-body pose and colors. REMOVE ALL white gray purple pink aura, haze, glow, background, floor and shadows from outside the physical silhouette, including between limbs and tail. Outside character silhouette must be genuinely fully transparent alpha, crisp clean edges without white halo. Preserve fine fur edge details, light restricted to character surfaces. NO glow, NO bloom, NO clouds or extra objects. No text/logo/watermark. Square 2048x2048 PNG, complete silhouette with 10% transparent margin.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-ee6b8af5-5257-4983-aa3d-f61b936dd7e9.png"
+      ]
+    },
+    {
+      "name": "maskot-footer",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-c1f323a8-c30c-4c59-b84b-41b42ca500d0.png",
+      "width": 2048,
+      "height": 2048,
+      "transparent": true,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.\nInput reference is the approved mascot identity; keep face, eye shape, blue stripe patterns, cap, pocket arrangement, costume and materials exactly consistent. ONE friendly smiling waist-up mascot waving goodbye with anatomical right paw (viewer left) raised beside head. Exactly four clear rounded digits on waving paw: three fingers and one opposing thumb, no extra fingers. Other arm relaxed by torso, hand visible at waist. Entire cap ears raised paw and torso visible. No props. Three-quarter view, warm joyful expression. Square 2048x2048, central 80% silhouette and generous transparent padding.",
+      "reference_images": [
+        "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-3fc9d383-7734-4628-91e3-394461715dad.png"
+      ]
+    },
+    {
+      "name": "latar-filmstrip",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a1c3ce-0290-72e3-93eb-281d4d64865e\\exec-9a5a2841-b12b-44ed-8b47-6c9df0105e1d.png",
+      "width": 2048,
+      "height": 1152,
+      "transparent": false,
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. SES Short Film Festival decorative background ONLY. Wide 16:9 2048x1152 opaque PNG. Premium soft 3D clay-toy aesthetic with rounded chunky forms, soft top-left studio light and subtle lavender rim light. Background smooth deep midnight purple #241453 on upper left blending toward vivid purple #9e46e8 on lower right. ONE gently curving semi-transparent lavender-purple movie film ribbon sweeps from left lower third to right middle in a broad flowing S-curve, physically coherent rectangular frames and tiny square sprocket holes. Pink #eb59a4 / lavender #a786dd soft rounded cloud forms along bottom edge only, leaving broad calm purple negative space across upper half for webpage typography. No character, no chair, no camera, no additional props. No text, letters, numbers, logos, watermark or stars.",
+      "reference_images": []
+    }
+  ],
+  "hero_base_prompt": "Use case: stylized-concept. SES Short Film Festival landing illustration. Soft 3D clay / premium felt toy, rounded chunky forms, short dense velvety pink felt fur #eb59a4, blue stripes #3c70dd, warm cream-white muzzle and chest #f5f5f5; friendly confident anthropomorphic Tiger Director. Match the supplied original poster mascot identity: broad rounded tiger face, two round ears, cream inner ears, two cream cheek pads, small charcoal triangular nose, golden-brown eyes with large dark pupils, thick blue eyebrow/forehead stripes, blue cheek and arm markings. Yellow baseball cap #ecca44 with curved forward brim, white short sleeve t-shirt, dark royal/navy blue utility vest #142d87 with blue padded pockets and yellow pocket flaps/tabs, pink blue-striped trousers, white-yellow chunky sneakers. Single long pink tail with blue bands. Consistent proportions: large head, compact torso, two arms, two legs, two rounded tiger paws with four digits each including opposing thumb, exactly one tail. Props smooth matte-glossy molded plastic, all edges rounded. Soft top-left studio illumination, gentle lavender-purple rear rim light, subtle self-shading. Palette accents #241453 #6f31ac #9e46e8 #a786dd. Genuine transparent alpha background, no floor, no backdrop, no drop shadow, no baked checkerboard, clean antialiased edges without white halo. No text, letters, numbers, logos or watermark anywhere, props totally unlettered. Entire silhouette visible with 5% clear margin.\nGenerate ONE hero mascot, full body in three-quarter stance. Input image is a character identity/color/costume reference ONLY, redraw as softer chunky clay/felt toy, omit all poster typography and background. Character's anatomical RIGHT paw (viewer left) holds yellow-white-blue megaphone beside shoulder angled upward away from face. Character's LEFT arm (viewer right) hugs a blank dark clapperboard with white diagonal stripes ONLY on hinged top bar; bottom slate completely blank. Stable lively feet, warm confident closed-mouth smile, tail curves beside legs, props do not hide face. Portrait 4:5 canvas exactly 1638 x 2048 pixels, maximum available resolution."
+}
