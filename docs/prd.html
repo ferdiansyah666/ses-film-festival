@@ -24,11 +24,11 @@ li{margin:3px 0}
 <tbody>
 <tr>
 <td>Versi</td>
-<td>0.2 (draft)</td>
+<td>0.3 (draft)</td>
 </tr>
 <tr>
 <td>Tanggal</td>
-<td>9 November 2026</td>
+<td>10 November 2026</td>
 </tr>
 <tr>
 <td>Sumber brief</td>
@@ -45,36 +45,41 @@ li{margin:3px 0}
 </tbody>
 </table>
 <h2>1. Ringkasan</h2>
-<p>Website resmi SES Short Film Festival (tema <em>A New Lens</em>, tagline <em>New Voices. Different Perspectives.</em>). Terdiri dari landing page informasi festival dan sistem tiket berbayar. Pembayaran memakai transfer manual dan diverifikasi admin, tanpa payment gateway atau layanan pihak ketiga. Festival memutar film karya siswa di 2 studio bioskop.</p>
-<p>Ada 2 jenis tiket:</p>
+<p>Website resmi SES Short Film Festival (tema <em>A New Lens</em>, tagline <em>New Voices. Different Perspectives.</em>). Terdiri dari landing page informasi festival dan sistem tiket berbayar. Festival memutar film karya siswa di 2 studio bioskop (XXI) dalam <strong>satu hari</strong>.</p>
+<p>Acara ini <strong>khusus komunitas SES</strong> (siswa dan orang tua). Pembelian tiket dikunci dengan <strong>passkey</strong> yang sama dengan portal SES. Pembayaran memakai transfer manual dan diverifikasi admin, tanpa payment gateway atau layanan pihak ketiga.</p>
+<p>Tiket berlaku <strong>satu festival penuh</strong> (tidak ada pilihan film atau jam). Pembeli memilih <strong>studio dan kursi</strong> pada denah seperti di bioskop XXI.</p>
 <table>
 <thead>
 <tr>
 <th>Jenis</th>
+<th>Harga</th>
 <th>Pembeli</th>
 <th>Syarat</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Siswa SES</td>
+<td>Student</td>
+<td>Rp100.000 per kursi</td>
 <td>Siswa SES untuk dirinya sendiri</td>
-<td>Wajib isi NIS (dan kelas). Dicocokkan saat check-in dengan kartu pelajar</td>
+<td>NISN sendiri. Maksimal 1 tiket per NISN untuk seluruh festival</td>
 </tr>
 <tr>
-<td>Umum</td>
-<td>Orang tua, tamu, masyarakat umum</td>
-<td>Tanpa NIS</td>
+<td>Parents</td>
+<td>Rp200.000 per kursi</td>
+<td>Orang tua siswa SES</td>
+<td>Nama anak dan kelas anak (tanpa NISN). Jumlah kursi per order tidak dibatasi</td>
 </tr>
 </tbody>
 </table>
+<p>Harga di atas adalah asumsi (angka "100" dan "200" dibaca ribu rupiah) dan bisa diubah admin di menu Pengaturan.</p>
 <h2>2. Tujuan</h2>
 <ol>
 <li>Memberi informasi festival (film, filmmaker, jadwal, juri, akses) dalam satu tempat.</li>
-<li>Menjual tiket secara online tanpa payment gateway, dengan verifikasi manual oleh admin.</li>
-<li>Menerbitkan tiket digital ber-QR dan memvalidasinya saat check-in hari-H.</li>
-<li>Menjaga kuota sesi tidak oversold.</li>
-<li>Memastikan tiket Siswa SES benar-benar dipakai oleh siswa yang bersangkutan.</li>
+<li>Menjual tiket secara online hanya untuk komunitas SES, tanpa payment gateway, dengan verifikasi manual oleh admin.</li>
+<li>Memberi pembeli pilihan studio dan kursi, tanpa kursi ganda.</li>
+<li>Menerbitkan tiket digital ber-QR, mengirimnya lewat email, dan memvalidasinya saat check-in.</li>
+<li>Memastikan tiket Student benar-benar dipakai oleh siswa yang bersangkutan.</li>
 </ol>
 <p>Di luar scope: payment gateway, materi cetak (lanyard, signage, poster), materi layar bioskop, desain brand identity (dikerjakan terpisah).</p>
 <h2>3. Pengguna (aktor)</h2>
@@ -87,12 +92,12 @@ li{margin:3px 0}
 </thead>
 <tbody>
 <tr>
-<td>Pembeli (Siswa SES / Umum)</td>
-<td>Lihat info, beli tiket, bayar, terima tiket</td>
+<td>Pembeli (Student / Parents)</td>
+<td>Lihat info, masuk dengan passkey, pilih kursi, bayar, terima tiket</td>
 </tr>
 <tr>
 <td>Admin (satu akun/role untuk semua menu)</td>
-<td>Kelola film, filmmaker, juri, sesi, kuota, pengaturan, impor NIS, verifikasi pembayaran, input order offline, rekap pemasukan</td>
+<td>Kelola film, filmmaker, juri, jadwal tayang, studio dan denah kursi, pengaturan, impor NISN, verifikasi pembayaran, input order offline, rekap pemasukan</td>
 </tr>
 <tr>
 <td>Petugas Check-in (tanpa akun, akses lewat PIN scanner)</td>
@@ -115,16 +120,17 @@ li{margin:3px 0}
 </tr>
 <tr>
 <td><strong>Fase 2: Sistem tiket</strong></td>
-<td>Pembelian, upload bukti, verifikasi admin, tiket digital, check-in (5.2 sampai 5.5)</td>
+<td>Passkey, pilih kursi, pembelian, upload bukti, verifikasi admin, tiket digital, email, check-in (5.2 sampai 5.6)</td>
 </tr>
 <tr>
 <td><strong>Fase 3: Opsional</strong></td>
-<td>Voting, pemenang, sertifikat, arsip, WA otomatis (5.6)</td>
+<td>Voting, pemenang, sertifikat, arsip, WA otomatis (5.7)</td>
 </tr>
 </tbody>
 </table>
 <h2>5. Fitur</h2>
 <h3>5.1 Landing page (publik)</h3>
+<p>Landing page terbuka untuk umum karena fungsinya promosi. Yang dikunci hanya halaman beli tiket (5.2).</p>
 <table>
 <thead>
 <tr>
@@ -162,12 +168,12 @@ li{margin:3px 0}
 <tr>
 <td>6</td>
 <td>Jadwal</td>
-<td>Perbandingan Studio 1 dan Studio 2: film, waktu, durasi, Q&amp;A</td>
+<td>Perbandingan Studio 1 dan Studio 2: film, waktu, durasi, Q&amp;A (informasi saja)</td>
 </tr>
 <tr>
 <td>7</td>
 <td>Tiket</td>
-<td>Dua kartu: Siswa SES dan Umum, harga, CTA</td>
+<td>Dua kartu: Student dan Parents, harga, CTA menuju gerbang passkey</td>
 </tr>
 <tr>
 <td>8</td>
@@ -182,7 +188,7 @@ li{margin:3px 0}
 <tr>
 <td>10</td>
 <td>FAQ</td>
-<td>Cara beli, cara bayar, tiket siswa, dan lainnya</td>
+<td>Cara beli, cara bayar, tiket Student, passkey, dan lainnya</td>
 </tr>
 <tr>
 <td>11</td>
@@ -192,49 +198,64 @@ li{margin:3px 0}
 </tbody>
 </table>
 <p>Blok screening (usulan brief): Growing Up, Another Reality, The World Around Us. Mobile-first, bahasa Indonesia.</p>
-<h3>5.2 Pembelian tiket</h3>
+<h3>5.2 Gerbang passkey</h3>
 <ul>
-<li>Pilih sesi/studio dan jenis tiket (Siswa SES atau Umum), lalu jumlah.</li>
-<li>Satu order hanya satu jenis tiket (tidak dicampur), supaya harga dan NIS tidak ambigu.</li>
-<li>Data pembeli: nama, WA, email. Untuk Siswa SES ditambah NIS dan kelas.</li>
-<li>Validasi NIS saat submit (lihat bagian 7).</li>
-<li>Order dibuat berstatus <code>PENDING</code>, kuota ditahan, kode booking dibuat.</li>
+<li>Halaman beli tiket hanya terbuka setelah pembeli memasukkan <strong>passkey komunitas SES</strong>.</li>
+<li>Passkey satu kode bersama, nilainya sama dengan passkey portal SES. Admin mengisinya manual di Pengaturan (tidak ada sambungan otomatis ke sistem SES; jika SES mengganti kode, admin ikut menggantinya).</li>
+<li>Passkey disimpan ter-hash. Salah 5 kali mengunci percobaan dari IP tersebut selama 5 menit.</li>
+<li>Setelah benar, akses tersimpan di sesi browser. Jika admin mengganti passkey, semua sesi lama keluar dan diminta memasukkan passkey baru.</li>
+<li>Passkey hanya lapis pertama. Karena kodenya bersama dan bisa diteruskan, validasi NISN dan verifikasi admin tetap berjalan (bagian 7).</li>
+</ul>
+<h3>5.3 Pembelian tiket</h3>
+<p>Alur (mengikuti pola XXI: jumlah dulu, baru pilih kursi): passkey, pilih jenis tiket dan jumlah, pilih studio dan kursi, isi data, bayar.</p>
+<ul>
+<li>Jenis tiket: <strong>Student</strong> (1 kursi, NISN sendiri) atau <strong>Parents</strong> (satu atau lebih kursi, nama anak dan kelas anak, tanpa NISN).</li>
+<li><strong>Jumlah tiket</strong>: Student otomatis 1 (tidak bisa diubah). Parents mengisi jumlah (minimal 1).</li>
+<li>Pilih studio (Studio 1 atau Studio 2), lalu klik kursi di denah <strong>sebanyak jumlah tiket</strong>. Tombol lanjut aktif hanya jika jumlah kursi terpilih sama dengan jumlah tiket. Kursi yang sudah ditahan atau terjual ditandai dan tidak bisa dipilih. Ketersediaan diperbarui berkala.</li>
+<li>Satu order satu jenis tiket dan satu studio. Satu order Parents mewakili satu anak (keluarga dengan lebih dari satu anak membuat order terpisah).</li>
+<li>Data pembeli: nama, WA, email. Student ditambah NISN (dan kelas, opsional). Parents ditambah nama anak dan kelas anak (kelas opsional), tanpa NISN.</li>
+<li>Validasi NISN dan batas 1 tiket Student per NISN saat submit, hanya untuk Student (bagian 7). Order Parents langsung lanjut dan diperiksa admin saat verifikasi.</li>
+<li>Order dibuat berstatus <code>PENDING</code>, kursi <strong>ditahan</strong>, kode booking dibuat, tiket berstatus <code>HELD</code>.</li>
 <li>Nominal bayar memuat kode unik 3 digit untuk memudahkan pencocokan mutasi.</li>
-<li>Halaman instruksi bayar: rekening / QRIS statis sekolah, nominal, batas waktu.</li>
+<li>Halaman instruksi bayar: rekening / QRIS statis sekolah, nominal, batas waktu (default 6 jam, dapat diatur).</li>
+<li>Email instruksi bayar dikirim otomatis.</li>
 <li>Upload bukti transfer (batas ukuran dan tipe file).</li>
 <li>Halaman cek status order (kode booking + nomor WA).</li>
 </ul>
-<h3>5.3 Tiket digital</h3>
+<h3>5.4 Tiket digital</h3>
 <ul>
-<li>Terbit otomatis saat order <code>PAID</code>.</li>
-<li>Isi: nama penonton, jenis tiket, NIS (untuk Siswa), tanggal, sesi, studio, kode booking, QR.</li>
-<li>Diakses lewat halaman cek order dan dikirim ke email.</li>
+<li>Terbit saat order <code>PAID</code> (status tiket <code>HELD</code> menjadi <code>VALID</code>).</li>
+<li>Satu tiket per kursi. Isi: nama penonton, jenis tiket, NISN (Student), studio, kursi, kode booking, QR.</li>
+<li>Diakses lewat halaman cek order dan dikirim ke email pembeli (SMTP biasa, bukan layanan pihak ketiga berbayar).</li>
 <li>Satu QR unik per tiket (token acak).</li>
+<li>Email terkirim pada empat kejadian: order dibuat (instruksi bayar), <code>PAID</code> (tiket + QR), <code>REJECTED</code> (alasan), <code>EXPIRED</code>. Pengiriman lewat antrean agar halaman tidak melambat. Halaman status order tetap menjadi sumber utama jika email tidak sampai.</li>
 </ul>
-<h3>5.4 Panel admin</h3>
+<h3>5.5 Panel admin</h3>
 <ul>
-<li>Antrean verifikasi: preview bukti, data order (termasuk NIS), Approve atau Reject dengan alasan.</li>
-<li>Auto-expire order lewat batas waktu, kuota dilepas.</li>
-<li>CRUD film, filmmaker, juri, sesi/jadwal, kuota, harga per jenis tiket.</li>
+<li>Antrean verifikasi: preview bukti, data order (NISN untuk Student; nama dan kelas anak untuk Parents; kursi), Approve atau Reject dengan alasan.</li>
+<li>Auto-expire order lewat batas waktu, kursi dilepas.</li>
+<li>CRUD film, filmmaker, juri, jadwal tayang (informasi).</li>
+<li>Kelola studio dan denah kursi: jumlah baris dan kolom, lorong, kursi nonaktif.</li>
+<li>Pengaturan: harga Student dan Parents, rekening/QRIS, batas waktu bayar, passkey, PIN scanner. Mengganti passkey atau PIN otomatis mengeluarkan sesi lama.</li>
 <li>Daftar order dan peserta, filter status dan jenis tiket, export CSV.</li>
 <li>Rekap pemasukan.</li>
 <li>Input order manual (penjualan offline), langsung <code>PAID</code>.</li>
-<li>Impor daftar NIS siswa (opsional, menunggu keputusan).</li>
-<li>Satu role Admin untuk semua menu (tanpa pemisahan akun Konten / Keuangan).</li>
-<li>Pengaturan PIN scanner: admin mengisi dan mengganti PIN kapan saja; mengganti PIN otomatis mengeluarkan semua sesi scanner lama.</li>
+<li>Impor daftar NISN siswa (opsional, menunggu data dari SES).</li>
+<li>Satu role Admin untuk semua menu.</li>
 </ul>
-<h3>5.5 Check-in hari-H</h3>
+<h3>5.6 Check-in hari-H</h3>
 <ul>
 <li>Petugas tidak punya akun. Halaman scanner (alamat khusus, misalnya <code>/scan</code>) dibuka dengan <strong>PIN scanner</strong> yang dibagikan admin ke koordinator pintu.</li>
 <li>PIN hanya membuka halaman scan dan counter kehadiran, tidak bisa mengakses menu admin, data order, atau data pembeli.</li>
 <li>PIN disimpan ter-hash; salah PIN 5 kali mengunci percobaan selama 5 menit.</li>
-<li>Halaman scanner QR di kamera HP petugas, tanpa install aplikasi.</li>
-<li>Validasi: tiket ada, status <code>PAID</code>, belum dipakai, sesi sesuai.</li>
-<li>Layar hasil menampilkan nama, jenis tiket, dan NIS (untuk Siswa). Petugas mencocokkan dengan kartu pelajar.</li>
-<li>Tolak tiket ganda atau salah sesi dengan pesan jelas.</li>
-<li>Counter kehadiran per sesi.</li>
+<li>Scanner QR di kamera HP petugas, tanpa install aplikasi.</li>
+<li>Validasi: tiket ada, status <code>VALID</code>, belum dipakai.</li>
+<li>Layar hasil menampilkan nama, jenis tiket, studio, kursi, dan NISN (Student). Petugas mencocokkan dengan kartu pelajar dan mengarahkan ke studio dan kursi.</li>
+<li><strong>Boleh keluar-masuk</strong> di hari yang sama. Scan pertama menandai tiket <code>USED</code> dan mencatat waktu. Scan berikutnya tidak ditolak: layar menampilkan peringatan "sudah masuk pukul HH:MM" dan petugas yang memutuskan. Scan ulang tidak dihitung lagi di counter.</li>
+<li>Setiap scan dicatat di log (hasil: OK, DUPLICATE, NOT_FOUND, NOT_PAID).</li>
+<li>Counter kehadiran per studio dan gabungan.</li>
 </ul>
-<h3>5.6 Fase 3 (opsional)</h3>
+<h3>5.7 Fase 3 (opsional)</h3>
 <ul>
 <li>Voting Audience Choice (QR/link).</li>
 <li>Pengumuman pemenang dan sertifikat digital.</li>
@@ -256,9 +277,119 @@ li{margin:3px 0}
 <h3>6.6 Flowchart end-to-end</h3>
 <p><img alt="Flowchart alur tiket" src="diagrams/flowchart.png" /></p>
 <h3>6.7 Activity diagram detail per use case</h3>
-<p>17 diagram, satu per use case, ada di folder <code>activity-diagram-detail/</code> (file 01 sampai 17).</p>
-<h2>7. Validasi tiket Siswa SES</h2>
-<p>Tiket Siswa untuk siswa itu sendiri. Validasi berlapis:</p>
+<p>20 diagram, satu per use case, ada di folder <code>activity-diagram-detail/</code> (file 01 sampai 20).</p>
+<table>
+<thead>
+<tr>
+<th>UC</th>
+<th>Use case</th>
+<th>Aktor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Masukkan passkey</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Lihat info festival</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Pilih jenis dan jumlah tiket</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Pilih studio dan kursi</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Isi data pembeli (+ validasi NISN Student)</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Upload bukti transfer</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Cek status order</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Lihat dan unduh tiket digital</td>
+<td>Pembeli</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Kelola film dan filmmaker</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Kelola juri</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Kelola jadwal tayang</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Kelola studio dan denah kursi</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Kelola pengaturan (harga, rekening, passkey, PIN)</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Impor daftar NISN (opsional)</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Verifikasi pembayaran (+ terbitkan tiket)</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Input order offline</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Rekap order dan pemasukan</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Masukkan PIN scanner</td>
+<td>Petugas</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Scan QR tiket (+ validasi tiket)</td>
+<td>Petugas</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Lihat counter kehadiran</td>
+<td>Petugas</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Validasi pembeli (empat lapis)</h2>
 <table>
 <thead>
 <tr>
@@ -271,69 +402,222 @@ li{margin:3px 0}
 <tbody>
 <tr>
 <td>1</td>
-<td>Saat beli</td>
-<td>NIS dan nama dicocokkan dengan daftar siswa dari sekolah (opsional tanggal lahir agar tidak bisa memakai NIS teman)</td>
-<td>Menunggu daftar dari sekolah</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Saat verifikasi bayar</td>
-<td>Admin melihat NIS dan nama di antrean</td>
+<td>Sebelum beli</td>
+<td>Passkey komunitas SES (kode bersama, sama dengan portal SES)</td>
 <td>Wajib</td>
 </tr>
 <tr>
+<td>2</td>
+<td>Saat beli</td>
+<td><strong>Khusus Student</strong>: NISN dicocokkan dengan daftar siswa dari sekolah, maksimal 1 tiket aktif per NISN. Parents dilewati (tanpa NISN)</td>
+<td>Cek format wajib; cek daftar menunggu data SES</td>
+</tr>
+<tr>
 <td>3</td>
+<td>Saat verifikasi bayar</td>
+<td>Admin melihat NISN dan nama (Student), atau nama dan kelas anak (Parents), lalu mencocokkan dengan daftar siswa dari SES</td>
+<td>Wajib</td>
+</tr>
+<tr>
+<td>4</td>
 <td>Saat check-in</td>
-<td>Layar petugas menampilkan nama dan NIS, siswa menunjukkan kartu pelajar</td>
+<td>Layar petugas menampilkan nama dan NISN (Student) atau nama anak (Parents). Student menunjukkan kartu pelajar</td>
 <td>Wajib</td>
 </tr>
 </tbody>
 </table>
-<p>Jika daftar siswa belum ada, lapis 1 hanya memeriksa format NIS. Lapis 2 dan 3 tetap berjalan.</p>
+<p>Jika daftar NISN belum ada, lapis 2 hanya memeriksa format (10 digit angka) dan batas 1 tiket per NISN. Lapis 1, 3, dan 4 tetap berjalan. Begitu data diimpor, pencocokan nama dan NISN menyala otomatis.</p>
+<p><strong>Catatan risiko Parents:</strong> tanpa NISN, tiket Parents tidak bisa divalidasi otomatis. Penjagaannya ada di passkey (lapis 1) dan pemeriksaan admin atas nama dan kelas anak (lapis 3). Karena passkey adalah kode bersama, ketelitian admin saat verifikasi menjadi kunci.</p>
 <h2>8. Alur utama dan status</h2>
 <p>Status order: <code>PENDING</code> -&gt; <code>WAITING_VERIFY</code> -&gt; <code>PAID</code> | <code>REJECTED</code>. Order <code>PENDING</code> yang melewati batas waktu menjadi <code>EXPIRED</code>.
-Status tiket: <code>VALID</code> -&gt; <code>USED</code>.</p>
+Status tiket (per kursi): <code>HELD</code> -&gt; <code>VALID</code> -&gt; <code>USED</code>. Tiket <code>HELD</code> menjadi <code>RELEASED</code> saat order <code>REJECTED</code> atau <code>EXPIRED</code>.</p>
 <ol>
-<li>Pembeli memilih sesi dan jenis tiket, mengisi data, sistem memvalidasi (termasuk NIS).</li>
-<li>Sistem membuat order <code>PENDING</code>, menahan kuota, memberi kode booking dan kode unik.</li>
+<li>Pembeli memasukkan passkey, memilih jenis tiket dan jumlah, lalu studio dan kursi sebanyak jumlah itu, kemudian mengisi data. Sistem memvalidasi NISN (Student).</li>
+<li>Sistem membuat order <code>PENDING</code>, menahan kursi, memberi kode booking dan kode unik, mengirim email instruksi bayar.</li>
 <li>Pembeli transfer dan upload bukti, status <code>WAITING_VERIFY</code>.</li>
-<li>Admin mencocokkan dengan mutasi. Approve: <code>PAID</code> dan tiket terbit. Reject: <code>REJECTED</code> dan kuota dilepas.</li>
-<li>Hari-H petugas scan QR, tiket ditandai <code>USED</code>.</li>
+<li>Admin mencocokkan dengan mutasi. Approve: <code>PAID</code>, tiket <code>VALID</code> dan dikirim ke email. Reject: <code>REJECTED</code>, kursi dilepas.</li>
+<li>Hari-H petugas scan QR. Scan pertama menandai tiket <code>USED</code>.</li>
 </ol>
 <h2>9. Aturan bisnis</h2>
 <ul>
-<li>Kuota <strong>gabungan</strong> per sesi (Siswa dan Umum berbagi kuota yang sama). Penahanan dan pelepasan kuota atomik (transaksi DB).</li>
-<li>Order <code>PENDING</code> kedaluwarsa otomatis setelah batas waktu (usulan 24 jam).</li>
+<li>Satu tiket berlaku untuk seluruh festival (1 hari). Tidak ada pemilihan film atau jam.</li>
+<li>Kursi unik per studio. Penahanan dan pelepasan kursi atomik (transaksi DB) dan dijaga unique index di database.</li>
+<li>Satu NISN hanya boleh punya satu tiket Student aktif (<code>PENDING</code>, <code>WAITING_VERIFY</code>, atau <code>PAID</code>). Jika order <code>REJECTED</code> atau <code>EXPIRED</code>, NISN bebas lagi.</li>
+<li>Tiket Parents tidak memakai NISN; nama dan kelas anak diperiksa admin saat verifikasi.</li>
+<li>Tiket Student selalu 1 kursi per order. Tiket Parents tanpa batas jumlah (batas maksimum per order opsional di Pengaturan, default kosong).</li>
+<li>Jumlah kursi yang dipilih harus sama dengan jumlah tiket pada order (<code>qty</code>).</li>
+<li>Order <code>PENDING</code> kedaluwarsa otomatis setelah batas waktu (default <strong>6 jam</strong>, dapat diatur lewat <code>hold_hours</code>). Penahanan kursi memakai batas yang sama.</li>
 <li>Bukti bayar hanya bisa diunggah saat <code>PENDING</code>; boleh unggah ulang sebelum diverifikasi.</li>
 <li>Approve hanya sekali; tiket tidak boleh terbit ganda.</li>
 <li>Token QR acak, tidak berurutan.</li>
-<li>Tiket <code>USED</code> tidak bisa dipakai lagi.</li>
-<li>Satu order satu jenis tiket.</li>
-<li>Tiket Siswa wajib NIS; tiket Umum tidak.</li>
-<li>Harga ditentukan per jenis tiket (nilai belum ditetapkan).</li>
+<li>Scan pertama menandai tiket <code>USED</code>. Scan ulang memunculkan peringatan, tidak ditolak otomatis, dan tidak menambah counter.</li>
+<li>Satu order satu jenis tiket dan satu studio.</li>
+<li>Tanpa refund, kecuali acara dibatalkan. Penukaran kursi ditangani admin manual.</li>
+<li>Harga ditentukan per jenis tiket (sama untuk semua kursi dan studio).</li>
 <li>Data pribadi pembeli hanya terlihat oleh admin.</li>
 </ul>
-<h2>10. Model data (garis besar)</h2>
-<ul>
-<li><code>films</code>: judul, sinopsis, durasi, poster, blok.</li>
-<li><code>filmmakers</code>: nama, peran, foto, kalimat cerita; many-to-many ke film.</li>
-<li><code>jurors</code>: nama, jabatan, foto, bio.</li>
-<li><code>studios</code>: nama/nomor, kapasitas.</li>
-<li><code>sessions</code>: studio, waktu mulai/selesai, kuota gabungan, harga siswa, harga umum; relasi ke film.</li>
-<li><code>students</code> (opsional): NIS, nama, kelas, tanggal lahir; hasil impor dari sekolah.</li>
-<li><code>orders</code>: kode booking, jenis tiket, nama, NIS, kelas, WA, email, jumlah, total, kode unik, status, batas bayar, bukti, verifikator, alasan reject.</li>
-<li><code>tickets</code>: order, sesi, token QR, status (<code>VALID</code>/<code>USED</code>), waktu check-in, petugas.</li>
-<li><code>users</code>: akun admin (satu role, tanpa tabel role/permission).</li>
-<li><code>settings</code>: rekening/QRIS, tanggal event, batas waktu bayar, harga tiket, hash PIN scanner.</li>
-<li><code>scanner_attempts</code>: percobaan PIN salah (untuk pembatasan 5x / kunci 5 menit).</li>
-</ul>
+<h2>10. Model data</h2>
+<p>Lengkapnya ada di <code>schema.sql</code> (MySQL 8, sudah diuji dimuat dan diuji kunci uniknya). File itu dokumen desain, bukan migrasi Laravel; migrasi dibuat saat implementasi mengikuti struktur yang sama.</p>
+<h3>10.1 ERD: tiket, kursi, dan akses</h3>
+<p><img alt="ERD tiket" src="diagrams/erd-tiket.png" /></p>
+<h3>10.2 ERD: konten landing page</h3>
+<p><img alt="ERD konten" src="diagrams/erd-konten.png" /></p>
+<h3>10.3 Daftar tabel</h3>
+<table>
+<thead>
+<tr>
+<th>Tabel</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>Akun admin (satu role, tanpa tabel role/permission)</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Key-value: harga, batas bayar, rekening, tanggal, venue, hash passkey, hash PIN scanner, versi passkey dan PIN</td>
+</tr>
+<tr>
+<td><code>access_attempts</code></td>
+<td>Percobaan passkey dan PIN yang salah (pembatasan 5x, kunci 5 menit)</td>
+</tr>
+<tr>
+<td><code>studios</code></td>
+<td>Studio 1 dan Studio 2</td>
+</tr>
+<tr>
+<td><code>seats</code></td>
+<td>Kursi per studio (baris, nomor, posisi kolom untuk lorong, aktif/nonaktif)</td>
+</tr>
+<tr>
+<td><code>students</code></td>
+<td>Daftar NISN dari SES (opsional, hasil impor)</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>Order pembelian dan status pembayaran</td>
+</tr>
+<tr>
+<td><code>tickets</code></td>
+<td>Satu baris per kursi, dengan QR dan status tiket</td>
+</tr>
+<tr>
+<td><code>scan_logs</code></td>
+<td>Riwayat scan di pintu</td>
+</tr>
+<tr>
+<td><code>films</code>, <code>filmmakers</code>, <code>film_filmmaker</code>, <code>jurors</code></td>
+<td>Konten landing page</td>
+</tr>
+<tr>
+<td><code>screenings</code></td>
+<td>Jadwal tayang (informasi, tidak terkait penjualan tiket)</td>
+</tr>
+</tbody>
+</table>
+<h3>10.4 Kolom penting</h3>
+<p><strong><code>orders</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>booking_code</code></td>
+<td>Kode unik untuk cek status</td>
+</tr>
+<tr>
+<td><code>ticket_type</code></td>
+<td><code>STUDENT</code> atau <code>PARENTS</code></td>
+</tr>
+<tr>
+<td><code>nisn</code></td>
+<td>Student: NISN sendiri. Parents: kosong (NULL)</td>
+</tr>
+<tr>
+<td><code>student_name</code>, <code>class_name</code></td>
+<td>Student: nama sendiri. Parents: nama anak. Kelas (opsional) untuk keduanya</td>
+</tr>
+<tr>
+<td><code>qty</code>, <code>unit_price</code>, <code>unique_code</code>, <code>total_amount</code></td>
+<td>Jumlah kursi, harga satuan saat order, kode unik 3 digit, total yang harus ditransfer</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>PENDING</code>, <code>WAITING_VERIFY</code>, <code>PAID</code>, <code>REJECTED</code>, <code>EXPIRED</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>ONLINE</code> atau <code>OFFLINE</code> (order input admin)</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>Batas bayar</td>
+</tr>
+<tr>
+<td><code>proof_path</code>, <code>proof_uploaded_at</code></td>
+<td>Bukti transfer</td>
+</tr>
+<tr>
+<td><code>verified_by</code>, <code>verified_at</code>, <code>reject_reason</code></td>
+<td>Hasil verifikasi admin</td>
+</tr>
+<tr>
+<td><code>nisn_lock</code></td>
+<td>Unique, berisi NISN untuk order Student aktif, NULL jika tidak aktif</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>tickets</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_id</code>, <code>seat_id</code></td>
+<td>Order dan kursi yang dipegang</td>
+</tr>
+<tr>
+<td><code>qr_token</code></td>
+<td>Token acak unik untuk QR</td>
+</tr>
+<tr>
+<td><code>holder_name</code></td>
+<td>Nama di tiket</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>HELD</code>, <code>VALID</code>, <code>USED</code>, <code>RELEASED</code></td>
+</tr>
+<tr>
+<td><code>seat_lock</code></td>
+<td>Unique, berisi <code>seat_id</code> selama <code>HELD</code>/<code>VALID</code>/<code>USED</code>, NULL saat <code>RELEASED</code></td>
+</tr>
+<tr>
+<td><code>checked_in_at</code></td>
+<td>Waktu scan pertama</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dua kolom kunci</strong> (<code>tickets.seat_lock</code>, <code>orders.nisn_lock</code>) menjaga aturan bisnis langsung di database: satu kursi tidak bisa dobel dan satu NISN hanya punya satu tiket Student aktif, walau dua pembeli menekan tombol bersamaan. Saat dilepas, kolom diisi NULL.</p>
+<p><strong><code>seats</code></strong>: unique pada (<code>studio_id</code>, <code>row_label</code>, <code>seat_number</code>). <code>col_pos</code> menyimpan posisi kolom di denah sehingga celah angka menjadi lorong. Kursi yang ditahan atau terjual tidak boleh dinonaktifkan.</p>
 <h2>11. Kebutuhan non-fungsional</h2>
 <ul>
-<li>Mobile-first.</li>
-<li>Tahan lonjakan saat penjualan dibuka; cek kuota tanpa race condition.</li>
-<li>Keamanan: validasi upload, rate limit pada form order dan cek status, CSRF, hash password, HTTPS.</li>
+<li>Mobile-first, termasuk pemilih kursi (denah bisa digeser dan di-zoom).</li>
+<li>Tahan lonjakan saat penjualan dibuka; cek kursi tanpa race condition (transaksi + unique index).</li>
+<li>Keamanan: validasi upload, rate limit pada form order, cek status, passkey, dan PIN; CSRF, hash password, HTTPS.</li>
+<li>Email lewat antrean (queue) dengan SMTP biasa.</li>
 <li>Scanner cepat dan stabil di jaringan bioskop yang mungkin lemah.</li>
-<li>Aksesibilitas dasar: kontras, label form, ukuran tap target.</li>
+<li>Aksesibilitas dasar: kontras, label form, ukuran tap target, status kursi tidak hanya dibedakan warna.</li>
 <li>Identitas visual mengikuti brand guideline SES (palet, font, gaya: ditentukan terpisah).</li>
 </ul>
 <h2>12. Keputusan terbuka</h2>
@@ -348,57 +632,63 @@ Status tiket: <code>VALID</code> -&gt; <code>USED</code>.</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>Daftar NIS dari sekolah dan apakah memakai tanggal lahir</td>
-<td>Diajukan ke sekolah</td>
+<td>Daftar NISN dari sekolah, dan apakah SES memakai <strong>NISN</strong> (10 digit nasional) atau NIS internal</td>
+<td>Data menyusul; sementara diasumsikan NISN</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Batas tiket Siswa per NIS per sesi (usulan: 1, karena untuk diri sendiri)</td>
-<td>Diputuskan nanti</td>
+<td>Denah kursi dan kapasitas tiap studio (baris, kolom, lorong, kursi mati) dari XXI atau SES</td>
+<td>Perlu diminta</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Harga tiket Siswa dan Umum</td>
-<td>Belum ditentukan</td>
+<td>Konfirmasi harga: Student Rp100.000 dan Parents Rp200.000</td>
+<td>Asumsi, perlu konfirmasi</td>
 </tr>
 <tr>
 <td>4</td>
+<td>Nilai passkey (sama dengan portal SES) dan siapa yang mengisinya di sistem</td>
+<td>Perlu dari SES</td>
+</tr>
+<tr>
+<td>5</td>
 <td>Satu atau beberapa rekening/QRIS, siapa yang memegang akun admin</td>
 <td>Terbuka</td>
 </tr>
 <tr>
-<td>5</td>
-<td>Tanggal, venue, jumlah film, estimasi penonton, layout 2 studio</td>
-<td>Terbuka</td>
-</tr>
-<tr>
 <td>6</td>
-<td>Showcase atau kompetisi (menentukan perlu voting/awards)</td>
+<td>Tanggal, venue, jumlah film, jadwal per studio</td>
 <td>Terbuka</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Domain (usulan: subdomain domain sekolah, atau <code>sesfilmfest.com</code>)</td>
+<td>Showcase atau kompetisi (menentukan perlu voting/awards)</td>
 <td>Terbuka</td>
 </tr>
 <tr>
 <td>8</td>
+<td>Domain (usulan: subdomain domain sekolah, atau <code>sesfilmfest.com</code>) dan penyedia SMTP email</td>
+<td>Terbuka</td>
+</tr>
+<tr>
+<td>9</td>
 <td>Nama resmi dan logo sekolah, palet warna, font</td>
 <td>Ditentukan user</td>
 </tr>
 <tr>
-<td>9</td>
-<td>Pengiriman tiket (asumsi: web + email)</td>
-<td>Asumsi</td>
+<td>10</td>
+<td>Maksimum kursi per order Parents (saat ini tanpa batas; bisa dibatasi lewat Pengaturan)</td>
+<td>Diputuskan nanti jika perlu</td>
 </tr>
 </tbody>
 </table>
-<p>Sudah diputuskan: stack Laravel, pembayaran manual tanpa gateway, dua jenis tiket, kuota gabungan, fokus landing page dulu, satu akun Admin untuk semua menu, dan petugas check-in memakai PIN scanner (tanpa akun).</p>
+<p>Sudah diputuskan: stack Laravel; pembayaran manual tanpa gateway; acara khusus komunitas SES dengan gerbang passkey; dua jenis tiket (Student dan Parents, Parents tanpa NISN cukup nama dan kelas anak); satu tiket berlaku seluruh festival (1 hari) dengan pilih studio dan kursi; 1 tiket Student per NISN; Parents tanpa batas; langkah jumlah tiket sebelum denah kursi (Student otomatis 1); kedaluwarsa dan tahan kursi 6 jam (dapat diatur); tanpa refund kecuali acara batal; tiket dikirim lewat halaman status dan email; boleh keluar-masuk dengan peringatan scan ulang; fokus landing page dulu; satu akun Admin; petugas check-in memakai PIN scanner (tanpa akun).</p>
 <h2>13. Kriteria sukses</h2>
 <ul>
-<li>Tidak ada oversold pada kuota sesi mana pun.</li>
+<li>Tidak ada kursi ganda di studio mana pun.</li>
+<li>Tidak ada NISN yang memegang lebih dari satu tiket Student aktif.</li>
 <li>Pembeli menyelesaikan order sampai upload bukti dalam kurang dari 3 menit.</li>
 <li>Admin memverifikasi order dalam beberapa klik.</li>
-<li>Tidak ada tiket yang lolos dua kali di pintu.</li>
-<li>Tiket Siswa hanya dipakai oleh siswa yang bersangkutan (dicek saat check-in).</li>
+<li>Tidak ada tiket yang terhitung hadir dua kali di counter.</li>
+<li>Tiket Student hanya dipakai oleh siswa yang bersangkutan (dicek saat check-in).</li>
 </ul></body></html>
