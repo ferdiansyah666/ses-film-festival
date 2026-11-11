@@ -1,392 +1,147 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mockup Landing Page SES Short Film Festival</title>
+<title>SES Short Film Festival Landing Mockup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pacifico&display=swap" rel="stylesheet">
-<style>
-/* Style diambil dari poster "Short Film Festival" (warna disampel dari pixel poster).
-   Font: Archivo (judul wdth 125 + teks) dan Pacifico (kata "Film"), pendekatan terdekat dari poster. */
-:root{
-  --night:#241453;--purple:#4a2380;--violet:#6f31ac;--bright:#9e46e8;--lav:#a786dd;
-  --yellow:#ecca44;--pink:#eb59a4;--blue:#3c70dd;--navy:#142d87;--paper:#f5f5f5;
-  --ink:#1d1730;--mute:#5d5675;--line:#ddd8ea;--r:20px
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:16px/1.6 'Archivo','Segoe UI',system-ui,sans-serif;color:var(--ink);background:#fff;container-type:inline-size}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
-section{position:relative;padding:76px 0;overflow:hidden}
-.paper{background:var(--paper)}
-.anno{position:absolute;top:0;left:0;right:0;background:#fff6d3;border-bottom:1px dashed #b8860b;color:#6b5200;font:12px/1.4 Consolas,monospace;padding:4px 14px;z-index:9}
-h2,h3,.eyebrow{font-weight:800}
-.sec-head{text-align:center;max-width:660px;margin:0 auto 38px}
-.sec-head h2{font-size:38px;line-height:1.15;margin-bottom:10px;font-stretch:112%}
-.sec-head h2::after{content:"";display:block;width:64px;height:6px;border-radius:6px;background:var(--yellow);margin:12px auto 0}
-.sec-head p{color:var(--mute)}
-.on-dark .sec-head p,.sec-head.on-dark p{color:#efe8fd}.on-dark .sec-head h2,.sec-head.on-dark h2{color:#fff}
-
-/* tombol gaya stiker: isi kuning, garis gelap, bayangan keras */
-.btn{display:inline-block;text-align:center;padding:12px 26px;border-radius:999px;font-weight:800;font-size:15px;background:var(--yellow);color:#16102b;border:2.5px solid #16102b;box-shadow:0 4px 0 #16102b}
-.btn.ghost{background:#fff}
-.btn.sm{padding:8px 20px;font-size:14px;box-shadow:0 3px 0 #16102b}
-.ph{position:relative;background:repeating-linear-gradient(135deg,#e8e4f3 0 12px,#f1eef8 12px 24px);border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--mute);font:12px Consolas,monospace;text-align:center;padding:8px}
-.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;background:#e9e1fb;color:var(--navy)}
-.pill.pk{background:#fde0ee;color:#a3205f}
-.card{background:#fff;border:2px solid #16102b;border-radius:var(--r);padding:22px;box-shadow:0 5px 0 rgba(22,16,43,.9)}
-.sq,.spark{position:absolute;width:44px;height:44px;z-index:1;background:url(assets/3d/prop-bintang.png) center/contain no-repeat}
-.sq.p,.sq.b{background-image:url(assets/3d/prop-bintang-pink.png)}
-.deco{position:absolute;z-index:1;height:auto;filter:drop-shadow(0 10px 14px rgba(20,10,50,.35))}
-.deco.m{display:none}
-
-/* 01 navbar */
-.nav{position:relative;background:var(--night);padding-top:26px}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{width:46px;height:46px;border-radius:10px;background:#fff;border:3px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;letter-spacing:.5px;transform:rotate(-6deg)}
-.nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:700;color:#d9cdf5}
-.burger{display:none;margin-left:auto;width:40px;height:40px;border:2px solid #d9cdf5;border-radius:10px;align-items:center;justify-content:center;font-size:20px;color:#fff}
-
-/* 02 hero */
-.hero{padding:96px 0 0;background:linear-gradient(180deg,var(--night) 0%,var(--purple) 40%,var(--violet) 68%,var(--lav) 100%);color:#fff}
-.hero::before{content:"";position:absolute;left:0;right:0;bottom:-90px;aspect-ratio:16/9;background:url(assets/3d/latar-filmstrip.png) center/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-bottom:150px}
-.logotype{position:relative;z-index:0;isolation:isolate;font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.92;font-size:70px;letter-spacing:-1px;margin-bottom:22px}
-.logotype .ln{display:block;margin-bottom:6px}
-.stk{position:relative;display:inline-block;color:#fff;paint-order:stroke fill;-webkit-text-stroke:7px #0d0a1a}
-.stk::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:#fff;-webkit-text-stroke:21px #fff}
-.stk.film{font:400 58px/1 'Pacifico',cursive;text-transform:none;color:var(--yellow);transform:rotate(-7deg) translateY(-6px);margin:0 10px;letter-spacing:0}
-.theme{display:inline-block;background:var(--pink);color:#fff;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px;padding:5px 14px;border-radius:999px;border:2px solid #16102b;margin-bottom:10px}
-.tagline{font-size:22px;font-weight:700;color:#e6dbfb;margin-bottom:10px}
-.hero p.lead{color:#efe8fd;max-width:520px}
-.date-ticket{display:inline-flex;flex-direction:column;align-items:center;background:var(--paper);color:var(--ink);border:2px solid #16102b;border-radius:12px;padding:8px 26px;margin:20px 0 20px;position:relative}
-.date-ticket small{letter-spacing:2px;font-size:12px;font-weight:600}
-.date-ticket b{font-size:30px;line-height:1.1;font-weight:900}
-.count{display:flex;gap:10px;margin-bottom:24px}
-.count div{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);border-radius:14px;padding:8px 0;width:76px;text-align:center}
-.count b{display:block;font-size:26px;line-height:1.1;font-weight:900}
-.count span{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#e6dbfb}
-.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.gate{margin-top:16px;font-size:13px;color:#e6dbfb}
-.hero .art{text-align:center;align-self:end}
-.hero .art img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;filter:drop-shadow(0 18px 24px rgba(20,10,50,.45))}
-.strip{position:relative;background:var(--yellow);color:#16102b;font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:14px;text-align:center;padding:14px 18px;border-top:3px solid #16102b;white-space:nowrap;overflow:hidden}
-
-/* 03 tentang */
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--navy)}
-.about h2{font-size:36px;line-height:1.15;margin:6px 0 14px;font-stretch:112%}
-.stage{border-radius:var(--r);border:3px solid #16102b;box-shadow:0 8px 0 rgba(22,16,43,.85);background:linear-gradient(180deg,var(--night),var(--violet) 70%,var(--lav));padding:24px}
-.stage img{display:block;width:100%;max-width:500px;height:auto;margin:0 auto;filter:drop-shadow(0 14px 18px rgba(20,10,50,.5))}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
-.stats .card{display:flex;align-items:center;gap:14px;padding:16px 20px}
-.stats b{font-size:44px;line-height:1;font-weight:900;color:var(--violet)}
-.stats small{color:var(--mute)}
-
-/* grids */
-.grid{display:grid;gap:22px}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-
-/* 04 lineup (gelap) */
-.dark{background:linear-gradient(180deg,var(--night),var(--purple));color:#fff}
-.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
-.tabs span{padding:8px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.5);font-size:14px;font-weight:800;color:#fff}
-.tabs span.on{background:var(--yellow);color:#16102b;border-color:#16102b;box-shadow:0 3px 0 #16102b}
-.film .ph{aspect-ratio:2/3;margin-bottom:12px;background:repeating-linear-gradient(135deg,#3a2278 0 12px,#442a86 12px 24px);border-color:rgba(255,255,255,.3);color:#d9cdf5}
-.film h3{font-size:18px}
-.film small{color:#d9cdf5}
-.film a{display:block;margin-top:6px;font-size:14px;font-weight:800;color:var(--yellow)}
-.modal{max-width:660px;margin:34px auto 0;display:grid;grid-template-columns:160px 1fr;gap:20px;color:var(--ink)}
-.modal .ph{height:220px;background:repeating-linear-gradient(135deg,#e8e4f3 0 12px,#f1eef8 12px 24px);border-color:var(--line);color:var(--mute)}
-.modal h3{font-size:21px}
-.modal p{color:var(--mute);font-size:14px;margin:6px 0 10px}
-.cap{text-align:center;font:12px Consolas,monospace;color:#d9cdf5;margin-top:12px}
-
-/* 05 filmmaker */
-.fm{text-align:center}
-.fm .ph{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;border:3px solid var(--pink)}
-.fm h3{font-size:17px}
-.fm .role{color:var(--navy);font-size:13px;font-weight:800}
-.fm q{display:block;margin-top:10px;color:var(--mute);font-size:14px;font-style:italic}
-
-/* 06 jadwal */
-.studio h3{font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-top:1.5px dashed var(--line);align-items:center;font-size:15px}
-.row b{font-variant-numeric:tabular-nums;font-weight:900}
-.row small{color:var(--mute);display:block}
-
-/* 07 tiket */
-.tiket{background:linear-gradient(180deg,var(--violet),var(--bright));color:#fff}
-.tix{display:flex;flex-direction:column;gap:12px;color:var(--ink)}
-.tix .price{font-size:40px;font-weight:900;line-height:1}
-.tix .price small{font-size:14px;font-weight:600;color:var(--mute)}
-.tix ul{list-style:none;display:grid;gap:8px;margin:6px 0 10px}
-.tix li{padding-left:24px;position:relative;font-size:15px}
-.tix li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:6px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
-.tix.feat{background:#fff9df}
-.tix.feat .pill{background:var(--yellow);color:#16102b}
-.callout{max-width:780px;margin:30px auto 0;background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.7);border-radius:var(--r);padding:14px 22px;font-size:14px;text-align:center;color:#fff}
-
-/* 08 juri */
-.juri{text-align:center}
-.juri .ph{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;border:3px solid var(--blue)}
-.juri p{color:var(--mute);font-size:14px}
-
-/* 09 info */
-.info{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
-.info h3{font-size:24px;margin-bottom:6px;font-stretch:108%}
-.info dl{display:grid;gap:14px;margin-top:18px}
-.info dt{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--navy);font-weight:800}
-.info .ph{min-height:320px;border:3px solid #16102b}
-
-/* 10 faq */
-.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
-.q{background:#fff;border:2px solid #16102b;border-radius:14px;padding:16px 20px;box-shadow:0 3px 0 rgba(22,16,43,.9)}
-.q summary{display:flex;justify-content:space-between;font-weight:800;list-style:none}
-.q summary::after{content:"+";color:var(--pink);font-size:22px;line-height:1;font-weight:900}
-.q[open] summary::after{content:"\2212"}
-.q p{margin-top:10px;color:var(--mute);font-size:15px}
-
-/* 11 footer */
-footer{background:var(--night);color:#d9cdf5;padding:60px 0 0;position:relative;border-top:6px solid var(--yellow)}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;gap:40px;align-items:start}
-.fmask{width:100%;max-width:170px;height:auto;margin-top:-10px;justify-self:end}
-footer h4{color:#fff;font-size:14px;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
-footer p,footer li{font-size:14px}
-footer ul{list-style:none;display:grid;gap:6px}
-.endorse{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.copy{margin-top:40px;border-top:1px solid #3a2a72;padding:16px 28px;text-align:center;font-size:12px;color:#9d90c6}
-
-@container (max-width:760px){
-  section,footer,.nav{font-size:15px}
-  .wrap{padding:0 18px}
-  section{padding:88px 0 48px}
-  .nav{padding-top:76px}
-  .hero{padding-top:100px}
-  .nav nav,.nav .btn{display:none}
-  .burger{display:flex}
-  .hero .wrap,.about,.info,footer .wrap{grid-template-columns:1fr;gap:28px}
-  .hero .wrap{padding-bottom:40px}
-  .hero .art{order:-1}
-  .logotype{font-size:44px}.stk{-webkit-text-stroke:5px #0d0a1a}.stk::before{-webkit-text-stroke:15px #fff}
-  .stk.film{font-size:38px}
-  .tagline{font-size:18px}
-  .count div{width:64px}.count b{font-size:22px}
-  .g4{grid-template-columns:repeat(2,1fr);gap:14px}
-  .g3,.g2{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
-  .sec-head h2,.about h2{font-size:28px}
-  .modal{grid-template-columns:110px 1fr}.modal .ph{height:160px}
-  .fm .ph{width:80px;height:80px}
-  .cta .btn{flex:1;text-align:center}
-  .strip{font-size:12px}
-  .deco,.fmask{display:none}
-  .hero .wrap{padding-bottom:40px}
-}
-</style>
+<link rel="stylesheet" href="mockup.css">
 </head>
 <body>
 
 <!-- 01 NAVBAR -->
 <header class="nav" data-name="01-navbar">
-  <div class="anno">01 Navbar | sticky, latar ungu malam, logo kiri, menu anchor, tombol Beli Tiket kuning kanan (mobile: hamburger, tombol pindah ke dalam menu)</div>
+  <div class="anno">01 Navbar | logo SES kiri, menu Home/Ticket/About/Catalogue/FAQs, tombol BUY TICKET | Schedule dihapus | About SES disembunyikan sampai fase 2 | mobile: hamburger</div>
   <div class="wrap">
-    <div class="logo">SES</div>
-    <nav><span>Tentang</span><span>Film</span><span>Jadwal</span><span>Tiket</span><span>Juri</span><span>Info</span><span>FAQ</span></nav>
-    <a class="btn sm">Beli Tiket</a>
+    <img class="logo" src="assets/brand/ses-logo-full.png" alt="SES">
+    <nav><span>Home</span><span>Ticket</span><span>About</span><span>Catalogue</span><span>FAQs</span></nav>
+    <a class="btn sm">BUY TICKET</a>
     <div class="burger">&#9776;</div>
   </div>
 </header>
 
 <!-- 02 HERO -->
 <section class="hero" data-name="02-hero">
-  <div class="anno">02 Hero | gradasi ungu, logotype bergaya stiker, 2 kolom (teks + maskot harimau), tiket tanggal, countdown, 2 CTA, strip kuning | mobile: maskot di atas</div>
+  <div class="anno">02 Hero | logo resmi SES Short Film Festival (lockup asli), judul tema, tagline, save the date, venue + jam studio, BUY TICKET + CATALOGUE | mobile: maskot di atas</div>
   <span class="spark" style="top:120px;left:46%"></span><span class="spark" style="top:210px;right:42px;width:34px;height:34px"></span>
   <div class="wrap">
     <div>
-      <div class="logotype" aria-label="Short Film Festival">
-        <span class="ln"><span class="stk" data-t="Short">Short</span><span class="stk film" data-t="Film">Film</span></span>
-        <span class="ln"><span class="stk" data-t="Festival">Festival</span></span>
-      </div>
-      <div class="theme">A New Lens</div>
-      <div class="tagline">New Voices. Different Perspectives.</div>
-      <p class="lead">Saksikan karya siswa SES di layar lebar untuk pertama kalinya, dalam perayaan kreativitas dan bakat.</p>
-      <div class="date-ticket"><small>SAVE THE DATE</small><b>8 DESEMBER 2026</b></div>
-      <div class="count"><div><b>28</b><span>Hari</span></div><div><b>14</b><span>Jam</span></div><div><b>32</b><span>Menit</span></div><div><b>10</b><span>Detik</span></div></div>
-      <div class="cta"><a class="btn">Beli Tiket</a><a class="btn ghost">Lihat Lineup</a></div>
-      <div class="gate">Pembelian tiket khusus komunitas SES: siswa dan orang tua.</div>
+      <img class="lockup" src="assets/brand/sff-lockup.png" alt="SES Short Film Festival">
+      <h1 class="title">BIG IDEAS.<br>BIG SCREEN.</h1>
+      <div class="tagline">Their imagination comes to life.</div>
+      <div class="date-ticket"><small>SAVE THE DATE</small><b>Tuesday, 8 December 2026</b></div>
+      <div class="venue">Pakuwon Mall XXI Surabaya<span>Studio 2: 18:30 &nbsp;|&nbsp; Studio 3: 18:45</span></div>
+      <div class="cta"><a class="btn">BUY TICKET</a><a class="btn ghost">CATALOGUE</a></div>
     </div>
-    <div class="art"><img src="assets/3d/maskot-hero-v2.png" alt="Maskot harimau festival"></div>
+    <div class="art"><img src="assets/3d/maskot-hero-v2.png" alt="Festival tiger mascot"></div>
   </div>
-  <div class="strip">8 Desember 2026 &nbsp;&bull;&nbsp; Coming soon to a theatre near you &nbsp;&bull;&nbsp; A New Lens &nbsp;&bull;&nbsp; 8 Desember 2026</div>
+  <div class="strip">Tuesday, 8 December 2026 &nbsp;&bull;&nbsp; Their Stories. Their Perspectives. Now on the Big Screen. &nbsp;&bull;&nbsp; Big Ideas. Big Screen.</div>
 </section>
 
-<!-- 03 TENTANG -->
-<section class="paper" data-name="03-tentang">
-  <div class="anno">03 Tentang | 2 kolom: storytelling kiri, ilustrasi kursi sutradara kanan, lalu baris 3 angka kunci</div>
-  <span class="sq" style="top:110px;right:60px"></span><img class="deco" src="assets/3d/prop-clapperboard.png" alt="" style="width:120px;bottom:20px;left:24px;transform:rotate(-8deg)">
+<!-- 03 HIGHLIGHTS -->
+<section class="paper" data-name="03-highlights">
+  <div class="anno">03 Highlights | 4 angka (diatur admin), mobile 2x2</div>
+  <span class="sq" style="top:100px;right:60px"></span>
+  <div class="wrap">
+    <div class="sec-head"><h2>Highlights</h2></div>
+    <div class="grid g4 hl">
+      <div class="card"><b>10</b><span>Films</span></div>
+      <div class="card"><b>11</b><span>Classes</span></div>
+      <div class="card"><b>65</b><span>Days of Production</span></div>
+      <div class="card"><b>234</b><span>Filmmakers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TICKET -->
+<section class="tiket" data-name="04-ticket">
+  <div class="anno">04 Ticket | 2 kartu (Parents disorot krem), tombol menuju gerbang passkey</div>
+  <span class="spark" style="top:116px;left:60px"></span><img class="deco" src="assets/3d/maskot-tiket.png" alt="" style="width:260px;bottom:0;right:16px"><img class="deco" src="assets/3d/prop-tiket.png" alt="" style="width:120px;bottom:40px;left:50px;transform:rotate(-12deg)">
+  <div class="wrap">
+    <div class="sec-head on-dark"><h2>Tickets</h2><p>Exclusively for the SES community. Choose your studio and seat when you book.</p></div>
+    <div class="grid g2" style="max-width:820px;margin:0 auto">
+      <div class="card tix"><span class="pill" style="align-self:flex-start">Student</span><div class="price">Rp100.000 <small>/ seat</small></div>
+        <ul><li>For SES students</li><li>Your own NISN required</li><li>One ticket per NISN</li><li>Choose your studio and seat</li></ul><a class="btn">Buy Student Ticket</a></div>
+      <div class="card tix feat"><span class="pill" style="align-self:flex-start">Parents</span><div class="price">Rp200.000 <small>/ seat</small></div>
+        <ul><li>For parents of SES students</li><li>Just your child's name and class</li><li>Book more than one seat</li><li>Choose your studio and seat</li></ul><a class="btn">Buy Parents Ticket</a></div>
+    </div>
+    <div class="callout">Booking requires the <strong>SES community passkey</strong>. Pay by bank transfer, upload your receipt, and your QR ticket will be emailed once verified.</div>
+  </div>
+</section>
+
+<!-- 05 ABOUT SFF (ringkasan) -->
+<section data-name="05-about">
+  <div class="anno">05 About SFF | RINGKASAN: teks kiri + ilustrasi kanan, tombol Read More ke halaman /about (detail lengkap)</div>
+  <span class="sq p" style="top:120px;right:50px"></span>
   <div class="wrap">
     <div class="about">
       <div>
-        <div class="eyebrow">Tentang festival</div>
-        <h2>Melihat dunia dari sudut pandang baru</h2>
-        <p>SES Short Film Festival adalah panggung bagi siswa SES untuk memperlihatkan cara mereka memandang dunia lewat film pendek. Setiap karya membawa suara baru dan perspektif yang berbeda, dari cerita tentang tumbuh dewasa sampai realitas di sekitar kita.</p>
-        <p style="margin-top:12px">Festival ini terbuka untuk komunitas SES. Datang bersama keluarga, nikmati karya, dan temui para pembuatnya.</p>
+        <div class="eyebrow">About SFF</div>
+        <h2>Bringing Learning to Life: The SES Short Film Festival</h2>
+        <p>Our commitment to holistic education and creative expression finds its newest celebration in the inaugural SES Short Film Festival (SFF). Students from Montessori to Secondary level have worked in groups to direct, produce, and star in their own original short films.</p>
+        <p>Rather than a competition, the festival is a joyful community celebration and premiere screening. There are no judges, scores, or winners; every single film is honoured and showcased on the big screen.</p>
+        <a class="btn more">Read More</a>
       </div>
-      <div class="stage"><img src="assets/3d/kursi-sutradara-v2.png" alt="Kursi sutradara"></div>
-    </div>
-    <div class="stats">
-      <div class="card"><b>2</b><div><strong>Studio</strong><br><small>di bioskop XXI</small></div></div>
-      <div class="card"><b>3</b><div><strong>Blok screening</strong><br><small>Growing Up, Another Reality, The World Around Us</small></div></div>
-      <div class="card"><b>1</b><div><strong>Hari</strong><br><small>8 Desember 2026, satu tiket untuk seluruh festival</small></div></div>
+      <div class="stage"><img src="assets/3d/kursi-sutradara-v2.png" alt="Director's chair"></div>
     </div>
   </div>
 </section>
 
-<!-- 04 LINEUP -->
-<section class="dark on-dark" data-name="04-lineup-film">
-  <div class="anno">04 Lineup film | latar ungu gelap ala bioskop, tab per blok (aktif kuning), grid 4 kolom (mobile 2 kolom), klik kartu membuka modal sinopsis</div>
+<!-- 05 OFFICIAL VIDEO -->
+<section class="paper" data-name="06-video">
+  <div class="anno">06 Official Video | video YouTube lebar penuh, thumbnail dulu lalu iframe dimuat saat diklik | section tersembunyi kalau link belum diisi admin</div>
+  <img class="deco" src="assets/3d/maskot-kamera.png" alt="" style="width:170px;bottom:30px;right:16px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Official Video</h2></div>
+    <div class="video"><div class="play"></div></div>
+    <div class="cap">[YouTube video, menyusul]</div>
+  </div>
+</section>
+
+<!-- 06 CATALOGUE -->
+<section class="dark on-dark" data-name="07-catalogue">
+  <div class="anno">07 Catalogue | 5 poster (1 baris, mobile geser ke samping), klik poster ke /catalogue/{film}, tombol View All Films ke halaman Catalogue (/catalogue)</div>
   <img class="deco" src="assets/3d/prop-reel.png" alt="" style="width:130px;top:90px;left:40px"><img class="deco" src="assets/3d/prop-popcorn.png" alt="" style="width:120px;top:90px;right:44px">
   <div class="wrap">
-    <div class="sec-head"><h2>Lineup Film</h2><p>Tiga blok screening, satu perjalanan. Pilih blok untuk melihat filmnya.</p></div>
-    <div class="tabs"><span class="on">Growing Up</span><span>Another Reality</span><span>The World Around Us</span></div>
-    <div class="grid g4">
-      <div class="film"><div class="ph">POSTER 2:3</div><h3>Judul Film 1</h3><small>12 menit | Growing Up</small><a>Lihat sinopsis</a></div>
-      <div class="film"><div class="ph">POSTER 2:3</div><h3>Judul Film 2</h3><small>9 menit | Growing Up</small><a>Lihat sinopsis</a></div>
-      <div class="film"><div class="ph">POSTER 2:3</div><h3>Judul Film 3</h3><small>15 menit | Growing Up</small><a>Lihat sinopsis</a></div>
-      <div class="film"><div class="ph">POSTER 2:3</div><h3>Judul Film 4</h3><small>11 menit | Growing Up</small><a>Lihat sinopsis</a></div>
+    <div class="sec-head"><h2>Catalogue</h2><p>Ten short films by SES students, from Montessori to Secondary.</p></div>
+    <div class="grid g5">
+      <div class="film"><div class="ph">POSTER 2:3</div><h3>Film Title 1</h3><small>[..] min &middot; [Class]</small></div>
+      <div class="film"><div class="ph">POSTER 2:3</div><h3>Film Title 2</h3><small>[..] min &middot; [Class]</small></div>
+      <div class="film"><div class="ph">POSTER 2:3</div><h3>Film Title 3</h3><small>[..] min &middot; [Class]</small></div>
+      <div class="film"><div class="ph">POSTER 2:3</div><h3>Film Title 4</h3><small>[..] min &middot; [Class]</small></div>
+      <div class="film"><div class="ph">POSTER 2:3</div><h3>Film Title 5</h3><small>[..] min &middot; [Class]</small></div>
     </div>
-    <div class="card modal">
-      <div class="ph">POSTER</div>
-      <div><span class="pill pk">Growing Up</span><h3 style="margin-top:6px">Judul Film 1</h3><p>Sinopsis singkat film dua sampai tiga kalimat, menceritakan premis tanpa membocorkan akhir cerita.</p><small><strong>Filmmaker:</strong> Nama Filmmaker &nbsp;|&nbsp; <strong>Durasi:</strong> 12 menit</small></div>
-    </div>
-    <div class="cap">contoh tampilan modal sinopsis setelah kartu film diklik</div>
+    <div class="center"><a class="btn">View All Films</a></div>
   </div>
 </section>
 
-<!-- 05 FILMMAKER -->
-<section class="paper" data-name="05-filmmaker">
-  <div class="anno">05 Filmmaker | grid 4 kolom (mobile 2 kolom), foto bulat berbingkai pink, nama, peran, judul film, satu kalimat cerita</div>
-  <img class="deco" src="assets/3d/maskot-kamera.png" alt="" style="width:180px;top:50px;right:20px">
+<!-- 08 ORGANISERS -->
+<section class="paper" data-name="08-organisers">
+  <div class="anno">08 Organisers, Partnership &amp; Sponsorship | logo per kelompok (menunggu daftar logo), file statis di proyek</div>
+  <img class="deco" src="assets/3d/prop-megafon.png" alt="" style="width:100px;top:90px;left:30px;transform:rotate(-15deg)">
   <div class="wrap">
-    <div class="sec-head"><h2>Para Filmmaker</h2><p>Siswa SES di balik layar, di depan kamera, dan di ruang penyuntingan.</p></div>
-    <div class="grid g4">
-      <div class="card fm"><div class="ph">FOTO</div><h3>Nama Filmmaker</h3><div class="role">Sutradara</div><small>Judul Film 1</small><q>Satu kalimat tentang cerita di balik karyanya.</q></div>
-      <div class="card fm"><div class="ph">FOTO</div><h3>Nama Filmmaker</h3><div class="role">Penulis Naskah</div><small>Judul Film 2</small><q>Satu kalimat tentang cerita di balik karyanya.</q></div>
-      <div class="card fm"><div class="ph">FOTO</div><h3>Nama Filmmaker</h3><div class="role">Sinematografer</div><small>Judul Film 3</small><q>Satu kalimat tentang cerita di balik karyanya.</q></div>
-      <div class="card fm"><div class="ph">FOTO</div><h3>Nama Filmmaker</h3><div class="role">Editor</div><small>Judul Film 4</small><q>Satu kalimat tentang cerita di balik karyanya.</q></div>
-    </div>
+    <div class="sec-head"><h2>Organisers, Partners &amp; Sponsors</h2></div>
+    <div class="lgroup"><h4>Organised by</h4><div class="logorow"><div class="ph">LOGO</div></div></div>
+    <div class="lgroup"><h4>Partners</h4><div class="logorow"><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div></div></div>
+    <div class="lgroup"><h4>Sponsors</h4><div class="logorow"><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div><div class="ph">LOGO</div></div></div>
   </div>
 </section>
 
-<!-- 06 JADWAL -->
-<section data-name="06-jadwal">
-  <div class="anno">06 Jadwal | 2 kolom, Studio 1 dan Studio 2 berdampingan, urut waktu (mobile: tumpuk) | isi jadwal adalah contoh</div>
-  <img class="deco" src="assets/3d/prop-kacamata3d.png" alt="" style="width:110px;top:100px;left:40px;transform:rotate(-10deg)">
-  <div class="wrap">
-    <div class="sec-head"><h2>Jadwal Tayang</h2><p>8 Desember 2026, satu hari penuh di dua studio. Satu tiket berlaku untuk semua blok.</p></div>
-    <div class="grid g2">
-      <div class="card studio"><h3>Studio 1 <span class="pill">Kapasitas [..] kursi</span></h3>
-        <div class="row"><b>10.00</b><div>Pembukaan<small>Sambutan dan pembuka acara</small></div><span class="pill pk">30 mnt</span></div>
-        <div class="row"><b>10.30</b><div>Blok 1: Growing Up<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-        <div class="row"><b>12.00</b><div>Q&amp;A Filmmaker<small>Bersama para pembuat film</small></div><span class="pill pk">30 mnt</span></div>
-        <div class="row"><b>13.00</b><div>Blok 2: Another Reality<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-        <div class="row"><b>15.00</b><div>Blok 3: The World Around Us<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-      </div>
-      <div class="card studio"><h3>Studio 2 <span class="pill">Kapasitas [..] kursi</span></h3>
-        <div class="row"><b>10.00</b><div>Pembukaan<small>Sambutan dan pembuka acara</small></div><span class="pill pk">30 mnt</span></div>
-        <div class="row"><b>10.30</b><div>Blok 1: Growing Up<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-        <div class="row"><b>12.00</b><div>Q&amp;A Filmmaker<small>Bersama para pembuat film</small></div><span class="pill pk">30 mnt</span></div>
-        <div class="row"><b>13.00</b><div>Blok 2: Another Reality<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-        <div class="row"><b>15.00</b><div>Blok 3: The World Around Us<small>4 film</small></div><span class="pill pk">60 mnt</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 TIKET -->
-<section class="tiket" data-name="07-tiket">
-  <div class="anno">07 Tiket | latar gradasi ungu terang, 2 kartu putih (Parents disorot kuning krem), CTA mengarah ke gerbang passkey</div>
-  <span class="spark" style="top:116px;left:60px"></span><img class="deco" src="assets/3d/maskot-tiket.png" alt="" style="width:260px;bottom:0;right:16px"><img class="deco" src="assets/3d/prop-tiket.png" alt="" style="width:120px;bottom:40px;left:50px;transform:rotate(-12deg)">
-  <div class="wrap">
-    <div class="sec-head on-dark"><h2>Tiket</h2><p>Khusus komunitas SES. Satu tiket berlaku untuk seluruh festival, kursi dipilih saat membeli.</p></div>
-    <div class="grid g2" style="max-width:820px;margin:0 auto">
-      <div class="card tix"><span class="pill" style="align-self:flex-start">Student</span><div class="price">Rp100.000 <small>/ kursi</small></div>
-        <ul><li>Untuk siswa SES</li><li>Wajib mengisi NISN sendiri</li><li>1 tiket per NISN</li><li>Pilih studio dan kursi</li></ul><a class="btn">Beli Tiket Student</a></div>
-      <div class="card tix feat"><span class="pill" style="align-self:flex-start">Parents</span><div class="price">Rp200.000 <small>/ kursi</small></div>
-        <ul><li>Untuk orang tua siswa SES</li><li>Cukup nama dan kelas anak</li><li>Boleh membeli lebih dari satu kursi</li><li>Pilih studio dan kursi</li></ul><a class="btn">Beli Tiket Parents</a></div>
-    </div>
-    <div class="callout">Pembelian memerlukan <strong>passkey komunitas SES</strong>. Bayar lewat transfer bank, unggah bukti, dan tiket ber-QR dikirim ke email setelah diverifikasi.</div>
-  </div>
-</section>
-
-<!-- 08 JURI -->
-<section class="paper" data-name="08-juri">
-  <div class="anno">08 Juri | grid 3 kolom (mobile 1 kolom), foto bulat berbingkai biru, nama, jabatan, bio singkat</div>
-  <img class="deco" src="assets/3d/prop-kamera.png" alt="" style="width:110px;top:90px;left:44px">
-  <div class="wrap">
-    <div class="sec-head"><h2>Dewan Juri</h2><p>Para penilai yang akan memberi pandangan dan masukan pada setiap karya.</p></div>
-    <div class="grid g3">
-      <div class="card juri"><div class="ph">FOTO</div><h3>Nama Juri</h3><div class="pill">Jabatan / Profesi</div><p style="margin-top:8px">Bio singkat satu sampai dua kalimat tentang latar belakang juri.</p></div>
-      <div class="card juri"><div class="ph">FOTO</div><h3>Nama Juri</h3><div class="pill">Jabatan / Profesi</div><p style="margin-top:8px">Bio singkat satu sampai dua kalimat tentang latar belakang juri.</p></div>
-      <div class="card juri"><div class="ph">FOTO</div><h3>Nama Juri</h3><div class="pill">Jabatan / Profesi</div><p style="margin-top:8px">Bio singkat satu sampai dua kalimat tentang latar belakang juri.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 09 INFO AKSES -->
-<section data-name="09-info-akses">
-  <div class="anno">09 Info akses | 2 kolom: detail venue kiri, peta kanan (mobile: peta di bawah detail)</div>
-  <img class="deco" src="assets/3d/prop-megafon.png" alt="" style="width:100px;bottom:16px;left:20px;transform:rotate(-15deg)">
-  <div class="wrap info">
-    <div>
-      <div class="eyebrow">Info akses</div>
-      <h3>[Nama Bioskop XXI], Surabaya</h3>
-      <p style="color:var(--mute)">[Alamat lengkap bioskop]</p>
-      <dl>
-        <div><dt>Hari dan jam</dt><dd>8 Desember 2026, pintu dibuka pukul [jam]</dd></div>
-        <div><dt>Saat tiba</dt><dd>Tunjukkan QR tiket di pintu studio. Siswa membawa kartu pelajar.</dd></div>
-        <div><dt>Keluar-masuk</dt><dd>Boleh keluar-masuk studio dengan menunjukkan tiket.</dd></div>
-        <div><dt>Transportasi</dt><dd>[Petunjuk parkir dan transportasi umum]</dd></div>
-      </dl>
-    </div>
-    <div class="ph">PETA LOKASI<br>(embed peta + tombol Buka di Maps)</div>
-  </div>
-</section>
-
-<!-- 10 FAQ -->
-<section class="paper" data-name="10-faq">
-  <div class="anno">10 FAQ | akordeon satu kolom, satu item terbuka secara default, 6 sampai 8 pertanyaan</div>
-  <img class="deco" src="assets/3d/maskot-faq.png" alt="" style="width:240px;bottom:10px;right:24px">
-  <div class="wrap">
-    <div class="sec-head"><h2>Pertanyaan Umum</h2><p>Belum menemukan jawabannya? Hubungi panitia lewat kontak di bagian bawah.</p></div>
-    <div class="faq">
-      <details class="q" open><summary>Siapa yang boleh membeli tiket?</summary><p>Tiket khusus komunitas SES: siswa (tiket Student) dan orang tua siswa (tiket Parents).</p></details>
-      <details class="q"><summary>Apa itu passkey dan di mana mendapatkannya?</summary><p>Passkey adalah kode akses komunitas SES yang sama dengan kode di portal SES.</p></details>
-      <details class="q"><summary>Bagaimana cara membeli dan membayar?</summary><p>Masukkan passkey, pilih jenis dan jumlah tiket, pilih studio dan kursi, isi data, lalu transfer dan unggah bukti.</p></details>
-      <details class="q"><summary>Berapa lama waktu untuk membayar?</summary><p>Kursi ditahan selama 6 jam. Lewat dari itu, pesanan dibatalkan dan kursi dilepas.</p></details>
-      <details class="q"><summary>Apakah satu tiket berlaku untuk semua film?</summary><p>Ya. Satu tiket berlaku untuk seluruh rangkaian festival pada 8 Desember 2026.</p></details>
-      <details class="q"><summary>Bisa refund atau tukar kursi?</summary><p>Tiket tidak dapat di-refund kecuali acara dibatalkan. Untuk tukar kursi, hubungi panitia.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 11 FOOTER -->
-<footer data-name="11-footer">
-  <div class="anno">11 Footer | latar ungu malam, garis kuning di atas, 4 kolom: endorsement SES, kontak, sosial media, maskot melambai (mobile: tumpuk, maskot disembunyikan)</div>
+<!-- 10 FOOTER -->
+<footer data-name="09-footer">
+  <div class="anno">09 Footer | latar ungu malam, garis kuning di atas, 4 kolom: endorsement SES, kontak, sosial media, maskot melambai (mobile: tumpuk, maskot disembunyikan)</div>
   <div class="wrap">
     <div>
-      <div class="endorse"><div class="logo">SES</div><div><strong style="color:#fff">Surabaya European School</strong><br><small>Official endorsement</small></div></div>
-      <p>SES Short Film Festival: A New Lens. New Voices. Different Perspectives.</p>
+      <div class="endorse"><img class="logo" src="assets/brand/ses-logo-full.png" alt="SES"><div><strong style="color:#fff">Surabaya European School</strong><br><small>Official endorsement</small></div></div>
+      <p>SES Short Film Festival: Big Ideas. Big Screen. Their imagination comes to life.</p>
     </div>
-    <div><h4>Kontak panitia</h4><ul><li>[Email panitia]</li><li>[WhatsApp panitia]</li><li>[Alamat sekolah]</li></ul></div>
-    <div><h4>Ikuti kami</h4><ul><li>Instagram [@akun]</li><li>YouTube [kanal]</li></ul></div>
+    <div><h4>Contact</h4><ul><li>info@surabayaeuropeanschool.com</li><li>WhatsApp +62 813 5985 6691</li><li>Pakuwon Golf &amp; Family Club, Villa Bukit Regensi, Pakuwon Indah, Surabaya 60123</li></ul></div>
+    <div><h4>Follow us</h4><ul><li>Instagram @surabayaeuropeanschool</li><li>Facebook surabayaeuropeanschool</li><li>TikTok @surabayaeuropeanschool</li><li>Admissions: How to Apply</li></ul></div>
     <img class="fmask" src="assets/3d/maskot-footer.png" alt="">
   </div>
-  <div class="copy">&copy; SES Short Film Festival. Logo SES masih placeholder; ganti dengan logo resmi.</div>
+  <div class="copy">&copy; 2026 Surabaya European School &middot; SES Short Film Festival</div>
 </footer>
 
 <pre id="offsets" style="display:none"></pre>
