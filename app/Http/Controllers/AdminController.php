@@ -307,20 +307,24 @@ class AdminController extends Controller
             'max_parents_qty' => 'required|integer|min:1|max:50',
             'bank_info' => 'nullable|string|max:500',
             'passkey' => 'nullable|string|min:4|max:100',
+            'scanner_pin' => 'nullable|string|min:4|max:20',
         ], [], [
             'price_student' => 'harga Student', 'price_parents' => 'harga Parents', 'hold_hours' => 'lama hold',
-            'max_parents_qty' => 'maks kursi Parents', 'bank_info' => 'info rekening', 'passkey' => 'passkey baru',
+            'max_parents_qty' => 'maks kursi Parents', 'bank_info' => 'info rekening', 'passkey' => 'passkey baru', 'scanner_pin' => 'PIN scanner',
         ]);
 
         $now = now();
-        $values = collect($data)->except('passkey')->map(fn ($v) => (string) $v)->all();
+        $values = collect($data)->except(['passkey', 'scanner_pin'])->map(fn ($v) => (string) $v)->all();
         if (filled($data['passkey'] ?? null)) {
             $values['passkey_hash'] = Hash::make(trim($data['passkey']));
+        }
+        if (filled($data['scanner_pin'] ?? null)) {
+            $values['scanner_pin_hash'] = Hash::make(trim($data['scanner_pin']));
         }
         foreach ($values as $key => $value) {
             DB::table('settings')->updateOrInsert(['key' => $key], ['value' => $value, 'updated_at' => $now]);
         }
 
-        return back()->with('ok', 'Pengaturan disimpan.'.(isset($values['passkey_hash']) ? ' Passkey baru aktif.' : ''));
+        return back()->with('ok', 'Pengaturan disimpan.'.(isset($values['passkey_hash']) ? ' Passkey baru aktif.' : '').(isset($values['scanner_pin_hash']) ? ' PIN scanner baru aktif.' : ''));
     }
 }

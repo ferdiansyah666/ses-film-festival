@@ -5,7 +5,9 @@
   <div class="wrap">
     <a class="back" href="{{ route('catalogue') }}">&larr; All Films</a>
     <div class="detail">
-      <div class="poster">{{ $f['title'] }}</div>
+      <div class="poster">
+        @if (! empty($f['poster']))<img src="{{ $f['poster'] }}" alt="Poster of {{ $f['title'] }}" width="600" height="900">@endif
+      </div>
       <div>
         <div class="meta"><span class="pill">{{ $f['duration'] }}</span><span class="pill">{{ $f['class'] }}</span></div>
         <h1>{{ $f['title'] }}</h1>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CheckinController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,4 +48,12 @@ Route::prefix('admin')->name('admin.')->controller(AdminController::class)->grou
         Route::get('/settings', 'settings')->name('settings');
         Route::post('/settings', 'saveSettings')->name('settings.save');
     });
+});
+
+// Scanner check-in hari H: PIN bersama, tanpa akun
+Route::prefix('checkin')->name('checkin')->controller(CheckinController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::post('/', 'unlock')->name('.unlock');
+    Route::post('/logout', 'logout')->name('.logout');
+    Route::post('/scan', 'scan')->middleware('throttle:120,1')->name('.scan');
 });

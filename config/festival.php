@@ -13,7 +13,7 @@ return [
     ],
 
     // Link YouTube (embed): kosong = tampil placeholder "coming soon"
-    'video_url' => '',
+    'video_url' => 'https://www.youtube.com/embed/ViUtjirIFpM?rel=0',
 
     'tickets' => [
         ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['For SES students', 'Your own NISN required', 'One ticket per NISN', 'Choose your studio and seat']],
@@ -27,6 +27,7 @@ return [
     'films' => collect(range(1, 10))->map(fn ($i) => [
         'slug' => "film-title-$i",
         'title' => "Film Title $i",
+        'poster' => "/img/posters/film-$i.webp", // dummy; ganti file asli dengan nama yang sama
         'duration' => '[..] min',
         'class' => '[Class]',
         'summary' => 'Synopsis coming soon. Each film is an original story written, directed, produced and performed by SES students.',

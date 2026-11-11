@@ -32,6 +32,14 @@
     @error('passkey')<p class="err">{{ $message }}</p>@enderror
   </div>
 
+  <div class="card">
+    <h2>PIN scanner check-in</h2>
+    <label>PIN baru<small>Dibagikan ke petugas pintu studio untuk membuka {{ url('/checkin') }}. {{ ($s['scanner_pin_hash'] ?? '') === '' ? 'Scanner belum aktif sebelum PIN diisi.' : 'Kosongkan kalau tidak diganti.' }}</small>
+      <input type="text" name="scanner_pin" value="" maxlength="20" autocomplete="off">
+    </label>
+    @error('scanner_pin')<p class="err">{{ $message }}</p>@enderror
+  </div>
+
   <button class="btn" type="submit">Simpan pengaturan</button>
 </form>
 @endsection

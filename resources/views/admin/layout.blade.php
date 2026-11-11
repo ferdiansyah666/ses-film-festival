@@ -16,6 +16,7 @@
       <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>@include('admin.icon', ['n' => 'dash'])Dashboard</a>
       <a href="{{ route('admin.orders') }}" @class(['on' => request()->routeIs('admin.orders*')])>@include('admin.icon', ['n' => 'orders'])Order</a>
       <a href="{{ route('admin.seats') }}" @class(['on' => request()->routeIs('admin.seats')])>@include('admin.icon', ['n' => 'seats'])Denah kursi</a>
+      <a href="{{ route('checkin') }}" target="_blank" rel="noopener">@include('admin.icon', ['n' => 'scan'])Scanner check-in</a>
       <a href="{{ route('admin.settings') }}" @class(['on' => request()->routeIs('admin.settings')])>@include('admin.icon', ['n' => 'settings'])Pengaturan</a>
     </nav>
     <div class="sb-foot">
