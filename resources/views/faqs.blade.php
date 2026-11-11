@@ -12,7 +12,7 @@
         <details class="card"><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
       @endforeach
     </div>
-    <div class="center"><a class="btn" href="{{ route('home') }}#tickets">BUY TICKET</a></div>
+    <div class="center"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a></div>
   </div>
 </section>
 @endsection

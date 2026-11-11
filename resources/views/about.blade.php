@@ -30,7 +30,7 @@
     <div class="note">Rather than a competition, the SES Short Film Festival is designed as a joyful community celebration and premiere screening. There are no judges, scores, or winners; instead, every single film created by our students is honoured and showcased on the big screen.</div>
     <p class="redcarpet">When our students step onto the red carpet, they are celebrating months of dedication, peer collaboration, and creative courage together with their families, teachers, and friends.</p>
     <p class="closing">Welcome to the SES Short Film Festival&mdash;where every student's story shines on the big screen!</p>
-    <div class="center"><a class="btn" href="{{ route('home') }}#tickets">BUY TICKET</a> &nbsp; <a class="btn ghost" href="{{ route('catalogue') }}">CATALOGUE</a></div>
+    <div class="center"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a> &nbsp; <a class="btn ghost" href="{{ route('catalogue') }}">CATALOGUE</a></div>
   </div>
 </section>
 

@@ -11,7 +11,7 @@
       <div class="tagline">{{ $c['tagline'] }}</div>
       <div class="date-ticket"><small>SAVE THE DATE</small><b>{{ $c['date'] }}</b></div>
       <div class="venue">{{ $c['venue'] }}<span>{{ $c['studios'] }}</span></div>
-      <div class="cta"><a class="btn" href="#tickets">BUY TICKET</a><a class="btn ghost" href="{{ route('catalogue') }}">CATALOGUE</a></div>
+      <div class="cta"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a><a class="btn ghost" href="{{ route('catalogue') }}">CATALOGUE</a></div>
     </div>
     <div class="art"><img src="/img/maskot-hero-v2.webp" alt="Festival tiger mascot" width="900" height="1125"></div>
   </div>
@@ -42,8 +42,7 @@
           <span class="pill" style="align-self:flex-start">{{ $t['name'] }}</span>
           <div class="price">{{ $t['price'] }} <small>/ seat</small></div>
           <ul>@foreach ($t['perks'] as $p)<li>{{ $p }}</li>@endforeach</ul>
-          {{-- tujuan tombol diganti ke gerbang passkey saat fase tiket dibangun --}}
-          <a class="btn" href="#tickets">Buy {{ $t['name'] }} Ticket</a>
+          <a class="btn" href="{{ route('tickets', ['type' => strtolower($t['name'])]) }}">Buy {{ $t['name'] }} Ticket</a>
         </div>
       @endforeach
     </div>

@@ -22,7 +22,7 @@
       <a href="{{ route('catalogue') }}" @class(['on' => request()->routeIs('catalogue*')])>Catalogue</a>
       <a href="{{ route('faqs') }}" @class(['on' => request()->routeIs('faqs')])>FAQs</a>
     </nav>
-    <a class="btn sm" href="{{ $home }}#tickets">BUY TICKET</a>
+    <a class="btn sm" href="{{ route('tickets') }}">BUY TICKET</a>
     <button class="burger" type="button" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
   </div>
 </header>
@@ -36,6 +36,7 @@
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
     </div>
     <div><h4>Contact</h4><ul>
+      <li><a href="{{ route('orders.find') }}">Find my order</a></li>
       <li><a href="mailto:{{ $c['contact']['email'] }}">{{ $c['contact']['email'] }}</a></li>
       <li><a href="https://wa.me/{{ preg_replace('/\D/', '', $c['contact']['whatsapp']) }}" target="_blank" rel="noopener">WhatsApp {{ $c['contact']['whatsapp'] }}</a></li>
       <li><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($c['contact']['address']) }}" target="_blank" rel="noopener">{{ $c['contact']['address'] }}</a></li>

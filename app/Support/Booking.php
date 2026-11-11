@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Support;
+
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
+use Illuminate\Support\Facades\DB;
+
+class Booking
+{
+    public static function setting(string $key): string
+    {
+        return (string) DB::table('settings')->where('key', $key)->value('value');
+    }
+
+    public static function price(string $type): int
+    {
+        return (int) self::setting($type === 'STUDENT' ? 'price_student' : 'price_parents');
+    }
+
+    /**
+     * Order PENDING yang lewat batas waktu: tiket dilepas (kursi bebas), NISN dilepas.
+     * Dipanggil sebelum baca/tulis kursi, jadi tidak butuh cron.
+     * Waktu dikirim dari PHP (bukan NOW() MySQL) supaya zona waktunya pasti sama.
+     */
+    public static function sweepExpired(): void
+    {
+        $now = now()->toDateTimeString();
+
+        DB::transaction(function () use ($now) {
+            DB::update(
+                "UPDATE tickets t JOIN orders o ON o.id = t.order_id
+                 SET t.status = 'RELEASED', t.seat_lock = NULL, t.updated_at = ?
+                 WHERE o.status = 'PENDING' AND o.expires_at <= ? AND t.status = 'HELD'",
+                [$now, $now]
+            );
+            DB::update(
+                "UPDATE orders SET status = 'EXPIRED', nisn_lock = NULL, updated_at = ?
+                 WHERE status = 'PENDING' AND expires_at <= ?",
+                [$now, $now]
+            );
+        });
+    }
+
+    public static function rupiah(int $n): string
+    {
+        return 'Rp'.number_format($n, 0, ',', '.');
+    }
+
+    public static function qrSvg(string $text): string
+    {
+        $svg = (new Writer(new ImageRenderer(new RendererStyle(220, 1), new SvgImageBackEnd)))->writeString($text);
+
+        return preg_replace('/^<\?xml[^>]*>\s*/', '', $svg);
+    }
+}

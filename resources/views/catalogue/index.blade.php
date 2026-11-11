@@ -9,7 +9,7 @@
     <div class="grid g-films">
       @foreach (config('festival.films') as $f) @include('catalogue._card', ['f' => $f]) @endforeach
     </div>
-    <div class="center"><a class="btn" href="{{ route('home') }}#tickets">BUY TICKET</a></div>
+    <div class="center"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a></div>
   </div>
 </section>
 @endsection

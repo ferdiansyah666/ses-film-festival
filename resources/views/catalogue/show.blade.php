@@ -13,7 +13,7 @@
         <p>{{ $f['summary'] }}</p>
         <h3>Filmmakers</h3>
         <ul>@foreach ($f['filmmakers'] as $m)<li>{{ $m }}</li>@endforeach</ul>
-        <div class="cta" style="margin-top:28px"><a class="btn" href="{{ route('home') }}#tickets">BUY TICKET</a><a class="btn ghost" href="{{ route('catalogue') }}">ALL FILMS</a></div>
+        <div class="cta" style="margin-top:28px"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a><a class="btn ghost" href="{{ route('catalogue') }}">ALL FILMS</a></div>
       </div>
     </div>
   </div>
