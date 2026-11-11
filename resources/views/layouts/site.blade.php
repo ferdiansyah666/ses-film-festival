@@ -35,8 +35,17 @@
       <div class="endorse"><img src="/img/ses-logo-full.webp" alt="Surabaya European School"><div><strong style="color:#fff">Surabaya European School</strong><br><small>Official endorsement</small></div></div>
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
     </div>
-    <div><h4>Contact</h4><ul><li>{{ $c['contact']['email'] }}</li><li>WhatsApp {{ $c['contact']['whatsapp'] }}</li><li>{{ $c['contact']['address'] }}</li></ul></div>
-    <div><h4>Follow us</h4><ul><li>Instagram @surabayaeuropeanschool</li><li>Facebook surabayaeuropeanschool</li><li>TikTok @surabayaeuropeanschool</li><li><a href="https://www.surabayaeuropeanschool.com/" rel="noopener">Admissions: How to Apply</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:{{ $c['contact']['email'] }}">{{ $c['contact']['email'] }}</a></li>
+      <li><a href="https://wa.me/{{ preg_replace('/\D/', '', $c['contact']['whatsapp']) }}" target="_blank" rel="noopener">WhatsApp {{ $c['contact']['whatsapp'] }}</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($c['contact']['address']) }}" target="_blank" rel="noopener">{{ $c['contact']['address'] }}</a></li>
+    </ul></div>
+    <div><h4>Follow us</h4><ul>
+      <li><a href="https://www.instagram.com/surabayaeuropeanschool" target="_blank" rel="noopener">Instagram @surabayaeuropeanschool</a></li>
+      <li><a href="https://www.facebook.com/surabayaeuropeanschool" target="_blank" rel="noopener">Facebook surabayaeuropeanschool</a></li>
+      <li><a href="https://www.tiktok.com/@surabayaeuropeanschool" target="_blank" rel="noopener">TikTok @surabayaeuropeanschool</a></li>
+      <li><a href="https://www.surabayaeuropeanschool.com/how-to-apply" target="_blank" rel="noopener">Admissions: How to Apply</a></li>
+    </ul></div>
     <img class="fmask" src="/img/maskot-footer.webp" alt="" loading="lazy">
   </div>
   <div class="copy">&copy; {{ date('Y') }} Surabaya European School &middot; SES Short Film Festival</div>

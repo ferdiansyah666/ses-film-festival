@@ -194,3 +194,22 @@ footer ul{list-style:none;display:grid;gap:6px}
 }
 .g-films{grid-template-columns:repeat(4,1fr)}
 @media (min-width:761px) and (max-width:1000px){.g-films{grid-template-columns:repeat(3,1fr)}}
+footer li a:hover{color:var(--yellow);text-decoration:underline}
+
+/* hero: lebih lega */
+.hero .wrap{gap:56px}
+.hero .lockup{max-width:430px;margin:0 0 34px -8px}
+.hero .title{font-size:36px;font-stretch:112%;letter-spacing:.5px;margin:0 0 10px}
+.hero .tagline{font-size:19px;font-weight:600;margin-bottom:34px}
+.hero .date-ticket{margin:0 0 18px;padding:8px 22px}
+.hero .date-ticket b{font-size:22px}
+.hero .venue{font-size:16px;margin-bottom:34px}
+.hero .venue span{font-size:15px;font-weight:500;margin-top:2px}
+@media (max-width:760px){
+  .hero .lockup{max-width:300px;margin:0 0 24px}
+  .hero .title{font-size:28px}
+  .hero .tagline{font-size:17px;margin-bottom:24px}
+  .hero .date-ticket b{font-size:19px}
+  .hero .venue{margin-bottom:24px}
+}
+@media (max-width:760px){.hero .art img{max-width:280px}.hero .wrap{gap:12px}}
