@@ -7,14 +7,14 @@
 <meta name="description" content="@yield('description', 'SES Short Film Festival. '.config('festival.title').' '.config('festival.tagline'))">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 @vite(['resources/css/site.css', 'resources/js/app.js'])
 </head>
 <body>
 @php $c = config('festival'); $home = route('home'); @endphp
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="{{ $home }}"><img src="/img/ses-logo-full.webp" alt="Surabaya European School"></a>
+    <a class="brand" href="{{ $home }}"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"></a>
     <nav>
       <a href="{{ $home }}" @class(['on' => request()->routeIs('home')])>Home</a>
       <a href="{{ $home }}#tickets">Ticket</a>
@@ -32,7 +32,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="endorse"><img src="/img/ses-logo-full.webp" alt="Surabaya European School"><div><strong style="color:#fff">Surabaya European School</strong><br><small>Official endorsement</small></div></div>
+      <div class="endorse"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><div><strong>Surabaya European School</strong><small>Official endorsement</small></div></div>
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
     </div>
     <div><h4>Contact</h4><ul>
@@ -47,7 +47,7 @@
       <li><a href="https://www.tiktok.com/@surabayaeuropeanschool" target="_blank" rel="noopener">TikTok @surabayaeuropeanschool</a></li>
       <li><a href="https://www.surabayaeuropeanschool.com/how-to-apply" target="_blank" rel="noopener">Admissions: How to Apply</a></li>
     </ul></div>
-    <img class="fmask" src="/img/maskot-footer.webp" alt="" loading="lazy">
+    <i class="orb"></i>
   </div>
   <div class="copy">&copy; {{ date('Y') }} Surabaya European School &middot; SES Short Film Festival</div>
 </footer>

@@ -7,9 +7,7 @@
   $studioId = (int) old('studio_id', $studios[0]->id ?? 0);
   $oldSeats = array_map('intval', (array) old('seats', []));
 @endphp
-<section class="pagehead">
-  <div class="wrap"><div class="eyebrow">SES Short Film Festival</div><h1>Buy Tickets</h1><p>{{ config('festival.date') }} &middot; {{ config('festival.venue') }}</p></div>
-</section>
+@include('partials.pagehead', ['title' => 'Buy Tickets', 'sub' => config('festival.date').' · '.config('festival.venue')])
 
 <section class="paper">
   <div class="wrap">
@@ -69,7 +67,7 @@
                 @endfor
               @endforeach
             </div>
-            <div class="screen">SCREEN</div>
+            <div class="screen-bar">SCREEN</div>
           </div>
         @endforeach
         @error('seats')<small class="err">{{ $message }}</small>@enderror
@@ -114,7 +112,7 @@
         </div>
       </div>
 
-      <div class="summary card">
+      <div class="summary card glow">
         <div><small>Total</small><b id="total">Rp0</b><small class="note-hold">Your seats are held for {{ $holdHours }} hours after booking while you pay by bank transfer.</small></div>
         <button class="btn" type="submit">Book &amp; Pay</button>
       </div>

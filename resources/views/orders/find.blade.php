@@ -1,12 +1,10 @@
 @extends('layouts.site')
 @section('title', 'Find Your Order | SES Short Film Festival')
 @section('content')
-<section class="pagehead">
-  <div class="wrap"><div class="eyebrow">SES Short Film Festival</div><h1>Find Your Order</h1><p>Check your payment status or get your QR ticket.</p></div>
-</section>
+@include('partials.pagehead', ['title' => 'Find Your Order', 'sub' => 'Check your payment status or get your QR ticket.', 'flip' => true])
 <section class="paper">
-  <div class="wrap">
-    <form class="card form narrow" method="POST" action="{{ route('orders.lookup') }}">
+  <div class="wrap gate">
+    <form class="card form" method="POST" action="{{ route('orders.lookup') }}">
       @csrf
       <p class="muted">Enter the email and WhatsApp number you used when booking.</p>
       <label class="field">
@@ -21,6 +19,7 @@
       </label>
       <button class="btn" type="submit">Find Order</button>
     </form>
+    <img src="/img/maskot-stand.webp" alt="" width="352" height="720" style="width:170px">
   </div>
 </section>
 @endsection

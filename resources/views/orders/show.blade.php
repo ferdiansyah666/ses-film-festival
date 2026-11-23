@@ -13,9 +13,7 @@
   ][$order->status];
   $seatList = collect($tickets)->pluck('seat')->join(', ');
 @endphp
-<section class="pagehead">
-  <div class="wrap"><div class="eyebrow">Booking code</div><h1>{{ $order->booking_code }}</h1><p>{{ $labels[0] }}</p></div>
-</section>
+@include('partials.pagehead', ['eyebrow' => 'Booking code', 'title' => $order->booking_code, 'sub' => $labels[0], 'flip' => true])
 
 <section class="paper">
   <div class="wrap narrow-wrap">
@@ -53,7 +51,7 @@
       <div class="card pay">
         <h2>Pay by bank transfer</h2>
         <small>Transfer exactly</small>
-        <div class="amount">{{ Booking::rupiah($order->total_amount) }}</div>
+        <div class="amount grad-text">{{ Booking::rupiah($order->total_amount) }}</div>
         <p class="muted small">{{ $order->qty }} &times; {{ Booking::rupiah($order->unit_price) }} + unique code {{ $order->unique_code }}. The unique code helps us match your transfer, so please do not round the amount.</p>
         <div class="bank">
           @if (trim($bank) !== '')
@@ -95,7 +93,7 @@
       <div class="center"><a class="btn" href="{{ route('tickets') }}">Book Again</a></div>
     @endif
 
-    <p class="muted small center">Questions? WhatsApp {{ config('festival.contact.whatsapp') }} and mention booking code {{ $order->booking_code }}.</p>
+    <p class="muted small" style="text-align:center;margin-top:24px">Questions? WhatsApp {{ config('festival.contact.whatsapp') }} and mention booking code {{ $order->booking_code }}.</p>
   </div>
 </section>
 @endsection

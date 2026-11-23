@@ -1,10 +1,9 @@
 @extends('layouts.site')
 @section('title', 'Catalogue | SES Short Film Festival')
 @section('content')
-<section class="pagehead">
-  <div class="wrap"><div class="eyebrow">SES Short Film Festival</div><h1>Catalogue</h1><p>Ten short films by SES students.</p></div>
-</section>
-<section class="dark on-dark">
+@include('partials.pagehead', ['title' => 'Catalogue', 'sub' => 'Ten short films by SES students.'])
+<section class="paper">
+  <i class="orb" style="--s:56px;right:5%;top:60px"></i>
   <div class="wrap">
     <div class="grid g-films">
       @foreach (config('festival.films') as $f) @include('catalogue._card', ['f' => $f]) @endforeach
