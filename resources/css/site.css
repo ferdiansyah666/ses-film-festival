@@ -29,9 +29,9 @@ h1,h2,h3,h4{font-weight:600;line-height:1.2}
 .grad-text{background:var(--bright);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* hiasan: orb kaca, filmstrip, bintang */
-.orb{position:absolute;width:var(--s,64px);aspect-ratio:1;background:url(/img/orb.webp) center/contain no-repeat;pointer-events:none;z-index:0}
-.fs{position:absolute;width:var(--w,300px);aspect-ratio:16/5;background:url(/img/filmstrip-copper.svg) center/100% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));pointer-events:none;z-index:0}
-.fs.blue{background-image:url(/img/filmstrip-blue.svg)}
+.orb{position:absolute;width:var(--s,64px);aspect-ratio:1;background:url(../../public/img/orb.webp) center/contain no-repeat;pointer-events:none;z-index:0}
+.fs{position:absolute;width:var(--w,300px);aspect-ratio:16/5;background:url(../../public/img/filmstrip-copper.svg) center/100% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));pointer-events:none;z-index:0}
+.fs.blue{background-image:url(../../public/img/filmstrip-blue.svg)}
 .stars::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:
   radial-gradient(1.5px 1.5px at 8% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 38%,#fff 98%,transparent),
   radial-gradient(2px 2px at 35% 8%,#fff 98%,transparent),radial-gradient(1px 1px at 48% 30%,#fff 98%,transparent),
@@ -89,7 +89,7 @@ button.btn{font-family:inherit}
 .lockup{font-weight:700;line-height:1.08;font-size:clamp(40px,9.4vw,94px)}
 .lockup .lk1{display:flex;align-items:center;justify-content:center;gap:.25em}
 .lockup small{font-size:.26em;font-weight:600;line-height:1.12;text-align:left;-webkit-text-stroke:1px var(--outline)}
-.lockup .o{display:inline-block;width:.8em;aspect-ratio:1;background:url(/img/orb.webp) center/contain no-repeat;vertical-align:-.08em}
+.lockup .o{display:inline-block;width:.8em;aspect-ratio:1;background:url(../../public/img/orb.webp) center/contain no-repeat;vertical-align:-.08em}
 /* gambar penonton: layar di gambar = 76.9% lebar mulai 11.5%, tepi bawah layar di 17.1% tinggi */
 .audience{display:block;width:130%;max-width:none;margin:-9% 0 0 -15%;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .hero-info{position:relative;z-index:1;margin-top:-6%}
@@ -132,7 +132,7 @@ button.btn{font-family:inherit}
 .prose{max-width:820px;margin:80px auto 40px;text-align:center}
 .prose h2{font-size:32px;margin-bottom:20px}
 .val{position:relative}
-.val::before{content:"";display:block;width:36px;height:36px;margin-bottom:16px;background:url(/img/orb.webp) center/contain no-repeat}
+.val::before{content:"";display:block;width:36px;height:36px;margin-bottom:16px;background:url(../../public/img/orb.webp) center/contain no-repeat}
 .val h3{font-size:20px;margin-bottom:10px;background:var(--bright);-webkit-background-clip:text;background-clip:text;color:transparent}
 .val p{color:var(--dim);font-size:15px}
 .note{max-width:820px;margin:48px auto 0;padding:24px 32px;text-align:center;font-weight:500;font-size:17px}
@@ -228,7 +228,7 @@ footer .orb{position:static;--s:72px}
 .alert strong{color:#fff}
 .gate{display:flex;align-items:center;justify-content:center;gap:56px}
 .gate .card{flex:0 1 520px;padding:40px}
-.gate .card::before{content:"";width:48px;height:48px;background:url(/img/orb.webp) center/contain no-repeat}
+.gate .card::before{content:"";width:48px;height:48px;background:url(../../public/img/orb.webp) center/contain no-repeat}
 .gate.plain .card::before{display:none}
 .gate>img{width:200px;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
 
