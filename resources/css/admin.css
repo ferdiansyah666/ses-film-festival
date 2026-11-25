@@ -31,6 +31,7 @@ h2{font-size:15px;margin-bottom:14px}
 .who{color:var(--mute);font-size:14px}
 .burger{display:none;background:none;border:0;padding:6px;border-radius:8px;cursor:pointer;color:var(--ink)}
 main{padding:24px 28px 60px;max-width:1240px}
+main:has(>.login){max-width:none} /* halaman login: kartu di tengah layar, bukan di tengah kotak 1240px */
 
 /* ---------- komponen umum ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
