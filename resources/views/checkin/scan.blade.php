@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,34 +14,34 @@
 <body>
 <header class="top">
   <div class="brand"><img src="/img/ses-logo-white.webp" alt="" width="46" height="30"><b>Check-in SFF</b></div>
-  <form method="POST" action="{{ route('checkin.logout') }}">@csrf<button type="submit">Keluar</button></form>
+  <form method="POST" action="{{ route('checkin.logout') }}">@csrf<button type="submit">Log out</button></form>
 </header>
 <main class="sc">
   <div>
-    <p class="hint">Sudah masuk / tiket lunas</p>
+    <p class="hint">Checked in / paid tickets</p>
     <div class="stats" id="stats">
       @foreach ($stats as $s)<div><small>{{ $s->name }}</small><b>{{ $s->used }} / {{ $s->sold }}</b></div>@endforeach
     </div>
   </div>
 
-  <div class="res" id="result"><span>Arahkan kamera ke QR tiket.</span></div>
+  <div class="res" id="result"><span>Point the camera at the ticket QR code.</span></div>
 
   <div class="cam">
     <video id="video" playsinline muted></video>
     <canvas id="canvas" hidden></canvas>
-    <button class="btn" id="start" type="button">Mulai kamera</button>
+    <button class="btn" id="start" type="button">Start camera</button>
   </div>
 
-  <label>Pintu studio ini
+  <label>This studio door
     <select id="studio">
-      <option value="0">Semua studio</option>
+      <option value="0">All studios</option>
       @foreach ($stats as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach
     </select>
   </label>
 
   <form class="manual" id="manual">
-    <label>Kode tiket (cadangan)<input id="token" autocomplete="off" maxlength="64"></label>
-    <button class="btn" type="submit">Cek</button>
+    <label>Ticket code (backup)<input id="token" autocomplete="off" maxlength="64"></label>
+    <button class="btn" type="submit">Check</button>
   </form>
 </main>
 </body>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,12 +17,12 @@
   @csrf
   <h1>Check-in SFF</h1>
   @if ($enabled)
-    <p>Masukkan PIN scanner dari panitia.</p>
+    <p>Enter the scanner PIN from the committee.</p>
     <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="off" required autofocus maxlength="30"></label>
     @error('pin')<p class="err">{{ $message }}</p>@enderror
-    <button class="btn" type="submit" style="margin-top:12px;width:100%">Masuk</button>
+    <button class="btn" type="submit" style="margin-top:12px;width:100%">Unlock</button>
   @else
-    <p>Scanner belum diaktifkan. Admin perlu mengisi PIN scanner di menu Pengaturan.</p>
+    <p>The scanner is not active yet. An admin needs to set the scanner PIN under Settings.</p>
   @endif
 </form>
 </div>

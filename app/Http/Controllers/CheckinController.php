@@ -38,14 +38,14 @@ class CheckinController extends Controller
         $key = 'scanner-pin:'.$request->ip();
 
         if ($hash === '') {
-            throw ValidationException::withMessages(['pin' => 'Scanner belum diaktifkan. Admin perlu mengisi PIN di Pengaturan.']);
+            throw ValidationException::withMessages(['pin' => 'The scanner is not active yet. An admin needs to set the PIN under Settings.']);
         }
         if (RateLimiter::tooManyAttempts($key, 10)) {
-            throw ValidationException::withMessages(['pin' => 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.']);
+            throw ValidationException::withMessages(['pin' => 'Too many attempts. Try again in a few minutes.']);
         }
         if (! Hash::check(trim($request->input('pin')), $hash)) {
             RateLimiter::hit($key, 300);
-            throw ValidationException::withMessages(['pin' => 'PIN salah.']);
+            throw ValidationException::withMessages(['pin' => 'Incorrect PIN.']);
         }
 
         RateLimiter::clear($key);
@@ -71,16 +71,16 @@ class CheckinController extends Controller
 
         $t = $this->ticket($token);
         if (! $t) {
-            return $this->reply('INVALID', 'QR tidak dikenal. Bukan tiket festival ini.');
+            return $this->reply('INVALID', 'Unknown QR code. This is not a ticket for this festival.');
         }
         if ($t->status === 'HELD') {
-            return $this->reply('NOT_PAID', 'Tiket belum lunas.', $t);
+            return $this->reply('NOT_PAID', 'This ticket is not paid yet.', $t);
         }
         if ($t->status === 'RELEASED') {
-            return $this->reply('NOT_PAID', 'Tiket sudah dibatalkan atau kedaluwarsa.', $t);
+            return $this->reply('NOT_PAID', 'This ticket was cancelled or has expired.', $t);
         }
         if ($door && $door !== (int) $t->studio_id) {
-            return $this->reply('WRONG_STUDIO', "Tiket ini untuk {$t->studio}, bukan studio ini.", $t);
+            return $this->reply('WRONG_STUDIO', "This ticket is for {$t->studio}, not this studio.", $t);
         }
 
         // Atomik: dua scanner yang memindai QR yang sama bersamaan, hanya satu yang berhasil masuk.
@@ -90,12 +90,12 @@ class CheckinController extends Controller
             [$now, $now, $t->id]
         );
         if ($first) {
-            return $this->reply('OK', 'Silakan masuk.', $t, $now);
+            return $this->reply('OK', 'Welcome, please enter.', $t, $now);
         }
 
         $t = $this->ticket($token);
 
-        return $this->reply('AGAIN', 'Tiket ini sudah dipakai masuk.', $t, $t->checked_in_at);
+        return $this->reply('AGAIN', 'This ticket has already been used to enter.', $t, $t->checked_in_at);
     }
 
     private function ticket(string $token)

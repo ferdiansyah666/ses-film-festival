@@ -4,29 +4,29 @@
 @php use App\Support\Booking; use App\Http\Controllers\AdminController; @endphp
 
 <form class="filters" method="GET">
-  <label>Cari
-    <input type="search" name="q" value="{{ request('q') }}" placeholder="Kode, nama, email, WA, ID Number, nominal">
+  <label>Search
+    <input type="search" name="q" value="{{ request('q') }}" placeholder="Code, name, email, WhatsApp, ID Number, amount">
   </label>
   <label>Status
     <select name="status">
-      <option value="">Semua</option>
+      <option value="">All</option>
       @foreach (AdminController::STATUS as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach
     </select>
   </label>
-  <label>Jenis
+  <label>Type
     <select name="type">
-      <option value="">Semua</option>
+      <option value="">All</option>
       <option value="STUDENT" @selected(request('type') === 'STUDENT')>Student</option>
       <option value="PARENTS" @selected(request('type') === 'PARENTS')>Parents</option>
     </select>
   </label>
-  <button class="btn" type="submit">@include('admin.icon', ['n' => 'search'])Terapkan</button>
+  <button class="btn" type="submit">@include('admin.icon', ['n' => 'search'])Apply</button>
   <a class="btn line" href="{{ route('admin.orders.export', request()->query()) }}">@include('admin.icon', ['n' => 'download'])Export CSV</a>
 </form>
 
 <div class="card tablewrap">
   <table>
-    <thead><tr><th>Kode</th><th>Status</th><th>Nama</th><th class="hm">Siswa / anak</th><th class="hs">Studio &middot; kursi</th><th class="num hs">Nominal</th><th class="hm">Dibuat</th><th class="num">Aksi</th></tr></thead>
+    <thead><tr><th>Code</th><th>Status</th><th>Name</th><th class="hm">Student / child</th><th class="hs">Studio &middot; seats</th><th class="num hs">Amount</th><th class="hm">Created</th><th class="num">Actions</th></tr></thead>
     <tbody>
       @forelse ($orders as $o)
         <tr>
@@ -41,20 +41,20 @@
             <div class="rowact">
               <a class="ib" data-tip="Detail" aria-label="Detail" href="{{ route('admin.orders.show', $o->id) }}">@include('admin.icon', ['n' => 'eye'])</a>
               @if ($o->status === 'WAITING_VERIFY')
-                <form method="POST" action="{{ route('admin.orders.approve', $o->id) }}" onsubmit="return confirm('Setujui pembayaran {{ $o->booking_code }}?')">
-                  @csrf<button class="ib ok" type="submit" data-tip="Setujui" aria-label="Setujui">@include('admin.icon', ['n' => 'check'])</button>
+                <form method="POST" action="{{ route('admin.orders.approve', $o->id) }}" onsubmit="return confirm('Approve payment {{ $o->booking_code }}?')">
+                  @csrf<button class="ib ok" type="submit" data-tip="Approve" aria-label="Approve">@include('admin.icon', ['n' => 'check'])</button>
                 </form>
               @endif
               @if (in_array($o->status, ['PENDING', 'WAITING_VERIFY', 'PAID'], true))
-                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Batalkan order {{ $o->booking_code }}? Kursi dan ID Number akan dilepas.')">
-                  @csrf<button class="ib bad" type="submit" data-tip="Batalkan" aria-label="Batalkan">@include('admin.icon', ['n' => 'x'])</button>
+                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Cancel order {{ $o->booking_code }}? The seats and ID Number will be released.')">
+                  @csrf<button class="ib bad" type="submit" data-tip="Cancel" aria-label="Cancel">@include('admin.icon', ['n' => 'x'])</button>
                 </form>
               @endif
             </div>
           </td>
         </tr>
       @empty
-        <tr><td colspan="8" class="muted">Belum ada order.</td></tr>
+        <tr><td colspan="8" class="muted">No orders yet.</td></tr>
       @endforelse
     </tbody>
   </table>
@@ -67,5 +67,5 @@
     @endforeach
   </div>
 @endif
-<p class="muted small" style="margin-top:12px">{{ $orders->total() }} order</p>
+<p class="muted small" style="margin-top:12px">{{ $orders->total() }} orders</p>
 @endsection

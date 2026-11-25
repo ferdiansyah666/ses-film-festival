@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,14 +18,14 @@
     <div class="sb-brand"><img src="/img/ses-logo-white.webp" alt="" width="52" height="34"><div><b>SES Short Film Festival</b><small>Admin panel</small></div></div>
     <nav>
       <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>@include('admin.icon', ['n' => 'dash'])Dashboard</a>
-      <a href="{{ route('admin.orders') }}" @class(['on' => request()->routeIs('admin.orders*')])>@include('admin.icon', ['n' => 'orders'])Order</a>
-      <a href="{{ route('admin.seats') }}" @class(['on' => request()->routeIs('admin.seats')])>@include('admin.icon', ['n' => 'seats'])Denah kursi</a>
+      <a href="{{ route('admin.orders') }}" @class(['on' => request()->routeIs('admin.orders*')])>@include('admin.icon', ['n' => 'orders'])Orders</a>
+      <a href="{{ route('admin.seats') }}" @class(['on' => request()->routeIs('admin.seats')])>@include('admin.icon', ['n' => 'seats'])Seat map</a>
       <a href="{{ route('admin.checkin') }}" @class(['on' => request()->routeIs('admin.checkin')])>@include('admin.icon', ['n' => 'scan'])Check-in</a>
-      <a href="{{ route('admin.settings') }}" @class(['on' => request()->routeIs('admin.settings')])>@include('admin.icon', ['n' => 'settings'])Pengaturan</a>
+      <a href="{{ route('admin.settings') }}" @class(['on' => request()->routeIs('admin.settings')])>@include('admin.icon', ['n' => 'settings'])Settings</a>
     </nav>
     <div class="sb-foot">
-      <a href="{{ route('home') }}" target="_blank" rel="noopener">@include('admin.icon', ['n' => 'external'])Lihat situs</a>
-      <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">@include('admin.icon', ['n' => 'logout'])Keluar</button></form>
+      <a href="{{ route('home') }}" target="_blank" rel="noopener">@include('admin.icon', ['n' => 'external'])View site</a>
+      <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">@include('admin.icon', ['n' => 'logout'])Log out</button></form>
     </div>
   </aside>
   <div class="sb-back" id="sbback"></div>

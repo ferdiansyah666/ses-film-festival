@@ -14,11 +14,11 @@ use Illuminate\Validation\ValidationException;
 class AdminController extends Controller
 {
     public const STATUS = [
-        'WAITING_VERIFY' => 'Perlu verifikasi',
-        'PENDING' => 'Menunggu bayar',
-        'PAID' => 'Lunas',
-        'EXPIRED' => 'Kedaluwarsa',
-        'CANCELLED' => 'Dibatalkan',
+        'WAITING_VERIFY' => 'Needs verification',
+        'PENDING' => 'Awaiting payment',
+        'PAID' => 'Paid',
+        'EXPIRED' => 'Expired',
+        'CANCELLED' => 'Cancelled',
     ];
 
     // ---------------------------------------------------------------- login
@@ -34,11 +34,11 @@ class AdminController extends Controller
         $key = 'admin-login:'.$request->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['email' => 'Terlalu banyak percobaan. Coba lagi '.RateLimiter::availableIn($key).' detik lagi.']);
+            throw ValidationException::withMessages(['email' => 'Too many attempts. Try again in '.RateLimiter::availableIn($key).' seconds.']);
         }
         if (! Auth::attempt($cred, true)) {
             RateLimiter::hit($key, 60);
-            throw ValidationException::withMessages(['email' => 'Email atau password salah.']);
+            throw ValidationException::withMessages(['email' => 'Incorrect email or password.']);
         }
 
         RateLimiter::clear($key);
@@ -146,7 +146,7 @@ class AdminController extends Controller
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM supaya Excel baca UTF-8
-            fputcsv($out, ['Kode', 'Status', 'Jenis', 'Nama pembeli', 'Email', 'WhatsApp', 'ID Number', 'Nama siswa/anak', 'Kelas', 'Studio', 'Kursi', 'Qty', 'Total', 'Dibuat', 'Diverifikasi']);
+            fputcsv($out, ['Code', 'Status', 'Type', 'Buyer name', 'Email', 'WhatsApp', 'ID Number', 'Student/child name', 'Class', 'Studio', 'Seats', 'Qty', 'Total', 'Created', 'Verified']);
             foreach ($rows as $o) {
                 fputcsv($out, [$o->booking_code, self::STATUS[$o->status] ?? $o->status, $o->ticket_type, $o->buyer_name, $o->buyer_email,
                     $o->buyer_phone, $o->id_number, $o->student_name, $o->class_name, $o->studio, $o->seats, $o->qty, $o->total_amount,
@@ -203,14 +203,14 @@ class AdminController extends Controller
             return $ok;
         });
 
-        return back()->with($ok ? 'ok' : 'err', $ok ? 'Pembayaran disetujui, tiket QR aktif.' : 'Order ini tidak sedang menunggu verifikasi.');
+        return back()->with($ok ? 'ok' : 'err', $ok ? 'Payment approved, QR tickets are active.' : 'This order is not waiting for verification.');
     }
 
     // Tolak = bukti tidak valid. Order balik ke "menunggu bayar" dengan batas waktu baru,
     // kursi tetap ditahan, pembeli lihat alasannya dan bisa upload ulang. Tidak upload = kedaluwarsa otomatis.
     public function reject(Request $request, int $id)
     {
-        $data = $request->validate(['reason' => 'required|string|max:200'], [], ['reason' => 'alasan']);
+        $data = $request->validate(['reason' => 'required|string|max:200'], [], ['reason' => 'reason']);
         $now = now();
 
         $ok = DB::update(
@@ -219,7 +219,7 @@ class AdminController extends Controller
             [$data['reason'], $now->copy()->addHours((int) Booking::setting('hold_hours')), Auth::id(), $now, $now, $id]
         );
 
-        return back()->with($ok ? 'ok' : 'err', $ok ? 'Bukti ditolak. Pembeli diminta upload ulang.' : 'Order ini tidak sedang menunggu verifikasi.');
+        return back()->with($ok ? 'ok' : 'err', $ok ? 'Receipt rejected. The buyer has been asked to upload again.' : 'This order is not waiting for verification.');
     }
 
     // Batal = kursi & ID Number dilepas permanen. Untuk order PAID, refund diurus di luar sistem.
@@ -239,7 +239,7 @@ class AdminController extends Controller
             return $ok;
         });
 
-        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order dibatalkan. Kursi dan ID Number sudah dilepas.' : 'Order ini sudah tidak aktif.');
+        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order cancelled. The seats and ID Number have been released.' : 'This order is no longer active.');
     }
 
     // ---------------------------------------------------------------- denah: tutup / buka kursi
@@ -286,7 +286,7 @@ class AdminController extends Controller
         DB::table('seats')->where('studio_id', $data['studio_id'])->whereNotIn('id', $held)
             ->update(['is_active' => DB::raw($blocked ? 'id NOT IN ('.implode(',', $blocked).')' : '1')]);
 
-        return back()->with('ok', 'Denah disimpan.');
+        return back()->with('ok', 'Seat map saved.');
     }
 
     // ---------------------------------------------------------------- pengaturan
@@ -309,8 +309,8 @@ class AdminController extends Controller
             'passkey' => 'nullable|string|min:4|max:100',
             'scanner_pin' => 'nullable|string|min:4|max:20',
         ], [], [
-            'price_student' => 'harga Student', 'price_parents' => 'harga Parents', 'hold_hours' => 'lama hold',
-            'max_parents_qty' => 'maks kursi Parents', 'bank_info' => 'info rekening', 'passkey' => 'passkey baru', 'scanner_pin' => 'PIN scanner',
+            'price_student' => 'Student price', 'price_parents' => 'Parents price', 'hold_hours' => 'hold time',
+            'max_parents_qty' => 'max Parents seats', 'bank_info' => 'bank info', 'passkey' => 'new passkey', 'scanner_pin' => 'scanner PIN',
         ]);
 
         $now = now();
@@ -325,6 +325,6 @@ class AdminController extends Controller
             DB::table('settings')->updateOrInsert(['key' => $key], ['value' => $value, 'updated_at' => $now]);
         }
 
-        return back()->with('ok', 'Pengaturan disimpan.'.(isset($values['passkey_hash']) ? ' Passkey baru aktif.' : '').(isset($values['scanner_pin_hash']) ? ' PIN scanner baru aktif.' : ''));
+        return back()->with('ok', 'Settings saved.'.(isset($values['passkey_hash']) ? ' New passkey is active.' : '').(isset($values['scanner_pin_hash']) ? ' New scanner PIN is active.' : ''));
     }
 }

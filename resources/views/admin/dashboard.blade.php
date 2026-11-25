@@ -18,23 +18,23 @@
 
 <div class="grid g4">
   <a class="card stat" href="{{ route('admin.orders', ['status' => 'WAITING_VERIFY']) }}">
-    <div><small>Perlu verifikasi</small><b>{{ $counts['WAITING_VERIFY'] ?? 0 }}</b></div><span class="chip c-warn">@include('admin.icon', ['n' => 'inbox'])</span>
+    <div><small>Needs verification</small><b>{{ $counts['WAITING_VERIFY'] ?? 0 }}</b></div><span class="chip c-warn">@include('admin.icon', ['n' => 'inbox'])</span>
   </a>
   <a class="card stat" href="{{ route('admin.orders', ['status' => 'PENDING']) }}">
-    <div><small>Menunggu bayar</small><b>{{ $counts['PENDING'] ?? 0 }}</b></div><span class="chip c-blue">@include('admin.icon', ['n' => 'clock'])</span>
+    <div><small>Awaiting payment</small><b>{{ $counts['PENDING'] ?? 0 }}</b></div><span class="chip c-blue">@include('admin.icon', ['n' => 'clock'])</span>
   </a>
   <a class="card stat" href="{{ route('admin.orders', ['status' => 'PAID']) }}">
-    <div><small>Order lunas</small><b>{{ $counts['PAID'] ?? 0 }}</b></div><span class="chip c-ok">@include('admin.icon', ['n' => 'done'])</span>
+    <div><small>Paid orders</small><b>{{ $counts['PAID'] ?? 0 }}</b></div><span class="chip c-ok">@include('admin.icon', ['n' => 'done'])</span>
   </a>
   <div class="card stat">
-    <div><small>Pemasukan</small><b>{{ Booking::rupiah($revenue) }}</b></div><span class="chip c-acc">@include('admin.icon', ['n' => 'wallet'])</span>
+    <div><small>Revenue</small><b>{{ Booking::rupiah($revenue) }}</b></div><span class="chip c-acc">@include('admin.icon', ['n' => 'wallet'])</span>
   </div>
 </div>
 
 <div class="grid g21">
   <div class="card">
-    <h2>Kursi dipesan per hari <span class="muted small">&middot; 14 hari terakhir</span></h2>
-    <svg class="chart" viewBox="0 0 640 210" role="img" aria-label="Grafik kursi dipesan per hari">
+    <h2>Seats booked per day <span class="muted small">&middot; last 14 days</span></h2>
+    <svg class="chart" viewBox="0 0 640 210" role="img" aria-label="Chart of seats booked per day">
       @foreach ([0, 1, 2, 3, 4] as $g)
         @php $y = 170 - $g * 37.5; @endphp
         <line class="gl" x1="28" x2="640" y1="{{ $y }}" y2="{{ $y }}"/>
@@ -50,9 +50,9 @@
   </div>
 
   <div class="card">
-    <h2>Status order</h2>
+    <h2>Order status</h2>
     <div class="donutwrap">
-      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Komposisi status order">
+      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Order status breakdown">
         <circle cx="21" cy="21" r="15.9155" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
         @if ($totalOrders)
           @foreach ($colors as $st => $col)
@@ -65,7 +65,7 @@
           @endforeach
         @endif
         <text x="21" y="22.5" font-size="8" font-weight="800" fill="#fff">{{ $totalOrders }}</text>
-        <text x="21" y="28" font-size="3.4" fill="#B0B6D8">order</text>
+        <text x="21" y="28" font-size="3.4" fill="#B0B6D8">orders</text>
       </svg>
       <div class="dlegend">
         @foreach ($colors as $st => $col)
@@ -83,20 +83,20 @@
       $pc = fn ($n) => round($n / max(1, $s->total) * 100, 2);
     @endphp
     <div class="card">
-      <div class="row"><h2 style="margin:0">{{ $s->name }}</h2><span class="muted small">mulai {{ $s->starts_at }}</span></div>
-      <div class="big" style="margin-top:8px">{{ $sold }}<span class="muted small" style="font-weight:400"> / {{ $s->total }} kursi terjual</span></div>
+      <div class="row"><h2 style="margin:0">{{ $s->name }}</h2><span class="muted small">starts {{ $s->starts_at }}</span></div>
+      <div class="big" style="margin-top:8px">{{ $sold }}<span class="muted small" style="font-weight:400"> / {{ $s->total }} seats sold</span></div>
       <div class="prog">
         <span style="width:{{ $pc($sold) }}%;background:var(--ok)"></span>
         <span style="width:{{ $pc($held) }}%;background:#f2b35e"></span>
         <span style="width:{{ $pc($s->blocked) }}%;background:#5d6280"></span>
       </div>
       <div class="pl">
-        <span><i style="background:var(--ok)"></i>Terjual {{ $sold }}</span>
-        <span><i style="background:#f2b35e"></i>Ditahan {{ $held }}</span>
-        <span><i style="background:#5d6280"></i>Ditutup {{ $s->blocked }}</span>
-        <span><i style="background:rgba(255,255,255,.12)"></i>Kosong {{ $free }}</span>
+        <span><i style="background:var(--ok)"></i>Sold {{ $sold }}</span>
+        <span><i style="background:#f2b35e"></i>Held {{ $held }}</span>
+        <span><i style="background:#5d6280"></i>Closed {{ $s->blocked }}</span>
+        <span><i style="background:rgba(255,255,255,.12)"></i>Empty {{ $free }}</span>
       </div>
-      <p class="muted small" style="margin-top:10px">Sudah check-in: <b>{{ (int) $s->checked_in }}</b></p>
+      <p class="muted small" style="margin-top:10px">Checked in: <b>{{ (int) $s->checked_in }}</b></p>
     </div>
   @endforeach
 
@@ -104,20 +104,20 @@
     $stu = (int) ($types['STUDENT'] ?? 0); $par = (int) ($types['PARENTS'] ?? 0); $all = max(1, $stu + $par);
   @endphp
   <div class="card">
-    <h2>Jenis tiket <span class="muted small">&middot; order aktif</span></h2>
+    <h2>Ticket types <span class="muted small">&middot; active orders</span></h2>
     <div class="row"><span>Student</span><b>{{ $stu }}</b></div>
     <div class="prog"><span style="width:{{ $stu / $all * 100 }}%;background:var(--accent)"></span></div>
     <div class="row"><span>Parents</span><b>{{ $par }}</b></div>
     <div class="prog"><span style="width:{{ $par / $all * 100 }}%;background:#F2AB75"></span></div>
-    <p class="muted small">Total {{ $stu + $par }} kursi di order yang masih hidup.</p>
+    <p class="muted small">Total {{ $stu + $par }} seats in active orders.</p>
   </div>
 </div>
 
 <div class="card tablewrap">
-  <h2>Antrean verifikasi</h2>
+  <h2>Verification queue</h2>
   @if ($queue)
     <table>
-      <thead><tr><th>Kode</th><th>Nama</th><th class="hm">Tiket</th><th class="hs">Studio</th><th class="num">Nominal</th><th class="hm">Upload</th><th></th></tr></thead>
+      <thead><tr><th>Code</th><th>Name</th><th class="hm">Ticket</th><th class="hs">Studio</th><th class="num">Amount</th><th class="hm">Uploaded</th><th></th></tr></thead>
       <tbody>
         @foreach ($queue as $o)
           <tr>
@@ -129,7 +129,7 @@
             <td class="muted hm">{{ \Illuminate\Support\Carbon::parse($o->proof_uploaded_at)->diffForHumans() }}</td>
             <td>
               <div class="rowact">
-                <a class="ib" data-tip="Periksa" aria-label="Periksa" href="{{ route('admin.orders.show', $o->id) }}">@include('admin.icon', ['n' => 'eye'])</a>
+                <a class="ib" data-tip="Review" aria-label="Review" href="{{ route('admin.orders.show', $o->id) }}">@include('admin.icon', ['n' => 'eye'])</a>
               </div>
             </td>
           </tr>
@@ -137,7 +137,7 @@
       </tbody>
     </table>
   @else
-    <p class="muted" style="padding:0 20px 20px">Tidak ada bukti transfer yang menunggu.</p>
+    <p class="muted" style="padding:0 20px 20px">No receipts waiting for review.</p>
   @endif
 </div>
 @endsection

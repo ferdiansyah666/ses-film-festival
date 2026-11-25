@@ -20,12 +20,12 @@ function show(kind, message, t) {
   box.className = 'res ' + kind;
   box.replaceChildren();
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); };
-  add('b', { OK: 'MASUK', AGAIN: 'SUDAH PERNAH MASUK', NOT_PAID: 'TIDAK VALID', INVALID: 'TIDAK VALID', WRONG_STUDIO: 'SALAH STUDIO', ERR: 'ERROR' }[kind] || '', 'head');
+  add('b', { OK: 'ADMITTED', AGAIN: 'ALREADY CHECKED IN', NOT_PAID: 'INVALID', INVALID: 'INVALID', WRONG_STUDIO: 'WRONG STUDIO', ERR: 'ERROR' }[kind] || '', 'head');
   add('span', message);
   if (t) {
-    add('strong', `Kursi ${t.seat} · ${t.studio}`, 'seat');
+    add('strong', `Seat ${t.seat} · ${t.studio}`, 'seat');
     add('span', `${t.holder} · ${t.type} · ${t.code}`, 'sub');
-    if (t.at) add('span', `Masuk pukul ${t.at}`, 'sub');
+    if (t.at) add('span', `Checked in at ${t.at}`, 'sub');
   }
   navigator.vibrate?.(kind === 'OK' ? 80 : [120, 60, 120]);
 }
@@ -51,14 +51,14 @@ async function check(raw) {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
       body: JSON.stringify({ token, studio_id: +studioSel.value || null }),
     });
-    if (r.status === 403 || r.status === 419) { lastToken = ''; show('ERR', 'Sesi habis. Muat ulang halaman lalu masukkan PIN lagi.'); return; }
-    if (!r.ok) { lastToken = ''; show('ERR', 'Gagal memeriksa tiket. Coba lagi.'); return; }
+    if (r.status === 403 || r.status === 419) { lastToken = ''; show('ERR', 'Session expired. Reload the page and enter the PIN again.'); return; }
+    if (!r.ok) { lastToken = ''; show('ERR', 'Could not check the ticket. Please try again.'); return; }
     const d = await r.json();
     show(d.result, d.message, d.ticket);
     showStats(d.stats);
   } catch {
     lastToken = '';
-    show('ERR', 'Tidak ada koneksi. Coba lagi.');
+    show('ERR', 'No connection. Please try again.');
   } finally {
     setTimeout(() => { busy = false; }, 1500);
   }
@@ -82,7 +82,7 @@ $('start').onclick = async () => {
     $('start').hidden = true;
     tick();
   } catch {
-    show('ERR', 'Kamera tidak bisa dibuka. Izinkan akses kamera (situs harus HTTPS) atau pakai kolom kode tiket di bawah.');
+    show('ERR', 'The camera could not be opened. Allow camera access (the site must use HTTPS) or use the ticket code field below.');
   }
 };
 

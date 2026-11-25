@@ -46,7 +46,7 @@ class CheckinFlowTest extends TestCase
 
     public function test_scanner_is_closed_until_admin_sets_pin(): void
     {
-        $this->get('/checkin')->assertOk()->assertSee('belum diaktifkan');
+        $this->get('/checkin')->assertOk()->assertSee('not active yet');
         $this->post('/checkin', ['pin' => '1234'])->assertSessionHasErrors('pin');
     }
 
@@ -54,13 +54,13 @@ class CheckinFlowTest extends TestCase
     {
         DB::table('settings')->where('key', 'scanner_pin_hash')->update(['value' => Hash::make('4321')]);
 
-        $this->get('/checkin')->assertOk()->assertSee('Masukkan PIN');
+        $this->get('/checkin')->assertOk()->assertSee('Enter the scanner PIN');
         $this->post('/checkin', ['pin' => 'salah'])->assertSessionHasErrors('pin');
         $this->post('/checkin', ['pin' => '4321'])->assertRedirect('/checkin');
-        $this->get('/checkin')->assertOk()->assertSee('Mulai kamera')->assertSee('Studio 3');
+        $this->get('/checkin')->assertOk()->assertSee('Start camera')->assertSee('Studio 3');
 
         $this->post('/checkin/logout');
-        $this->get('/checkin')->assertSee('Masukkan PIN');
+        $this->get('/checkin')->assertSee('Enter the scanner PIN');
 
         for ($i = 0; $i < 10; $i++) {
             $this->post('/checkin', ['pin' => 'salah']);
@@ -123,6 +123,6 @@ class CheckinFlowTest extends TestCase
 
         $this->post('/admin/settings', $form + ['scanner_pin' => '']); // kosong = tidak diganti
         $this->assertTrue(Hash::check('9876', DB::table('settings')->where('key', 'scanner_pin_hash')->value('value')));
-        $this->get('/admin/settings')->assertOk()->assertSee('PIN scanner');
+        $this->get('/admin/settings')->assertOk()->assertSee('Check-in scanner PIN');
     }
 }

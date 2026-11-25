@@ -1,5 +1,5 @@
 @extends('admin.layout')
-@section('title', 'Denah')
+@section('title', 'Seat map')
 @section('content')
 
 <div class="filters">
@@ -11,10 +11,10 @@
 <form class="card" method="POST" action="{{ route('admin.seats.save') }}">
   @csrf
   <input type="hidden" name="studio_id" value="{{ $studioId }}">
-  <p class="muted small" style="margin-bottom:12px">Klik kursi kosong untuk menutupnya (untuk tamu, panitia, atau kursi rusak), lalu simpan. Kursi yang sudah dipesan tidak bisa diubah di sini; batalkan ordernya dulu.</p>
+  <p class="muted small" style="margin-bottom:12px">Click an empty seat to close it (for guests, committee, or broken seats), then save. Seats that are already booked cannot be changed here; cancel the order first.</p>
   <div class="legend">
-    <span><i class="i-free"></i>Dijual</span><span><i class="i-blocked"></i>Ditutup panitia</span>
-    <span><i class="i-held"></i>Ditahan order</span><span><i class="i-sold"></i>Terjual</span>
+    <span><i class="i-free"></i>On sale</span><span><i class="i-blocked"></i>Closed by committee</span>
+    <span><i class="i-held"></i>Held by order</span><span><i class="i-sold"></i>Sold</span>
   </div>
   <div class="map">
     <div class="mgrid" style="--cols:{{ $cols }}">
@@ -33,8 +33,8 @@
         @endfor
       @endforeach
     </div>
-    <div class="screen">LAYAR</div>
+    <div class="screen">SCREEN</div>
   </div>
-  <p style="margin-top:18px"><button class="btn" type="submit">Simpan denah</button></p>
+  <p style="margin-top:18px"><button class="btn" type="submit">Save seat map</button></p>
 </form>
 @endsection

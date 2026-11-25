@@ -74,7 +74,7 @@ class AdminFlowTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee($o->booking_code)->assertSee('Studio 3');
         $this->get('/admin/orders?q='.$o->total_amount)->assertOk()->assertSee($o->booking_code)->assertSee('A5');
         $this->get('/admin/orders?status=PAID')->assertOk()->assertDontSee($o->booking_code);
-        $this->get("/admin/orders/{$o->id}")->assertOk()->assertSee('Setujui pembayaran');
+        $this->get("/admin/orders/{$o->id}")->assertOk()->assertSee('Approve payment');
         $this->get("/admin/orders/{$o->id}/proof")->assertOk();
         $this->get('/admin/seats')->assertOk();
         $this->get('/admin/settings')->assertOk();
@@ -98,10 +98,10 @@ class AdminFlowTest extends TestCase
     public function test_whatsapp_button_only_after_approve_with_prefilled_link(): void
     {
         $o = $this->order();
-        $this->actingAs($this->admin)->get("/admin/orders/{$o->id}")->assertDontSee('Kabari via WhatsApp');
+        $this->actingAs($this->admin)->get("/admin/orders/{$o->id}")->assertDontSee('Notify via WhatsApp');
 
         $this->post("/admin/orders/{$o->id}/approve");
-        $this->get("/admin/orders/{$o->id}")->assertSee('Kabari via WhatsApp')
+        $this->get("/admin/orders/{$o->id}")->assertSee('Notify via WhatsApp')
             ->assertSee('https://wa.me/6281234567890?text=', false)->assertSee(rawurlencode($o->access_token), false);
     }
 
@@ -111,7 +111,7 @@ class AdminFlowTest extends TestCase
         $this->actingAs($this->admin)->post("/admin/orders/{$o->id}/approve");
         $qr = DB::table('tickets')->value('qr_token');
 
-        $this->get('/admin/checkin')->assertOk()->assertSee('Mulai kamera');
+        $this->get('/admin/checkin')->assertOk()->assertSee('Start camera');
         $this->postJson('/checkin/scan', ['token' => $qr])->assertOk()->assertJsonPath('result', 'OK');
         $this->postJson('/checkin/scan', ['token' => $qr])->assertJsonPath('result', 'AGAIN');
 
@@ -239,7 +239,7 @@ class AdminFlowTest extends TestCase
 
     public function test_admin_create_command(): void
     {
-        $this->artisan('admin:create', ['email' => 'baru@ses.test'])->expectsQuestion('Password (min 8 karakter)', 'passwordku1')->assertSuccessful();
+        $this->artisan('admin:create', ['email' => 'baru@ses.test'])->expectsQuestion('Password (min 8 characters)', 'passwordku1')->assertSuccessful();
         $this->assertTrue(Hash::check('passwordku1', DB::table('users')->where('email', 'baru@ses.test')->value('password')));
     }
 }

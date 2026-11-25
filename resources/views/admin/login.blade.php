@@ -15,7 +15,7 @@
         <input type="password" name="password" required autocomplete="current-password">
       </label>
       @error('email')<p class="err" style="margin-bottom:12px">{{ $message }}</p>@enderror
-      <button class="btn block" type="submit">Masuk</button>
+      <button class="btn block" type="submit">Log in</button>
     </form>
   </div>
 </div>
