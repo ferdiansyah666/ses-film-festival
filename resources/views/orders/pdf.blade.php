@@ -3,14 +3,17 @@
 <html lang="en"><head><meta charset="utf-8"><title>{{ $order->booking_code }}</title>
 <style>
   body{font-family:DejaVu Sans,sans-serif;color:#1b1b2f;font-size:12px}
-  h1{font-size:20px;margin:0 0 2px;color:#533281} h2{font-size:14px;margin:22px 0 8px;color:#533281}
+  h2{font-size:14px;margin:22px 0 8px;color:#533281}
   .muted{color:#666} table{width:100%;border-collapse:collapse} td,th{padding:6px 8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
   th{width:30%;color:#555;font-weight:normal} .tot th,.tot td{font-weight:bold;color:#1b1b2f;border-top:2px solid #533281;border-bottom:0}
   .ticket{border:1.5px dashed #533281;border-radius:8px;padding:12px;margin-bottom:14px;page-break-inside:avoid}
   .ticket td{border:0;padding:2px 8px} .seat{font-size:22px;font-weight:bold}
 </style></head><body>
-<h1>SES Short Film Festival</h1>
-<div class="muted">{{ config('festival.date') }} &middot; {{ config('festival.venue') }}</div>
+<table style="background:#533281;border-radius:8px"><tr>
+  <td style="border:0;width:90px;padding:12px"><img width="80" src="data:image/png;base64,{{ $logo }}"></td>
+  <td style="border:0;color:#fff;vertical-align:middle"><div style="font-size:20px;font-weight:bold">SES Short Film Festival</div>
+    <div style="color:#E3D9F5">{{ config('festival.date') }} &middot; {{ config('festival.venue') }}</div></td>
+</tr></table>
 
 <h2>Invoice {{ $order->booking_code }}</h2>
 <table>

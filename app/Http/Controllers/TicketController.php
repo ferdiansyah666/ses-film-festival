@@ -236,8 +236,13 @@ class TicketController extends Controller
         [$order, $tickets] = $this->orderByToken($token);
         abort_unless($order->status === 'PAID', 404);
 
+        // dompdf tidak andal membaca WebP: ubah logo ke PNG lewat GD
+        ob_start();
+        imagepng(imagecreatefromwebp(public_path('img/ses-logo-white.webp')));
+        $logo = base64_encode(ob_get_clean());
+
         $dompdf = new \Dompdf\Dompdf();
-        $dompdf->loadHtml(view('orders.pdf', compact('order', 'tickets'))->render());
+        $dompdf->loadHtml(view('orders.pdf', compact('order', 'tickets', 'logo'))->render());
         $dompdf->setPaper('A4');
         $dompdf->render();
 
