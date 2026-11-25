@@ -90,9 +90,37 @@
     @if ($order->status === 'PAID' || ($order->status === 'PENDING' && $order->reject_reason))
       @php
         $link = route('orders.show', $order->access_token);
+        $seatList = collect($tickets)->pluck('seat')->implode(', ');
+        $head = "Hello {$order->buyer_name},
+
+";
+        $foot = "
+
+Thank you,
+SES Short Film Festival Committee";
         $text = $order->status === 'PAID'
-          ? "Halo {$order->buyer_name}, tiket SES Short Film Festival Anda ({$order->booking_code}) sudah aktif. Buka link ini untuk melihat QR tiket dan mengunduh invoice + e-ticket (PDF), lalu tunjukkan QR saat masuk: {$link}"
-          : "Halo {$order->buyer_name}, bukti transfer untuk pesanan {$order->booking_code} belum bisa kami verifikasi. Alasan: {$order->reject_reason}. Kursi masih ditahan, silakan upload ulang di: {$link}";
+          ? $head."Your payment has been confirmed and your tickets are ready.
+
+"
+            ."*Booking code:* {$order->booking_code}
+*Studio:* {$order->studio}
+*Seat(s):* {$seatList}
+*Date:* ".config('festival.date').', '.config('festival.venue')."
+
+"
+            ."Open your tickets and download the invoice and e-ticket (PDF) here:
+{$link}
+
+"
+            .'Please show the QR code at the entrance.'.$foot
+          : $head."We could not verify the transfer receipt for booking *{$order->booking_code}*.
+
+"
+            ."*Reason:* {$order->reject_reason}
+
+"
+            ."Your seats are still held. Please upload a valid receipt here before the deadline:
+{$link}".$foot;
       @endphp
       <div class="card">
         <a class="btn ok block" target="_blank" rel="noopener" href="https://wa.me/{{ preg_replace(['/\D/', '/^0/'], ['', '62'], $order->buyer_phone) }}?text={{ rawurlencode($text) }}">Kabari via WhatsApp</a>
