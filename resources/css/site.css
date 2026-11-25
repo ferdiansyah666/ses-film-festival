@@ -156,9 +156,10 @@ footer p,footer li{font-size:15px}
 footer p{color:var(--dim)}
 footer ul{list-style:none;display:grid;gap:10px}
 footer li a:hover{color:#fff;text-decoration:underline}
-.endorse{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-.endorse img{height:56px;width:auto}
-.endorse small{display:block;color:var(--mute);font-size:16px;font-weight:500;line-height:1.4}
+.endorse{display:block;margin-bottom:16px}
+.endorse strong{display:block;color:#fff;font-size:24px;font-weight:700;line-height:1.2}
+.endorse em{font-style:normal;color:var(--peach)}
+.endorse small{display:block;color:var(--mute);font-size:15px;font-style:italic;margin-top:6px}
 .follow a{display:flex;align-items:center;gap:10px}
 .follow svg{width:18px;height:18px;flex:none}
 /* logo akreditasi: tinggi kotak 52px, sengaja lebih kecil dari logo SES (56px) */
