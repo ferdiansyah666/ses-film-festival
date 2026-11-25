@@ -160,6 +160,9 @@ footer li a:hover{color:#fff;text-decoration:underline}
 .endorse img{height:56px;width:auto}
 .endorse strong{color:#fff;font-size:17px}
 .endorse small{display:block;color:var(--dim);font-size:13px}
+/* logo akreditasi: tinggi kotak 52px, sengaja lebih kecil dari logo SES (56px) */
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.partners img{height:52px;width:auto;box-sizing:border-box;padding:9px 12px;background:#fff;border-radius:10px}
 footer .orb{position:static;--s:72px}
 .copy{margin-top:56px;border-top:1px solid rgba(255,255,255,.08);padding:18px 24px;text-align:center;font-size:13px;color:#959CC0}
 

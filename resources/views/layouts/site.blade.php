@@ -34,6 +34,11 @@
     <div>
       <a class="endorse" href="{{ $c['school_url'] }}" target="_blank" rel="noopener"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><div><strong>Surabaya European School</strong><small>Official endorsement</small></div></a>
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
+      <div class="partners">
+        <img src="/img/partners/cambridge.webp" alt="Cambridge International School" width="276" height="120" loading="lazy">
+        <img src="/img/partners/montessori.webp" alt="Member of Montessori Australia" width="178" height="120" loading="lazy">
+        <img src="/img/partners/ipc.webp" alt="International Primary Curriculum" width="120" height="120" loading="lazy">
+      </div>
     </div>
     <div><h4>Contact</h4><ul>
       <li><a href="{{ route('orders.find') }}">Find my order</a></li>
