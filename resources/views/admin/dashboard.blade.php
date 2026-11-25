@@ -117,16 +117,16 @@
   <h2>Antrean verifikasi</h2>
   @if ($queue)
     <table>
-      <thead><tr><th>Kode</th><th>Nama</th><th>Tiket</th><th>Studio</th><th class="num">Nominal</th><th>Upload</th><th></th></tr></thead>
+      <thead><tr><th>Kode</th><th>Nama</th><th class="hm">Tiket</th><th class="hs">Studio</th><th class="num">Nominal</th><th class="hm">Upload</th><th></th></tr></thead>
       <tbody>
         @foreach ($queue as $o)
           <tr>
             <td><b>{{ $o->booking_code }}</b></td>
             <td>{{ $o->buyer_name }}</td>
-            <td>{{ $o->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $o->qty }}</td>
-            <td>{{ $o->studio }}</td>
+            <td class="hm">{{ $o->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $o->qty }}</td>
+            <td class="hs">{{ $o->studio }}</td>
             <td class="num">{{ Booking::rupiah($o->total_amount) }}</td>
-            <td class="muted">{{ \Illuminate\Support\Carbon::parse($o->proof_uploaded_at)->diffForHumans() }}</td>
+            <td class="muted hm">{{ \Illuminate\Support\Carbon::parse($o->proof_uploaded_at)->diffForHumans() }}</td>
             <td>
               <div class="rowact">
                 <a class="ib" data-tip="Periksa" aria-label="Periksa" href="{{ route('admin.orders.show', $o->id) }}">@include('admin.icon', ['n' => 'eye'])</a>

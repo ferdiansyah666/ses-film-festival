@@ -26,17 +26,17 @@
 
 <div class="card tablewrap">
   <table>
-    <thead><tr><th>Kode</th><th>Status</th><th>Nama</th><th>Siswa / anak</th><th>Studio &middot; kursi</th><th class="num">Nominal</th><th>Dibuat</th><th class="num">Aksi</th></tr></thead>
+    <thead><tr><th>Kode</th><th>Status</th><th>Nama</th><th class="hm">Siswa / anak</th><th class="hs">Studio &middot; kursi</th><th class="num hs">Nominal</th><th class="hm">Dibuat</th><th class="num">Aksi</th></tr></thead>
     <tbody>
       @forelse ($orders as $o)
         <tr>
           <td><a href="{{ route('admin.orders.show', $o->id) }}"><b>{{ $o->booking_code }}</b></a></td>
           <td><span class="badge b-{{ strtolower($o->status) }}">{{ AdminController::STATUS[$o->status] ?? $o->status }}</span></td>
           <td>{{ $o->buyer_name }}<div class="muted small">{{ $o->buyer_phone }}</div></td>
-          <td>{{ $o->student_name }}<div class="muted small">{{ $o->ticket_type === 'STUDENT' ? 'ID Number '.$o->id_number : 'Parents' }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
-          <td>{{ $o->studio }}<div class="muted small">{{ $o->seats }}</div></td>
-          <td class="num">{{ Booking::rupiah($o->total_amount) }}</td>
-          <td class="muted small">{{ \Illuminate\Support\Carbon::parse($o->created_at)->format('d M H:i') }}</td>
+          <td class="hm">{{ $o->student_name }}<div class="muted small">{{ $o->ticket_type === 'STUDENT' ? 'ID Number '.$o->id_number : 'Parents' }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
+          <td class="hs">{{ $o->studio }}<div class="muted small">{{ $o->seats }}</div></td>
+          <td class="num hs">{{ Booking::rupiah($o->total_amount) }}</td>
+          <td class="muted small hm">{{ \Illuminate\Support\Carbon::parse($o->created_at)->format('d M H:i') }}</td>
           <td>
             <div class="rowact">
               <a class="ib" data-tip="Detail" aria-label="Detail" href="{{ route('admin.orders.show', $o->id) }}">@include('admin.icon', ['n' => 'eye'])</a>

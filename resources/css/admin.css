@@ -195,10 +195,14 @@ form.manual .btn{height:40px}
   .bar{padding:0 12px}
   .who{display:none}
   main{padding:16px 12px 48px}
-  .g4{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g4>.stat:last-child{grid-column:1/-1} /* pemasukan: angka panjang, beri satu baris penuh */
+  .stat>div{min-width:0}
+  .hm{display:none} /* kolom kurang penting disembunyikan agar tombol Aksi tetap terlihat; detail ada di halaman order */
   .g3,.g2,.g21,.side,.scan{grid-template-columns:1fr}
   .side>:last-child{order:-1} /* tombol aksi di atas, bukti transfer di bawahnya */
   dl.kv{grid-template-columns:110px 1fr}
   .stat b{font-size:22px}
   .chip{width:38px;height:38px}
 }
+@media (max-width:560px){.hs{display:none}th,td{padding:10px 8px}.badge{white-space:nowrap}}
