@@ -208,6 +208,9 @@ footer .orb{position:static;--s:72px}
 .form h2,.step h2,.card>h2{font-size:24px}
 .field{display:grid;align-content:start;gap:8px;font-weight:500;font-size:15px;color:#E6E9FA}
 .field input{font:inherit;font-weight:400;font-size:16px;color:#fff;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.05);width:100%}
+.field select{font:inherit;font-size:16px;color:#fff;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.05);width:100%}
+.field select:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(78,130,239,.3)}
+.field select option{color:#111}
 .field input::placeholder{color:#959CC0}
 .field input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(78,130,239,.3)}
 .field input[type=file]{padding:28px 18px;border:1.5px dashed rgba(255,255,255,.3);text-align:center;cursor:pointer}

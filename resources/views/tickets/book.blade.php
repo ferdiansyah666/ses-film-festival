@@ -95,7 +95,7 @@
           </label>
           <label class="field p-only">
             <span>Child's class</span>
-            <input name="class_name" value="{{ old('class_name') }}" maxlength="20" placeholder="Optional, e.g. Year 7">
+            <select name="class_name"><option value="">Select class (optional)</option>@foreach (range(2, 13) as $y)<option value="Year {{ $y }}" @selected(old('class_name') === "Year $y")>Year {{ $y }}</option>@endforeach</select>
             @error('class_name')<small class="err">{{ $message }}</small>@enderror
           </label>
           <label class="field">

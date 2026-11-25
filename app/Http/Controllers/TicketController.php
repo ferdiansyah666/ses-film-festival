@@ -6,6 +6,7 @@ use App\Support\Booking;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
@@ -106,7 +107,7 @@ class TicketController extends Controller
             'buyer_phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9][0-9\s-]{7,18}$/'],
             'id_number' => $isStudent ? 'required|string|max:20|exists:students,id_number' : 'exclude',
             'child_name' => $isStudent ? 'exclude' : 'required|string|max:100',
-            'class_name' => 'nullable|string|max:20',
+            'class_name' => ['nullable', Rule::in(array_map(fn ($y) => "Year $y", range(2, 13)))],
         ], [
             'seats.required' => 'Please choose your seat.',
             'seats.max' => $isStudent ? 'A Student ticket is for one seat only.' : "You can book up to $max seats per order.",
