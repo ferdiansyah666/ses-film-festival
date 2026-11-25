@@ -68,7 +68,7 @@
         <p>Our commitment to holistic education and creative expression finds its newest celebration in the inaugural SES Short Film Festival (SFF). Students from Montessori to Secondary level have worked in groups to direct, produce, and star in their own original short films.</p>
         <p>Rather than a competition, the festival is a joyful community celebration and premiere screening. There are no judges, scores, or winners; every single film is honoured and showcased on the big screen.</p>
         <div class="cta" style="justify-content:flex-start">
-          <a class="btn ghost sm" href="{{ route('about') }}">Read More</a>
+          <a class="btn sm" href="{{ route('about') }}">Read More</a>
           <a class="btn ghost sm" href="{{ $c['school_url'] }}" target="_blank" rel="noopener">Visit SES Website</a>
         </div>
       </div>
