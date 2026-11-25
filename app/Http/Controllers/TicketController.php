@@ -107,7 +107,7 @@ class TicketController extends Controller
             'buyer_phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9][0-9\s-]{7,18}$/'],
             'id_number' => $isStudent ? 'required|string|max:20|exists:students,id_number' : 'exclude',
             'child_name' => $isStudent ? 'exclude' : 'required|string|max:100',
-            'class_name' => ['nullable', Rule::in(array_map(fn ($y) => "Year $y", range(2, 13)))],
+            'class_name' => $isStudent ? 'exclude' : ['required', Rule::in(array_map(fn ($y) => "Year $y", range(2, 13)))],
         ], [
             'seats.required' => 'Please choose your seat.',
             'seats.max' => $isStudent ? 'A Student ticket is for one seat only.' : "You can book up to $max seats per order.",

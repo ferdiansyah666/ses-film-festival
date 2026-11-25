@@ -95,7 +95,7 @@
           </label>
           <label class="field p-only">
             <span>Child's class</span>
-            <select name="class_name"><option value="">Select class (optional)</option>@foreach (range(2, 13) as $y)<option value="Year {{ $y }}" @selected(old('class_name') === "Year $y")>Year {{ $y }}</option>@endforeach</select>
+            <select name="class_name" required><option value="">Select class</option>@foreach (range(2, 13) as $y)<option value="Year {{ $y }}" @selected(old('class_name') === "Year $y")>Year {{ $y }}</option>@endforeach</select>
             @error('class_name')<small class="err">{{ $message }}</small>@enderror
           </label>
           <label class="field">
@@ -135,7 +135,7 @@
     f.dataset.type = t;
     // input di blok yang disembunyikan dimatikan supaya tidak ikut terkirim / tidak memblokir "required"
     f.querySelectorAll('.s-only input').forEach(i => i.disabled = t !== 'student');
-    f.querySelectorAll('.p-only input').forEach(i => i.disabled = t !== 'parents');
+    f.querySelectorAll('.p-only input, .p-only select').forEach(i => i.disabled = t !== 'parents');
     let picked = checked();
     while (picked.length > limit()) { picked.pop().checked = false; picked = checked(); }
     const price = t === 'student' ? +f.dataset.priceStudent : +f.dataset.priceParents;

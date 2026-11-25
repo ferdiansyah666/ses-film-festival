@@ -183,6 +183,7 @@ class TicketFlowTest extends TestCase
         $eleven = DB::table('seats')->where('studio_id', $this->studio())->where('row_label', 'E')->limit(11)->pluck('id')->all();
         $this->book(['type' => 'parents', 'seats' => $eleven, 'child_name' => 'Ani'])->assertSessionHasErrors('seats');
         $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_name' => ''])->assertSessionHasErrors('child_name');
+        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_name' => 'Ani', 'class_name' => ''])->assertSessionHasErrors('class_name');
     }
 
     public function test_unpaid_order_expires_and_releases_seat_and_id_number(): void
