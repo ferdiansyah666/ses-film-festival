@@ -83,6 +83,13 @@ class TicketFlowTest extends TestCase
         $this->book(['id_number' => '0000000000', 'seats' => [$this->seat('A6')]])->assertSessionHasErrors('id_number');
     }
 
+    public function test_order_page_shows_official_bank_account(): void
+    {
+        $this->book()->assertSessionHasNoErrors();
+        $token = DB::table('orders')->value('access_token');
+        $this->get("/orders/$token")->assertSee('642 8100 85000')->assertSee('Surabaya European School')->assertSee('OCBC');
+    }
+
     public function test_passkey_gate(): void
     {
         $this->get('/tickets/book')->assertRedirect('/tickets');

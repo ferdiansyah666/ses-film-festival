@@ -54,7 +54,7 @@
         </div>
       @endforeach
     </div>
-    <div class="callout">Booking requires the <strong>SES community passkey</strong>. Pay by bank transfer, upload your receipt, and your QR ticket will be emailed once verified.</div>
+    <div class="callout">Booking requires the <strong>SES community passkey</strong>. Pay by bank transfer, upload your receipt, and your QR ticket appears on your order page once verified, and we will let you know via WhatsApp.</div>
   </div>
   <img class="mascot" src="/img/maskot-wave.webp" alt="" width="475" height="720" style="width:230px;right:3%;bottom:150px" loading="lazy">
 </section>

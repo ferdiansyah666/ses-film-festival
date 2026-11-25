@@ -31,7 +31,7 @@ return [
         ['How do I book?', 'Click BUY TICKET, enter the SES community passkey, choose your ticket type, studio and seats, fill in your details, then pay by bank transfer and upload your receipt.'],
         ['Does a student need their own ticket?', 'Yes. Each student needs a Student ticket registered with their own ID Number, and there is one ticket per ID Number. Parents may book as many Parents tickets as they need.'],
         ['Do I choose which film to watch?', 'No. One ticket is valid for the whole festival evening. You choose your studio and seat, and all films are screened.'],
-        ['How do I get my ticket?', 'Once the admin verifies your payment, your QR ticket is emailed to you and is also available on your order status page.'],
+        ['How do I get my ticket?', 'Once the admin verifies your payment, your QR ticket appears on your order status page and we notify you via WhatsApp. You can always find it again with your booking code and email under Find my order.'],
         ['How long is my seat held?', 'Your seats are held for 6 hours after you place an order. If payment is not received in that time, the order expires and the seats are released.'],
         ['Can I leave and come back in?', 'Yes. Show your QR ticket at the door. Scanning it again later will show a warning, not a rejection, so you can step out and return.'],
         ['Can I get a refund?', 'Tickets are non-refundable except when the festival is cancelled.'],

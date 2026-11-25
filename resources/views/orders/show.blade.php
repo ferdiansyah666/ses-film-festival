@@ -5,7 +5,7 @@
   use App\Support\Booking;
   $labels = [
     'PENDING' => ['Waiting for payment', 'Transfer the exact amount below, then upload your receipt.'],
-    'WAITING_VERIFY' => ['Receipt received', 'We are checking your payment. Your QR ticket will appear here and be emailed once verified.'],
+    'WAITING_VERIFY' => ['Receipt received', 'We are checking your payment. Your QR ticket will appear here once verified, and we will let you know via WhatsApp.'],
     'PAID' => ['Paid', 'Your tickets are ready. Show the QR code at the studio entrance.'],
     'REJECTED' => ['Payment not accepted', $order->reject_reason ?: 'Please contact the committee.'],
     'EXPIRED' => ['Expired', 'The payment time has passed and your seats have been released. You can make a new booking.'],
