@@ -242,6 +242,18 @@ class TicketFlowTest extends TestCase
         $this->get("/orders/{$o->access_token}")->assertOk()->assertSee('<svg', false)->assertSee('Seat A5');
     }
 
+    public function test_pdf_only_for_paid_order(): void
+    {
+        $this->book();
+        $o = $this->lastOrder();
+        $this->get("/orders/{$o->access_token}/pdf")->assertNotFound(); // belum lunas
+
+        DB::table('orders')->update(['status' => 'PAID']);
+        DB::table('tickets')->update(['status' => 'VALID']);
+        $res = $this->get("/orders/{$o->access_token}/pdf")->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF', $res->getContent());
+    }
+
     public function test_find_order_by_email_and_phone(): void
     {
         $this->book();

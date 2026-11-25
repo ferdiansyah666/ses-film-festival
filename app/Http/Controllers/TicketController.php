@@ -202,7 +202,8 @@ class TicketController extends Controller
 
     // ---------------------------------------------------------------- status order & bukti bayar
 
-    public function show(string $token)
+    // Order + tiketnya berdasarkan token URL (dipakai halaman status dan PDF)
+    private function orderByToken(string $token): array
     {
         Booking::sweepExpired();
 
@@ -219,10 +220,30 @@ class TicketController extends Controller
             [$order->id]
         );
 
-        return view('orders.show', [
-            'order' => $order,
-            'tickets' => $tickets,
-            'bank' => Booking::setting('bank_info'),
+        return [$order, $tickets];
+    }
+
+    public function show(string $token)
+    {
+        [$order, $tickets] = $this->orderByToken($token);
+
+        return view('orders.show', ['order' => $order, 'tickets' => $tickets, 'bank' => Booking::setting('bank_info')]);
+    }
+
+    // PDF invoice + e-ticket, hanya untuk order lunas
+    public function pdf(string $token)
+    {
+        [$order, $tickets] = $this->orderByToken($token);
+        abort_unless($order->status === 'PAID', 404);
+
+        $dompdf = new \Dompdf\Dompdf();
+        $dompdf->loadHtml(view('orders.pdf', compact('order', 'tickets'))->render());
+        $dompdf->setPaper('A4');
+        $dompdf->render();
+
+        return response($dompdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="SES-SFF-'.$order->booking_code.'.pdf"',
         ]);
     }
 

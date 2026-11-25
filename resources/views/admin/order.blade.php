@@ -91,7 +91,7 @@
       @php
         $link = route('orders.show', $order->access_token);
         $text = $order->status === 'PAID'
-          ? "Halo {$order->buyer_name}, tiket SES Short Film Festival Anda ({$order->booking_code}) sudah aktif. Tunjukkan QR di halaman ini saat masuk: {$link}"
+          ? "Halo {$order->buyer_name}, tiket SES Short Film Festival Anda ({$order->booking_code}) sudah aktif. Buka link ini untuk melihat QR tiket dan mengunduh invoice + e-ticket (PDF), lalu tunjukkan QR saat masuk: {$link}"
           : "Halo {$order->buyer_name}, bukti transfer untuk pesanan {$order->booking_code} belum bisa kami verifikasi. Alasan: {$order->reject_reason}. Kursi masih ditahan, silakan upload ulang di: {$link}";
       @endphp
       <div class="card">

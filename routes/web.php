@@ -18,6 +18,7 @@ Route::controller(TicketController::class)->group(function () {
     Route::get('/orders', 'find')->name('orders.find');
     Route::post('/orders', 'lookup')->name('orders.lookup');
     Route::get('/orders/{token}', 'show')->where('token', '[A-Za-z0-9]{40}')->name('orders.show');
+    Route::get('/orders/{token}/pdf', 'pdf')->where('token', '[A-Za-z0-9]{40}')->name('orders.pdf');
     Route::post('/orders/{token}/proof', 'upload')->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:10,1')->name('orders.proof');
 });
 

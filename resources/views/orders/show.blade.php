@@ -87,6 +87,7 @@
           </div>
         @endforeach
       </div>
+      <div class="center"><a class="btn" href="{{ route('orders.pdf', $order->access_token) }}">Download Invoice &amp; E-Ticket (PDF)</a></div>
     @endif
 
     @if ($order->status === 'EXPIRED')
