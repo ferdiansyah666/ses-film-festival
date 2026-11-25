@@ -261,6 +261,8 @@ footer .orb{position:static;--s:72px}
 .book[data-type=student] .p-only,.book[data-type=parents] .s-only{display:none}
 .summary{display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;bottom:12px;z-index:5}
 .summary small{display:block;color:var(--dim);font-size:13px}
+.summary p{flex:1;max-width:420px}
+.summary .btn{flex:none;white-space:nowrap;padding:12px 30px}
 .summary b{display:block;font-size:36px;line-height:1.15;font-weight:700}
 
 .status{margin-bottom:16px}
@@ -381,7 +383,8 @@ footer .orb{position:static;--s:72px}
   .seatgrid{gap:5px;min-width:560px;grid-template-columns:22px repeat(var(--cols),30px)}
   .seat span{font-size:12px}
   .summary{flex-direction:column;align-items:stretch;gap:12px;bottom:8px}
-  .summary .btn{width:100%}
+  .summary p{max-width:none}
+  .summary .btn{width:100%;padding:12px}
   .kv{grid-template-columns:1fr}
   .kv dt{padding:10px 0 0;font-size:12px}
   .kv dd{border-top:0;padding:2px 0 10px}
