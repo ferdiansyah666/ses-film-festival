@@ -114,6 +114,7 @@
 
       <div class="summary card glow">
         <div><small>Total</small><b id="total">Rp0</b><small class="note-hold">Your seats are held for {{ $holdHours }} hours after booking while you pay by bank transfer.</small></div>
+        <p class="muted small">Your details are used only for this festival's ticketing and are not shared with third parties.</p>
         <button class="btn" type="submit">Book &amp; Pay</button>
       </div>
     </form>

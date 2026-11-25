@@ -95,6 +95,16 @@ class AdminFlowTest extends TestCase
         $this->get("/orders/{$o->access_token}")->assertSee('<svg', false);
     }
 
+    public function test_whatsapp_button_only_after_approve_with_prefilled_link(): void
+    {
+        $o = $this->order();
+        $this->actingAs($this->admin)->get("/admin/orders/{$o->id}")->assertDontSee('Kabari via WhatsApp');
+
+        $this->post("/admin/orders/{$o->id}/approve");
+        $this->get("/admin/orders/{$o->id}")->assertSee('Kabari via WhatsApp')
+            ->assertSee('https://wa.me/6281234567890?text=', false)->assertSee(rawurlencode($o->access_token), false);
+    }
+
     public function test_pending_order_without_receipt_cannot_be_approved(): void
     {
         $o = $this->order(upload: false);

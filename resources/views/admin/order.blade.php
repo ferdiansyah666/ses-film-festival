@@ -87,6 +87,19 @@
       </div>
     @endif
 
+    @if ($order->status === 'PAID' || ($order->status === 'PENDING' && $order->reject_reason))
+      @php
+        $link = route('orders.show', $order->access_token);
+        $text = $order->status === 'PAID'
+          ? "Halo {$order->buyer_name}, tiket SES Short Film Festival Anda ({$order->booking_code}) sudah aktif. Tunjukkan QR di halaman ini saat masuk: {$link}"
+          : "Halo {$order->buyer_name}, bukti transfer untuk pesanan {$order->booking_code} belum bisa kami verifikasi. Alasan: {$order->reject_reason}. Kursi masih ditahan, silakan upload ulang di: {$link}";
+      @endphp
+      <div class="card">
+        <a class="btn ok block" target="_blank" rel="noopener" href="https://wa.me/{{ preg_replace(['/\D/', '/^0/'], ['', '62'], $order->buyer_phone) }}?text={{ rawurlencode($text) }}">Kabari via WhatsApp</a>
+        <p class="muted small" style="margin-top:8px">Membuka WhatsApp dengan pesan yang sudah terisi, tinggal kirim.</p>
+      </div>
+    @endif
+
     @if ($active)
       <div class="card">
         <form method="POST" action="{{ route('admin.orders.cancel', $order->id) }}" onsubmit="return confirm('Batalkan order {{ $order->booking_code }}? Kursi dan NISN akan dilepas dan tidak bisa dikembalikan.')">
