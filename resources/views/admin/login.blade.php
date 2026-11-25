@@ -2,8 +2,10 @@
 @section('title', 'Login')
 @section('content')
 <div class="login">
+  <img class="logo" src="/img/ses-logo-white.webp" alt="Surabaya European School" width="85" height="56">
   <div class="card">
     <h1>Admin SFF</h1>
+    <p class="sub">SES Short Film Festival</p>
     <form method="POST" action="{{ route('admin.login.post') }}">
       @csrf
       <label>Email

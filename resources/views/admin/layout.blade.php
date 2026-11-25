@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>@yield('title') | Admin SFF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 @vite(['resources/css/admin.css'])
 </head>
 <body>
 @auth
 <div class="shell">
   <aside class="sb" id="sb">
-    <div class="sb-brand"><i></i><div><b>SES Short Film Festival</b><small>Admin panel</small></div></div>
+    <div class="sb-brand"><img src="/img/ses-logo-white.webp" alt="" width="52" height="34"><div><b>SES Short Film Festival</b><small>Admin panel</small></div></div>
     <nav>
       <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>@include('admin.icon', ['n' => 'dash'])Dashboard</a>
       <a href="{{ route('admin.orders') }}" @class(['on' => request()->routeIs('admin.orders*')])>@include('admin.icon', ['n' => 'orders'])Order</a>

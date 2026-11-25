@@ -11,7 +11,7 @@
   $bw = 640 / count($days);
 
   // donut status order
-  $colors = ['WAITING_VERIFY' => '#e0900f', 'PENDING' => '#3c5bab', 'PAID' => '#1f8a4c', 'EXPIRED' => '#b9b4c8', 'CANCELLED' => '#c0392b'];
+  $colors = ['WAITING_VERIFY' => '#f2b35e', 'PENDING' => '#7FA6FF', 'PAID' => '#5fd18d', 'EXPIRED' => '#6b7090', 'CANCELLED' => '#ff7d70'];
   $totalOrders = (int) collect($counts)->sum();
   $acc = 0;
 @endphp
@@ -53,7 +53,7 @@
     <h2>Status order</h2>
     <div class="donutwrap">
       <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Komposisi status order">
-        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#ece9f3" stroke-width="5"/>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
         @if ($totalOrders)
           @foreach ($colors as $st => $col)
             @php $n = (int) ($counts[$st] ?? 0); $pct = $n / $totalOrders * 100; @endphp
@@ -64,8 +64,8 @@
             @endif
           @endforeach
         @endif
-        <text x="21" y="22.5" font-size="8" font-weight="800" fill="#1d1b26">{{ $totalOrders }}</text>
-        <text x="21" y="28" font-size="3.4" fill="#6b6880">order</text>
+        <text x="21" y="22.5" font-size="8" font-weight="800" fill="#fff">{{ $totalOrders }}</text>
+        <text x="21" y="28" font-size="3.4" fill="#B0B6D8">order</text>
       </svg>
       <div class="dlegend">
         @foreach ($colors as $st => $col)
@@ -87,14 +87,14 @@
       <div class="big" style="margin-top:8px">{{ $sold }}<span class="muted small" style="font-weight:400"> / {{ $s->total }} kursi terjual</span></div>
       <div class="prog">
         <span style="width:{{ $pc($sold) }}%;background:var(--ok)"></span>
-        <span style="width:{{ $pc($held) }}%;background:#e0900f"></span>
-        <span style="width:{{ $pc($s->blocked) }}%;background:#4a4a55"></span>
+        <span style="width:{{ $pc($held) }}%;background:#f2b35e"></span>
+        <span style="width:{{ $pc($s->blocked) }}%;background:#5d6280"></span>
       </div>
       <div class="pl">
         <span><i style="background:var(--ok)"></i>Terjual {{ $sold }}</span>
-        <span><i style="background:#e0900f"></i>Ditahan {{ $held }}</span>
-        <span><i style="background:#4a4a55"></i>Ditutup {{ $s->blocked }}</span>
-        <span><i style="background:#ece9f3"></i>Kosong {{ $free }}</span>
+        <span><i style="background:#f2b35e"></i>Ditahan {{ $held }}</span>
+        <span><i style="background:#5d6280"></i>Ditutup {{ $s->blocked }}</span>
+        <span><i style="background:rgba(255,255,255,.12)"></i>Kosong {{ $free }}</span>
       </div>
       <p class="muted small" style="margin-top:10px">Sudah check-in: <b>{{ (int) $s->checked_in }}</b></p>
     </div>
@@ -108,7 +108,7 @@
     <div class="row"><span>Student</span><b>{{ $stu }}</b></div>
     <div class="prog"><span style="width:{{ $stu / $all * 100 }}%;background:var(--accent)"></span></div>
     <div class="row"><span>Parents</span><b>{{ $par }}</b></div>
-    <div class="prog"><span style="width:{{ $par / $all * 100 }}%;background:#ecca44"></span></div>
+    <div class="prog"><span style="width:{{ $par / $all * 100 }}%;background:#F2AB75"></span></div>
     <p class="muted small">Total {{ $stu + $par }} kursi di order yang masih hidup.</p>
   </div>
 </div>
