@@ -36,6 +36,7 @@ Route::prefix('admin')->name('admin.')->controller(AdminController::class)->grou
         Route::post('/orders/{id}/approve', 'approve')->whereNumber('id')->name('orders.approve');
         Route::post('/orders/{id}/reject', 'reject')->whereNumber('id')->name('orders.reject');
         Route::post('/orders/{id}/cancel', 'cancel')->whereNumber('id')->name('orders.cancel');
+        Route::get('/checkin', [CheckinController::class, 'panel'])->name('checkin');
         Route::get('/seats', 'seats')->name('seats');
         Route::post('/seats', 'saveSeats')->name('seats.save');
         Route::get('/settings', 'settings')->name('settings');

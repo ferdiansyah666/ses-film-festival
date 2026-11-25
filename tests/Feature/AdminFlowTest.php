@@ -105,6 +105,22 @@ class AdminFlowTest extends TestCase
             ->assertSee('https://wa.me/6281234567890?text=', false)->assertSee(rawurlencode($o->access_token), false);
     }
 
+    public function test_admin_can_check_in_inside_panel_without_pin(): void
+    {
+        $o = $this->order();
+        $this->actingAs($this->admin)->post("/admin/orders/{$o->id}/approve");
+        $qr = DB::table('tickets')->value('qr_token');
+
+        $this->get('/admin/checkin')->assertOk()->assertSee('Mulai kamera');
+        $this->postJson('/checkin/scan', ['token' => $qr])->assertOk()->assertJsonPath('result', 'OK');
+        $this->postJson('/checkin/scan', ['token' => $qr])->assertJsonPath('result', 'AGAIN');
+
+        auth()->logout();
+        $this->flushSession();
+        $this->postJson('/checkin/scan', ['token' => $qr])->assertForbidden(); // tanpa PIN dan tanpa login tetap ditolak
+        $this->get('/admin/checkin')->assertRedirect('/admin/login');
+    }
+
     public function test_pending_order_without_receipt_cannot_be_approved(): void
     {
         $o = $this->order(upload: false);

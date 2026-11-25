@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title') | Admin SFF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
       <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>@include('admin.icon', ['n' => 'dash'])Dashboard</a>
       <a href="{{ route('admin.orders') }}" @class(['on' => request()->routeIs('admin.orders*')])>@include('admin.icon', ['n' => 'orders'])Order</a>
       <a href="{{ route('admin.seats') }}" @class(['on' => request()->routeIs('admin.seats')])>@include('admin.icon', ['n' => 'seats'])Denah kursi</a>
-      <a href="{{ route('checkin') }}" target="_blank" rel="noopener">@include('admin.icon', ['n' => 'scan'])Scanner check-in</a>
+      <a href="{{ route('admin.checkin') }}" @class(['on' => request()->routeIs('admin.checkin')])>@include('admin.icon', ['n' => 'scan'])Check-in</a>
       <a href="{{ route('admin.settings') }}" @class(['on' => request()->routeIs('admin.settings')])>@include('admin.icon', ['n' => 'settings'])Pengaturan</a>
     </nav>
     <div class="sb-foot">
@@ -52,5 +53,6 @@
 @else
 <main>@yield('content')</main>
 @endauth
+@stack('scripts')
 </body>
 </html>

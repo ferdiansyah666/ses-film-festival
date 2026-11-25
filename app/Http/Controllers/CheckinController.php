@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\Booking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
@@ -22,6 +23,12 @@ class CheckinController extends Controller
         }
 
         return view('checkin.scan', ['stats' => $this->stats()]);
+    }
+
+    // Check-in di dalam panel admin: sudah login admin, jadi tanpa PIN.
+    public function panel()
+    {
+        return view('admin.checkin', ['stats' => $this->stats()]);
     }
 
     public function unlock(Request $request)
@@ -57,7 +64,7 @@ class CheckinController extends Controller
 
     public function scan(Request $request)
     {
-        abort_unless($request->session()->get(self::ACCESS), 403);
+        abort_unless($request->session()->get(self::ACCESS) || Auth::check(), 403); // PIN petugas ATAU admin login
         $data = $request->validate(['token' => 'required|string|max:64', 'studio_id' => 'nullable|integer']);
         $token = trim($data['token']);
         $door = (int) ($data['studio_id'] ?? 0); // 0 = tidak dibatasi studio
