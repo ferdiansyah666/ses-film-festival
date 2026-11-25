@@ -12,27 +12,15 @@ return [
         ['10', 'Films'], ['11', 'Classes'], ['65', 'Days of Production'], ['234', 'Filmmakers'],
     ],
 
-    // Link YouTube (embed): kosong = tampil placeholder "coming soon"
-    'video_url' => 'https://www.youtube.com/embed/ViUtjirIFpM?rel=0',
-
     'tickets' => [
         ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['For SES students', 'Your own ID Number required', 'One ticket per ID Number', 'Choose your studio and seat']],
         ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['For parents of SES students', "Just your child's name and class", 'Book more than one seat', 'Choose your studio and seat']],
     ],
 
-    // Isi logo: ['name' => ..., 'logo' => '/img/xxx.webp', 'url' => ...]. Grup kosong tidak ditampilkan.
-    'organisers' => ['Organised by' => [], 'Partners' => [], 'Sponsors' => []],
+    // Sponsor: logo null = tampil kotak "Logo". Ganti: 'logo' => '/img/sponsors/xxx.webp', 'url' => 'https://...'
+    'sponsors' => array_map(fn ($i) => ['name' => "Sponsor $i", 'logo' => null, 'url' => null], range(1, 6)),
 
     // Placeholder sampai data 10 film dari SES masuk.
-    'films' => collect(range(1, 10))->map(fn ($i) => [
-        'slug' => "film-title-$i",
-        'title' => "Film Title $i",
-        'poster' => "/img/posters/film-$i.webp", // dummy; ganti file asli dengan nama yang sama
-        'duration' => '[..] min',
-        'class' => '[Class]',
-        'summary' => 'Synopsis coming soon. Each film is an original story written, directed, produced and performed by SES students.',
-        'filmmakers' => ['[Filmmaker name]', '[Filmmaker name]'],
-    ])->all(),
 
     'faqs' => [
         ['Who can attend the festival?', 'The festival is exclusively for the SES community: SES students and their parents. Booking requires the SES community passkey.'],

@@ -47,10 +47,11 @@ class TicketFlowTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/about', '/faqs', '/catalogue', '/catalogue/film-title-1', '/tickets', '/orders'] as $url) {
+        foreach (['/', '/about', '/faqs', '/tickets', '/orders'] as $url) {
             $this->get($url)->assertOk();
         }
-        $this->get('/catalogue/nope')->assertNotFound();
+        $this->get('/')->assertSee('Sponsorship')->assertDontSee('Official Video');
+        $this->get('/catalogue')->assertNotFound();
     }
 
     public function test_seat_layout_matches_official_xxi_maps(): void

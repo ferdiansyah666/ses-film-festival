@@ -19,7 +19,6 @@
       <a href="{{ $home }}" @class(['on' => request()->routeIs('home')])>Home</a>
       <a href="{{ $home }}#tickets">Ticket</a>
       <a href="{{ route('about') }}" @class(['on' => request()->routeIs('about')])>About</a>
-      <a href="{{ route('catalogue') }}" @class(['on' => request()->routeIs('catalogue*')])>Catalogue</a>
       <a href="{{ route('faqs') }}" @class(['on' => request()->routeIs('faqs')])>FAQs</a>
     </nav>
     <a class="btn sm" href="{{ route('tickets') }}">BUY TICKET</a>

@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('content')
-@php $c = config('festival'); $v = $c['video_url']; @endphp
+@php $c = config('festival'); @endphp
 
 <section class="hero stars">
   <i class="fs" style="--w:420px;left:-120px;top:420px;transform:rotate(-16deg)"></i>
@@ -23,7 +23,7 @@
       <p class="tagline">{{ $c['tagline'] }}</p>
       <p class="date"><span>SAVE THE DATE</span><i>&middot;</i>{{ strtoupper($c['date']) }}</p>
       <p class="venue">{{ $c['venue'] }}<i>&middot;</i>{{ $c['studios'] }}</p>
-      <div class="cta"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a><a class="btn ghost" href="{{ route('catalogue') }}">CATALOGUE</a></div>
+      <div class="cta"><a class="btn" href="{{ route('tickets') }}">BUY TICKET</a></div>
     </div>
   </div>
 </section>
@@ -74,48 +74,16 @@
   </div>
 </section>
 
-<section class="vid">
-  <i class="orb" style="--s:72px;left:7%;top:52%"></i><i class="orb" style="--s:40px;right:8%;top:150px"></i>
-  <div class="wrap">
-    <div class="sec-head"><h2>Official Video</h2></div>
-    <div class="video">
-      @if ($v)
-        <iframe src="{{ $v }}" title="SES Short Film Festival official video" loading="lazy" allowfullscreen></iframe>
-      @else
-        <div class="play"></div>
-      @endif
-    </div>
-    @unless ($v)<p class="cap">Official video coming soon.</p>@endunless
-  </div>
-</section>
-
-<section class="dark">
-  <i class="orb" style="--s:64px;left:6%;top:100px"></i>
-  <div class="wrap">
-    <div class="sec-head"><h2>Catalogue</h2><p>Ten short films by SES students, from Montessori to Secondary.</p></div>
-    <div class="grid g5">
-      @foreach (array_slice($c['films'], 0, 5) as $f)
-        @include('catalogue._card', ['f' => $f])
-      @endforeach
-    </div>
-    <div class="center"><a class="btn ghost" href="{{ route('catalogue') }}">View All Films</a></div>
-  </div>
-</section>
-
-@if (array_filter($c['organisers']))
 <section class="paper">
   <div class="wrap">
-    <div class="sec-head"><h2>Organisers, Partners &amp; Sponsors</h2></div>
-    @foreach (array_filter($c['organisers']) as $group => $logos)
-      <div class="lgroup"><h4>{{ $group }}</h4>
-        <div class="logorow">
-          @foreach ($logos as $l)
-            <a href="{{ $l['url'] ?? '#' }}" rel="noopener"><img src="{{ $l['logo'] }}" alt="{{ $l['name'] }}" style="max-width:100%;max-height:100%"></a>
-          @endforeach
-        </div>
-      </div>
-    @endforeach
+    <div class="sec-head"><h2>Sponsorship</h2><p>Proudly supported by our partners and sponsors.</p></div>
+    <div class="logorow">
+      @foreach ($c['sponsors'] as $sp)
+        <a @if ($sp['url']) href="{{ $sp['url'] }}" rel="noopener" @endif title="{{ $sp['name'] }}">
+          @if ($sp['logo'])<img src="{{ $sp['logo'] }}" alt="{{ $sp['name'] }}" style="max-width:100%;max-height:100%">@else<span>Logo</span>@endif
+        </a>
+      @endforeach
+    </div>
   </div>
 </section>
-@endif
 @endsection
