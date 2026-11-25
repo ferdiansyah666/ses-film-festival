@@ -20,6 +20,7 @@
       <a href="{{ $home }}#tickets">Ticket</a>
       <a href="{{ route('about') }}" @class(['on' => request()->routeIs('about')])>About</a>
       <a href="{{ route('faqs') }}" @class(['on' => request()->routeIs('faqs')])>FAQs</a>
+      <a href="{{ $c['school_url'] }}" target="_blank" rel="noopener">SES Website</a>
     </nav>
     <a class="btn sm" href="{{ route('tickets') }}">BUY TICKET</a>
     <button class="burger" type="button" aria-label="Menu" aria-controls="nav" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
@@ -31,7 +32,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="endorse"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><div><strong>Surabaya European School</strong><small>Official endorsement</small></div></div>
+      <a class="endorse" href="{{ $c['school_url'] }}" target="_blank" rel="noopener"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><div><strong>Surabaya European School</strong><small>Official endorsement</small></div></a>
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
     </div>
     <div><h4>Contact</h4><ul>
@@ -44,6 +45,7 @@
       <li><a href="https://www.instagram.com/surabayaeuropeanschool" target="_blank" rel="noopener">Instagram @surabayaeuropeanschool</a></li>
       <li><a href="https://www.facebook.com/surabayaeuropeanschool" target="_blank" rel="noopener">Facebook surabayaeuropeanschool</a></li>
       <li><a href="https://www.tiktok.com/@surabayaeuropeanschool" target="_blank" rel="noopener">TikTok @surabayaeuropeanschool</a></li>
+      <li><a href="{{ $c['school_url'] }}" target="_blank" rel="noopener">Visit the SES website</a></li>
       <li><a href="https://www.surabayaeuropeanschool.com/how-to-apply" target="_blank" rel="noopener">Admissions: How to Apply</a></li>
     </ul></div>
     <i class="orb"></i>

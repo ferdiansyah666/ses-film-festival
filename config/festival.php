@@ -8,6 +8,8 @@ return [
     'venue' => 'Pakuwon Mall XXI Surabaya',
     'studios' => 'Studio 2: 18:30 | Studio 3: 18:45',
 
+    'school_url' => 'https://www.surabayaeuropeanschool.com/',
+
     'highlights' => [
         ['10', 'Films'], ['11', 'Classes'], ['65', 'Days of Production'], ['234', 'Filmmakers'],
     ],
