@@ -53,13 +53,23 @@ class TicketFlowTest extends TestCase
         $this->get('/catalogue/nope')->assertNotFound();
     }
 
-    public function test_seat_layout_matches_xxi_screenshot(): void
+    public function test_seat_layout_matches_official_xxi_maps(): void
     {
-        $this->assertSame(119, DB::table('seats')->where('studio_id', $this->studio())->count());
+        // Studio 2: 225 kursi. A-C kursi 1-21, D-M kursi 4-21, tanpa baris I.
+        $this->assertSame(225, DB::table('seats')->where('studio_id', $this->studio())->count());
         $this->assertNotNull($this->seat('A1'));
-        $this->assertNull($this->seat('B1'));
+        $this->assertNull($this->seat('D3'));
+        $this->assertNotNull($this->seat('D4'));
+        $this->assertNotNull($this->seat('M21'));
         $this->assertNull($this->seat('I5'));
-        $this->assertNotNull($this->seat('J15'));
+        $this->assertNull($this->seat('N1'));
+
+        // Studio 3: 119 kursi. Baris A kursi 1-15, B-J kursi 3-15.
+        $this->assertSame(119, DB::table('seats')->where('studio_id', $this->studio('Studio 3'))->count());
+        $this->assertNotNull($this->seat('A1', 'Studio 3'));
+        $this->assertNull($this->seat('B1', 'Studio 3'));
+        $this->assertNotNull($this->seat('J15', 'Studio 3'));
+        $this->assertNull($this->seat('K1', 'Studio 3'));
     }
 
     public function test_passkey_gate(): void
