@@ -24,7 +24,7 @@
         <div class="choices">
           <label class="choice">
             <input type="radio" name="type" value="student" @checked($type === 'student')>
-            <span><b>Student</b><em>{{ Booking::rupiah($priceStudent) }} / seat</em><small>One seat, your own NISN</small></span>
+            <span><b>Student</b><em>{{ Booking::rupiah($priceStudent) }} / seat</em><small>One seat, your own ID Number</small></span>
           </label>
           <label class="choice">
             <input type="radio" name="type" value="parents" @checked($type === 'parents')>
@@ -83,18 +83,18 @@
             @error('buyer_name')<small class="err">{{ $message }}</small>@enderror
           </label>
           <label class="field s-only">
-            <span>NISN</span>
-            <input name="nisn" value="{{ old('nisn') }}" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10 digits">
-            <small class="hint">10 digits. One Student ticket per NISN.</small>
-            @error('nisn')<small class="err">{{ $message }}</small>@enderror
+            <span>ID Number</span>
+            <input name="id_number" value="{{ old('id_number') }}" required inputmode="numeric" maxlength="20" autocomplete="off">
+            <small class="hint">Your SES student ID Number. One Student ticket per ID Number.</small>
+            @error('id_number')<small class="err">{{ $message }}</small>@enderror
           </label>
           <label class="field p-only">
             <span>Child's full name</span>
             <input name="child_name" value="{{ old('child_name') }}" required maxlength="100">
             @error('child_name')<small class="err">{{ $message }}</small>@enderror
           </label>
-          <label class="field">
-            <span class="s-only">Class</span><span class="p-only">Child's class</span>
+          <label class="field p-only">
+            <span>Child's class</span>
             <input name="class_name" value="{{ old('class_name') }}" maxlength="20" placeholder="Optional, e.g. Year 7">
             @error('class_name')<small class="err">{{ $message }}</small>@enderror
           </label>

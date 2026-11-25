@@ -30,12 +30,12 @@ class AdminFlowTest extends TestCase
     }
 
     /** Pesan Student lewat alur pembeli asli, opsional sampai upload bukti. Mengembalikan order. */
-    private function order(string $seat = 'A5', string $nisn = '0123456789', bool $upload = true)
+    private function order(string $seat = 'A5', string $id_number = '2026200302', bool $upload = true)
     {
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
             'type' => 'student', 'studio_id' => DB::table('studios')->where('name', 'Studio 2')->value('id'),
             'seats' => [$this->seat($seat)], 'buyer_name' => 'Budi', 'buyer_email' => 'budi@example.com',
-            'buyer_phone' => '081234567890', 'nisn' => $nisn,
+            'buyer_phone' => '081234567890', 'id_number' => $id_number,
         ])->assertSessionHasNoErrors();
         $o = DB::table('orders')->latest('id')->first();
         if ($upload) {
@@ -143,7 +143,7 @@ class AdminFlowTest extends TestCase
         $this->assertNull(DB::table('tickets')->value('seat_lock'));
     }
 
-    public function test_cancel_releases_seat_and_nisn_even_when_paid(): void
+    public function test_cancel_releases_seat_and_id_number_even_when_paid(): void
     {
         $o = $this->order();
         $this->actingAs($this->admin)->post("/admin/orders/{$o->id}/approve");
@@ -151,12 +151,12 @@ class AdminFlowTest extends TestCase
 
         $row = DB::table('orders')->find($o->id);
         $this->assertSame('CANCELLED', $row->status);
-        $this->assertNull($row->nisn_lock);
+        $this->assertNull($row->id_lock);
         $this->assertSame('RELEASED', DB::table('tickets')->value('status'));
         $this->assertNull(DB::table('tickets')->value('seat_lock'));
         $this->post("/admin/orders/{$o->id}/cancel")->assertSessionHas('err');
 
-        // NISN dan kursi yang sama bisa dipesan lagi
+        // ID Number dan kursi yang sama bisa dipesan lagi
         $this->order();
         $this->assertSame(2, DB::table('orders')->count());
     }
@@ -176,7 +176,7 @@ class AdminFlowTest extends TestCase
 
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
             'type' => 'student', 'studio_id' => $studio, 'seats' => [$this->seat('A1')], 'buyer_name' => 'X',
-            'buyer_email' => 'x@example.com', 'buyer_phone' => '081234567890', 'nisn' => '9999999999',
+            'buyer_email' => 'x@example.com', 'buyer_phone' => '081234567890', 'id_number' => '2026200290',
         ])->assertSessionHasErrors('seats');
 
         // buka lagi

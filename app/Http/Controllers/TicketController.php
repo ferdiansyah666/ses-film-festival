@@ -104,17 +104,17 @@ class TicketController extends Controller
             'buyer_name' => 'required|string|max:100',
             'buyer_email' => 'required|email|max:120',
             'buyer_phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9][0-9\s-]{7,18}$/'],
-            'nisn' => $isStudent ? 'required|digits:10' : 'exclude',
+            'id_number' => $isStudent ? 'required|string|max:20|exists:students,id_number' : 'exclude',
             'child_name' => $isStudent ? 'exclude' : 'required|string|max:100',
             'class_name' => 'nullable|string|max:20',
         ], [
             'seats.required' => 'Please choose your seat.',
             'seats.max' => $isStudent ? 'A Student ticket is for one seat only.' : "You can book up to $max seats per order.",
-            'nisn.digits' => 'NISN must be exactly 10 digits.',
+            'id_number.exists' => 'We could not find this ID Number. Please check it and try again.',
             'buyer_phone.regex' => 'Please enter a valid WhatsApp number.',
         ], [
             'buyer_name' => $isStudent ? 'student name' : 'your name',
-            'buyer_email' => 'email', 'buyer_phone' => 'WhatsApp number', 'child_name' => "child's name", 'class_name' => 'class',
+            'id_number' => 'ID Number', 'buyer_email' => 'email', 'buyer_phone' => 'WhatsApp number', 'child_name' => "child's name", 'class_name' => 'class',
         ]);
 
         Booking::sweepExpired();
@@ -126,10 +126,13 @@ class TicketController extends Controller
             throw ValidationException::withMessages(['seats' => 'Some selected seats are not available in this studio. Please choose again.']);
         }
 
-        $nisn = $isStudent ? $data['nisn'] : null;
-        if ($nisn && DB::table('orders')->where('nisn_lock', $nisn)->exists()) {
-            throw ValidationException::withMessages(['nisn' => 'This NISN already has a Student ticket.']);
+        $id_number = $isStudent ? $data['id_number'] : null;
+        if ($id_number && DB::table('orders')->where('id_lock', $id_number)->exists()) {
+            throw ValidationException::withMessages(['id_number' => 'This ID Number already has a Student ticket.']);
         }
+
+        // Student: nama + kelas diambil dari daftar siswa resmi, bukan dari ketikan pembeli.
+        $student = $isStudent ? DB::table('students')->where('id_number', $id_number)->first() : null;
 
         $type = $isStudent ? 'STUDENT' : 'PARENTS';
         $price = Booking::price($type);
@@ -138,7 +141,7 @@ class TicketController extends Controller
         $token = Str::random(40);
 
         try {
-            DB::transaction(function () use ($data, $isStudent, $type, $price, $qty, $now, $token, $nisn, $seatIds) {
+            DB::transaction(function () use ($data, $isStudent, $type, $price, $qty, $now, $token, $id_number, $seatIds, $student) {
                 $uniqueCode = random_int(1, 999);
                 $orderId = DB::table('orders')->insertGetId([
                     'booking_code' => $this->newBookingCode(),
@@ -147,9 +150,9 @@ class TicketController extends Controller
                     'buyer_name' => $data['buyer_name'],
                     'buyer_phone' => $data['buyer_phone'],
                     'buyer_email' => $data['buyer_email'],
-                    'nisn' => $nisn,
-                    'student_name' => $isStudent ? $data['buyer_name'] : $data['child_name'],
-                    'class_name' => $data['class_name'] ?? null,
+                    'id_number' => $id_number,
+                    'student_name' => $student->name ?? $data['child_name'],
+                    'class_name' => $student ? 'Year '.$student->year : ($data['class_name'] ?? null),
                     'studio_id' => $data['studio_id'],
                     'qty' => $qty,
                     'unit_price' => $price,
@@ -157,7 +160,7 @@ class TicketController extends Controller
                     'total_amount' => $price * $qty + $uniqueCode,
                     'status' => 'PENDING',
                     'expires_at' => $now->copy()->addHours((int) Booking::setting('hold_hours')),
-                    'nisn_lock' => $nisn,
+                    'id_lock' => $id_number,
                     'created_at' => $now,
                     'updated_at' => $now,
                 ]);
@@ -175,8 +178,8 @@ class TicketController extends Controller
             });
         } catch (UniqueConstraintViolationException $e) {
             // Pembeli lain lebih dulu: kunci di DB yang menolak, bukan pengecekan di atas.
-            if (str_contains($e->getMessage(), 'nisn_lock')) {
-                throw ValidationException::withMessages(['nisn' => 'This NISN already has a Student ticket.']);
+            if (str_contains($e->getMessage(), 'id_lock')) {
+                throw ValidationException::withMessages(['id_number' => 'This ID Number already has a Student ticket.']);
             }
             if (str_contains($e->getMessage(), 'seat_lock')) {
                 throw ValidationException::withMessages(['seats' => 'Sorry, one of your seats was just taken by someone else. Please choose again.']);

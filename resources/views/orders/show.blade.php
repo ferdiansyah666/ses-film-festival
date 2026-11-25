@@ -38,7 +38,7 @@
         <dt>Date</dt><dd>{{ config('festival.date') }}, {{ config('festival.venue') }}</dd>
         <dt>Name</dt><dd>{{ $order->buyer_name }}</dd>
         @if ($order->ticket_type === 'PARENTS')<dt>Child</dt><dd>{{ $order->student_name }}@if($order->class_name) ({{ $order->class_name }})@endif</dd>
-        @else<dt>NISN</dt><dd>{{ $order->nisn }}@if($order->class_name) &middot; {{ $order->class_name }}@endif</dd>@endif
+        @else<dt>ID Number</dt><dd>{{ $order->id_number }}@if($order->class_name) &middot; {{ $order->class_name }}@endif</dd>@endif
         <dt>Email</dt><dd>{{ $order->buyer_email }}</dd>
       </dl>
     </div>

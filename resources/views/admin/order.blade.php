@@ -34,7 +34,7 @@
         <dt>Email</dt><dd>{{ $order->buyer_email }}</dd>
         <dt>WhatsApp</dt><dd><a href="https://wa.me/{{ preg_replace(['/\D/', '/^0/'], ['', '62'], $order->buyer_phone) }}" target="_blank" rel="noopener">{{ $order->buyer_phone }}</a></dd>
         @if ($order->ticket_type === 'STUDENT')
-          <dt>NISN</dt><dd>{{ $order->nisn }}</dd>
+          <dt>ID Number</dt><dd>{{ $order->id_number }}</dd>
         @else
           <dt>Nama anak</dt><dd>{{ $order->student_name }}</dd>
         @endif
@@ -102,10 +102,10 @@
 
     @if ($active)
       <div class="card">
-        <form method="POST" action="{{ route('admin.orders.cancel', $order->id) }}" onsubmit="return confirm('Batalkan order {{ $order->booking_code }}? Kursi dan NISN akan dilepas dan tidak bisa dikembalikan.')">
+        <form method="POST" action="{{ route('admin.orders.cancel', $order->id) }}" onsubmit="return confirm('Batalkan order {{ $order->booking_code }}? Kursi dan ID Number akan dilepas dan tidak bisa dikembalikan.')">
           @csrf<button class="btn bad block" type="submit">@include('admin.icon', ['n' => 'x'])Batalkan order</button>
         </form>
-        <p class="muted small" style="margin-top:8px">Kursi dan NISN dilepas permanen.{{ $order->status === 'PAID' ? ' Refund diurus di luar sistem.' : '' }}</p>
+        <p class="muted small" style="margin-top:8px">Kursi dan ID Number dilepas permanen.{{ $order->status === 'PAID' ? ' Refund diurus di luar sistem.' : '' }}</p>
       </div>
     @endif
 

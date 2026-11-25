@@ -23,11 +23,11 @@ class CheckinFlowTest extends TestCase
     }
 
     /** Pesan lewat alur pembeli asli; $paid = true meniru admin menyetujui. Mengembalikan qr_token tiket. */
-    private function ticket(string $seat = 'A5', string $studio = 'Studio 2', bool $paid = true, string $nisn = '0123456789'): string
+    private function ticket(string $seat = 'A5', string $studio = 'Studio 2', bool $paid = true, string $id_number = '2026200302'): string
     {
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
             'type' => 'student', 'studio_id' => $this->studio($studio), 'seats' => [$this->seat($seat, $studio)],
-            'buyer_name' => 'Budi Santoso', 'buyer_email' => 'budi@example.com', 'buyer_phone' => '081234567890', 'nisn' => $nisn,
+            'buyer_name' => 'Budi Santoso', 'buyer_email' => 'budi@example.com', 'buyer_phone' => '081234567890', 'id_number' => $id_number,
         ])->assertSessionHasNoErrors();
 
         $orderId = DB::table('orders')->latest('id')->value('id');
@@ -93,11 +93,11 @@ class CheckinFlowTest extends TestCase
     {
         $this->scan('tidak-ada')->assertJsonPath('result', 'INVALID')->assertJsonPath('ticket', null);
 
-        $held = $this->ticket('A6', paid: false, nisn: '1111111111');
+        $held = $this->ticket('A6', paid: false, id_number: '2026200287');
         $this->scan($held)->assertJsonPath('result', 'NOT_PAID');
         $this->assertSame('HELD', DB::table('tickets')->where('qr_token', $held)->value('status'));
 
-        $paid = $this->ticket('A7', nisn: '2222222222');
+        $paid = $this->ticket('A7', id_number: '2026200288');
         DB::table('tickets')->where('qr_token', $paid)->update(['status' => 'RELEASED', 'seat_lock' => null]); // seperti order dibatalkan admin
         $this->scan($paid)->assertJsonPath('result', 'NOT_PAID');
     }

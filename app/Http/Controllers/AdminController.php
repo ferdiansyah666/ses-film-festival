@@ -122,7 +122,7 @@ class AdminController extends Controller
                 ->orWhere('o.buyer_email', 'like', "%$search%")
                 ->orWhere('o.buyer_phone', 'like', "%$search%")
                 ->orWhere('o.student_name', 'like', "%$search%")
-                ->orWhere('o.nisn', 'like', "%$search%")
+                ->orWhere('o.id_number', 'like', "%$search%")
                 ->orWhere('o.total_amount', $search)); // cari pakai nominal transfer di mutasi bank
         }
 
@@ -146,10 +146,10 @@ class AdminController extends Controller
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM supaya Excel baca UTF-8
-            fputcsv($out, ['Kode', 'Status', 'Jenis', 'Nama pembeli', 'Email', 'WhatsApp', 'NISN', 'Nama siswa/anak', 'Kelas', 'Studio', 'Kursi', 'Qty', 'Total', 'Dibuat', 'Diverifikasi']);
+            fputcsv($out, ['Kode', 'Status', 'Jenis', 'Nama pembeli', 'Email', 'WhatsApp', 'ID Number', 'Nama siswa/anak', 'Kelas', 'Studio', 'Kursi', 'Qty', 'Total', 'Dibuat', 'Diverifikasi']);
             foreach ($rows as $o) {
                 fputcsv($out, [$o->booking_code, self::STATUS[$o->status] ?? $o->status, $o->ticket_type, $o->buyer_name, $o->buyer_email,
-                    $o->buyer_phone, $o->nisn, $o->student_name, $o->class_name, $o->studio, $o->seats, $o->qty, $o->total_amount,
+                    $o->buyer_phone, $o->id_number, $o->student_name, $o->class_name, $o->studio, $o->seats, $o->qty, $o->total_amount,
                     $o->created_at, $o->verified_at]);
             }
             fclose($out);
@@ -222,13 +222,13 @@ class AdminController extends Controller
         return back()->with($ok ? 'ok' : 'err', $ok ? 'Bukti ditolak. Pembeli diminta upload ulang.' : 'Order ini tidak sedang menunggu verifikasi.');
     }
 
-    // Batal = kursi & NISN dilepas permanen. Untuk order PAID, refund diurus di luar sistem.
+    // Batal = kursi & ID Number dilepas permanen. Untuk order PAID, refund diurus di luar sistem.
     public function cancel(int $id)
     {
         $now = now();
         $ok = DB::transaction(function () use ($id, $now) {
             $ok = DB::update(
-                "UPDATE orders SET status = 'CANCELLED', nisn_lock = NULL, verified_by = ?, verified_at = ?, updated_at = ?
+                "UPDATE orders SET status = 'CANCELLED', id_lock = NULL, verified_by = ?, verified_at = ?, updated_at = ?
                  WHERE id = ? AND status IN ('PENDING','WAITING_VERIFY','PAID')",
                 [Auth::id(), $now, $now, $id]
             );
@@ -239,7 +239,7 @@ class AdminController extends Controller
             return $ok;
         });
 
-        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order dibatalkan. Kursi dan NISN sudah dilepas.' : 'Order ini sudah tidak aktif.');
+        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order dibatalkan. Kursi dan ID Number sudah dilepas.' : 'Order ini sudah tidak aktif.');
     }
 
     // ---------------------------------------------------------------- denah: tutup / buka kursi

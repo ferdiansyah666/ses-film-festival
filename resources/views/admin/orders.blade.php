@@ -5,7 +5,7 @@
 
 <form class="filters" method="GET">
   <label>Cari
-    <input type="search" name="q" value="{{ request('q') }}" placeholder="Kode, nama, email, WA, NISN, nominal">
+    <input type="search" name="q" value="{{ request('q') }}" placeholder="Kode, nama, email, WA, ID Number, nominal">
   </label>
   <label>Status
     <select name="status">
@@ -33,7 +33,7 @@
           <td><a href="{{ route('admin.orders.show', $o->id) }}"><b>{{ $o->booking_code }}</b></a></td>
           <td><span class="badge b-{{ strtolower($o->status) }}">{{ AdminController::STATUS[$o->status] ?? $o->status }}</span></td>
           <td>{{ $o->buyer_name }}<div class="muted small">{{ $o->buyer_phone }}</div></td>
-          <td>{{ $o->student_name }}<div class="muted small">{{ $o->ticket_type === 'STUDENT' ? 'NISN '.$o->nisn : 'Parents' }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
+          <td>{{ $o->student_name }}<div class="muted small">{{ $o->ticket_type === 'STUDENT' ? 'ID Number '.$o->id_number : 'Parents' }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
           <td>{{ $o->studio }}<div class="muted small">{{ $o->seats }}</div></td>
           <td class="num">{{ Booking::rupiah($o->total_amount) }}</td>
           <td class="muted small">{{ \Illuminate\Support\Carbon::parse($o->created_at)->format('d M H:i') }}</td>
@@ -46,7 +46,7 @@
                 </form>
               @endif
               @if (in_array($o->status, ['PENDING', 'WAITING_VERIFY', 'PAID'], true))
-                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Batalkan order {{ $o->booking_code }}? Kursi dan NISN akan dilepas.')">
+                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Batalkan order {{ $o->booking_code }}? Kursi dan ID Number akan dilepas.')">
                   @csrf<button class="ib bad" type="submit" data-tip="Batalkan" aria-label="Batalkan">@include('admin.icon', ['n' => 'x'])</button>
                 </form>
               @endif

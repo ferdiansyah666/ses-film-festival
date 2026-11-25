@@ -21,7 +21,7 @@ class Booking
     }
 
     /**
-     * Order PENDING yang lewat batas waktu: tiket dilepas (kursi bebas), NISN dilepas.
+     * Order PENDING yang lewat batas waktu: tiket dilepas (kursi bebas), ID Number dilepas.
      * Dipanggil sebelum baca/tulis kursi, jadi tidak butuh cron.
      * Waktu dikirim dari PHP (bukan NOW() MySQL) supaya zona waktunya pasti sama.
      */
@@ -37,7 +37,7 @@ class Booking
                 [$now, $now]
             );
             DB::update(
-                "UPDATE orders SET status = 'EXPIRED', nisn_lock = NULL, updated_at = ?
+                "UPDATE orders SET status = 'EXPIRED', id_lock = NULL, updated_at = ?
                  WHERE status = 'PENDING' AND expires_at <= ?",
                 [$now, $now]
             );
