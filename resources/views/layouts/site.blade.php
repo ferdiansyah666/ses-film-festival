@@ -33,7 +33,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <a class="endorse" href="{{ $c['school_url'] }}" target="_blank" rel="noopener"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><div><strong>Surabaya European School</strong><small>Official endorsement</small></div></a>
+      <a class="endorse" href="{{ $c['school_url'] }}" target="_blank" rel="noopener"><img src="/img/ses-logo-white.webp" alt="Surabaya European School" width="700" height="460"><small>Open eyes. Open minds.<br>Open hearts.</small></a>
       <p>SES Short Film Festival: {{ ucwords(strtolower($c['title'])) }} {{ $c['tagline'] }}</p>
       <div class="partners">
         <img src="/img/partners/cambridge.webp" alt="Cambridge International School" width="276" height="120" loading="lazy">
