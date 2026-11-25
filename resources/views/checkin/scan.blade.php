@@ -6,11 +6,14 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="robots" content="noindex">
 <title>Check-in | SES Short Film Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 @vite(['resources/css/scanner.css', 'resources/js/scanner.js'])
 </head>
 <body>
 <header class="top">
-  <b>Check-in SFF</b>
+  <div class="brand"><img src="/img/ses-logo-white.webp" alt="" width="46" height="30"><b>Check-in SFF</b></div>
   <form method="POST" action="{{ route('checkin.logout') }}">@csrf<button type="submit">Keluar</button></form>
 </header>
 <main class="sc">
