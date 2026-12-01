@@ -29,6 +29,18 @@ select option{background:#0a0d2e;color:#fff}
 .res.OK{background:#15803d;border-color:transparent}
 .res.AGAIN,.res.WRONG_STUDIO{background:#b45309;border-color:transparent}
 .res.NOT_PAID,.res.INVALID,.res.ERR{background:#b91c1c;border-color:transparent}
+#door[hidden]{display:none}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.modes label{margin:0;cursor:pointer}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes span{display:block;text-align:center;padding:10px;border-radius:10px;font-weight:700;color:#B0B6D8}
+.modes input:checked+span{background:linear-gradient(135deg,#F2AB75,#533281 55%,#4E82EF);color:#fff}
+.modes input:focus-visible+span{outline:2px solid #7FA6FF}
+.res.READY{background:#1d4ed8;border-color:transparent}
+.res.SNACK_TAKEN{background:#b91c1c;border-color:transparent}
+.res .act{margin-top:12px;font-size:18px;padding:14px;background:#fff;color:#0b1240;border:0}
+.res .act:disabled{opacity:.6}
+.stats small+b+small{font-size:12px}
 form.manual{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 form.manual .btn{padding:12px 18px}
 .pin{max-width:400px;margin:9vh auto;padding:0 20px}

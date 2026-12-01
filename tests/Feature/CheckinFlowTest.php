@@ -39,9 +39,10 @@ class CheckinFlowTest extends TestCase
         return DB::table('tickets')->where('order_id', $orderId)->value('qr_token');
     }
 
-    private function scan(string $token, int $door = 0)
+    private function scan(string $token, int $door = 0, bool $confirm = false, string $mode = 'entry')
     {
-        return $this->withSession(['scanner_access' => true])->postJson('/checkin/scan', ['token' => $token, 'studio_id' => $door ?: null]);
+        return $this->withSession(['scanner_access' => true])
+            ->postJson('/checkin/scan', ['token' => $token, 'studio_id' => $door ?: null, 'mode' => $mode, 'confirm' => $confirm]);
     }
 
     public function test_scanner_is_closed_until_admin_sets_pin(): void
@@ -73,20 +74,53 @@ class CheckinFlowTest extends TestCase
         $this->postJson('/checkin/scan', ['token' => 'x'])->assertForbidden();
     }
 
-    public function test_first_scan_checks_in_and_rescan_only_warns(): void
+    public function test_scan_only_shows_ticket_and_check_in_needs_the_button(): void
     {
         $token = $this->ticket();
 
+        // scan saja: tampil data, belum tercatat
         $r = $this->scan($token)->assertOk();
-        $r->assertJsonPath('result', 'OK')->assertJsonPath('ticket.seat', 'A5')->assertJsonPath('ticket.studio', 'Studio 2');
-        $r->assertJsonPath('stats.0.used', 1)->assertJsonPath('stats.0.sold', 1);
+        $r->assertJsonPath('result', 'READY')->assertJsonPath('ticket.seat', 'A5')->assertJsonPath('ticket.studio', 'Studio 2')
+            ->assertJsonPath('ticket.type', 'Student')->assertJsonPath('stats.0.used', 0);
+        $this->assertSame('VALID', DB::table('tickets')->value('status'));
+
+        // tombol Check in
+        $this->scan($token, confirm: true)->assertJsonPath('result', 'OK')->assertJsonPath('stats.0.used', 1)->assertJsonPath('stats.0.sold', 1);
         $this->assertSame('USED', DB::table('tickets')->value('status'));
         $firstAt = DB::table('tickets')->value('checked_in_at');
 
+        // masuk ulang: peringatan + tetap boleh, jam masuk pertama tidak berubah, tidak dihitung dua kali
         $this->travel(10)->minutes();
-        $this->scan($token)->assertJsonPath('result', 'AGAIN')->assertJsonPath('ticket.at', date('H:i', strtotime($firstAt)))
-            ->assertJsonPath('stats.0.used', 1); // tidak dihitung dua kali
+        $this->scan($token)->assertJsonPath('result', 'AGAIN')->assertJsonPath('ticket.entered', date('H:i', strtotime($firstAt)));
+        $this->scan($token, confirm: true)->assertJsonPath('result', 'OK')->assertJsonPath('stats.0.used', 1);
         $this->assertSame($firstAt, DB::table('tickets')->value('checked_in_at'));
+    }
+
+    public function test_snack_station_gives_one_snack_per_ticket(): void
+    {
+        $token = $this->ticket('A5', 'Studio 3');
+
+        // tidak wajib check-in masuk dulu, dan pos snack tidak terikat pintu studio
+        $this->scan($token, $this->studio('Studio 2'), mode: 'snack')->assertJsonPath('result', 'READY')->assertJsonPath('ticket.snack', null);
+        $this->assertNull(DB::table('tickets')->value('snack_at'));
+
+        $this->scan($token, confirm: true, mode: 'snack')->assertJsonPath('result', 'OK')->assertJsonPath('stats.1.snack', 1);
+        $at = DB::table('tickets')->value('snack_at');
+        $this->assertNotNull($at);
+        $this->assertSame('VALID', DB::table('tickets')->value('status')); // snack tidak mencatat masuk
+
+        $this->travel(5)->minutes();
+        $this->scan($token, mode: 'snack')->assertJsonPath('result', 'SNACK_TAKEN')->assertJsonPath('ticket.snack', date('H:i', strtotime($at)));
+        $this->scan($token, confirm: true, mode: 'snack')->assertJsonPath('result', 'SNACK_TAKEN')->assertJsonPath('stats.1.snack', 1);
+        $this->assertSame($at, DB::table('tickets')->value('snack_at'));
+
+        // snack yang sudah diambil tidak menghalangi check-in masuk
+        $this->scan($token, confirm: true)->assertJsonPath('result', 'OK');
+
+        $held = $this->ticket('A6', paid: false, id_number: '2026200287');
+        $this->scan($held, confirm: true, mode: 'snack')->assertJsonPath('result', 'NOT_PAID');
+        $this->assertNull(DB::table('tickets')->where('qr_token', $held)->value('snack_at'));
+        $this->scan('x', mode: 'nope')->assertStatus(422);
     }
 
     public function test_unknown_unpaid_and_cancelled_tickets_are_refused(): void
@@ -94,7 +128,7 @@ class CheckinFlowTest extends TestCase
         $this->scan('tidak-ada')->assertJsonPath('result', 'INVALID')->assertJsonPath('ticket', null);
 
         $held = $this->ticket('A6', paid: false, id_number: '2026200287');
-        $this->scan($held)->assertJsonPath('result', 'NOT_PAID');
+        $this->scan($held, confirm: true)->assertJsonPath('result', 'NOT_PAID');
         $this->assertSame('HELD', DB::table('tickets')->where('qr_token', $held)->value('status'));
 
         $paid = $this->ticket('A7', id_number: '2026200288');
@@ -106,10 +140,10 @@ class CheckinFlowTest extends TestCase
     {
         $token = $this->ticket('A5', 'Studio 3');
 
-        $this->scan($token, $this->studio('Studio 2'))->assertJsonPath('result', 'WRONG_STUDIO')->assertJsonPath('ticket.studio', 'Studio 3');
+        $this->scan($token, $this->studio('Studio 2'), confirm: true)->assertJsonPath('result', 'WRONG_STUDIO')->assertJsonPath('ticket.studio', 'Studio 3');
         $this->assertSame('VALID', DB::table('tickets')->value('status')); // masih bisa dipakai di studio yang benar
 
-        $this->scan($token, $this->studio('Studio 3'))->assertJsonPath('result', 'OK');
+        $this->scan($token, $this->studio('Studio 3'), confirm: true)->assertJsonPath('result', 'OK');
         $this->assertSame('USED', DB::table('tickets')->value('status'));
     }
 

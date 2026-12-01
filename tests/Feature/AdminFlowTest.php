@@ -111,9 +111,12 @@ class AdminFlowTest extends TestCase
         $this->actingAs($this->admin)->post("/admin/orders/{$o->id}/approve");
         $qr = DB::table('tickets')->value('qr_token');
 
-        $this->get('/admin/checkin')->assertOk()->assertSee('Start camera');
-        $this->postJson('/checkin/scan', ['token' => $qr])->assertOk()->assertJsonPath('result', 'OK');
+        $this->get('/admin/checkin')->assertOk()->assertSee('Start camera')->assertSee('Snack');
+        $this->postJson('/checkin/scan', ['token' => $qr])->assertOk()->assertJsonPath('result', 'READY');
+        $this->postJson('/checkin/scan', ['token' => $qr, 'confirm' => true])->assertJsonPath('result', 'OK');
         $this->postJson('/checkin/scan', ['token' => $qr])->assertJsonPath('result', 'AGAIN');
+        $this->postJson('/checkin/scan', ['token' => $qr, 'mode' => 'snack', 'confirm' => true])->assertJsonPath('result', 'OK');
+        $this->get("/admin/orders/{$o->id}")->assertSee('<th>Snack</th>', false);
 
         auth()->logout();
         $this->flushSession();

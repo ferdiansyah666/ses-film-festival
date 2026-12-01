@@ -12,14 +12,19 @@
     <div class="card">
       <small class="muted">Checked in / paid tickets</small>
       <div id="stats">
-        @foreach ($stats as $s)<div><small>{{ $s->name }}</small><b>{{ $s->used }} / {{ $s->sold }}</b></div>@endforeach
+        @foreach ($stats as $s)<div><small>{{ $s->name }}</small><b>{{ $s->used }} / {{ $s->sold }}</b><small>Snack {{ $s->snack }}</small></div>@endforeach
       </div>
+    </div>
+
+    <div class="modes" role="radiogroup" aria-label="Station">
+      <label><input type="radio" name="mode" value="entry" checked><span>Entry</span></label>
+      <label><input type="radio" name="mode" value="snack"><span>Snack</span></label>
     </div>
 
     <div class="res" id="result"><span>Point the camera at the ticket QR code.</span></div>
 
     <div class="card">
-      <label>This studio door
+      <label id="door">This studio door
         <select id="studio">
           <option value="0">All studios</option>
           @foreach ($stats as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach

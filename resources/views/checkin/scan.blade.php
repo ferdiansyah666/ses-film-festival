@@ -17,10 +17,15 @@
   <form method="POST" action="{{ route('checkin.logout') }}">@csrf<button type="submit">Log out</button></form>
 </header>
 <main class="sc">
+  <div class="modes" role="radiogroup" aria-label="Station">
+    <label><input type="radio" name="mode" value="entry" checked><span>Entry</span></label>
+    <label><input type="radio" name="mode" value="snack"><span>Snack</span></label>
+  </div>
+
   <div>
     <p class="hint">Checked in / paid tickets</p>
     <div class="stats" id="stats">
-      @foreach ($stats as $s)<div><small>{{ $s->name }}</small><b>{{ $s->used }} / {{ $s->sold }}</b></div>@endforeach
+      @foreach ($stats as $s)<div><small>{{ $s->name }}</small><b>{{ $s->used }} / {{ $s->sold }}</b><small>Snack {{ $s->snack }}</small></div>@endforeach
     </div>
   </div>
 
@@ -32,7 +37,7 @@
     <button class="btn" id="start" type="button">Start camera</button>
   </div>
 
-  <label>This studio door
+  <label id="door">This studio door
     <select id="studio">
       <option value="0">All studios</option>
       @foreach ($stats as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach

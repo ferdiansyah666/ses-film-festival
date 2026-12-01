@@ -46,7 +46,7 @@
 
     <div class="card tablewrap">
       <table>
-        <thead><tr><th>Seat</th><th>Ticket</th><th>Ticket status</th><th>Check-in</th></tr></thead>
+        <thead><tr><th>Seat</th><th>Ticket</th><th>Ticket status</th><th>Check-in</th><th>Snack</th></tr></thead>
         <tbody>
           @foreach ($tickets as $t)
             <tr>
@@ -54,6 +54,7 @@
               <td>@if ($t->ticket_type === 'STUDENT')Student &middot; {{ $t->holder_name }}<div class="muted small">ID Number {{ $t->id_number }}{{ $t->year ? ' · Year '.$t->year : '' }}</div>@else Parents @endif</td>
               <td><span class="badge b-{{ strtolower($t->status) }}">{{ ['HELD' => 'Held', 'VALID' => 'Valid', 'USED' => 'Checked in', 'RELEASED' => 'Released'][$t->status] }}</span></td>
               <td class="muted">{{ $t->checked_in_at ? Carbon::parse($t->checked_in_at)->format('H:i') : '-' }}</td>
+              <td class="muted">{{ $t->snack_at ? Carbon::parse($t->snack_at)->format('H:i') : '-' }}</td>
             </tr>
           @endforeach
         </tbody>

@@ -62,12 +62,20 @@ class CheckinController extends Controller
         return redirect()->route('checkin');
     }
 
+    // Dua pos: entry (pintu studio) dan snack. Scan hanya menampilkan tiket; baru tercatat saat petugas
+    // menekan tombol (confirm = true). Entry boleh berulang (keluar-masuk), snack hanya sekali per tiket.
     public function scan(Request $request)
     {
         abort_unless($request->session()->get(self::ACCESS) || Auth::check(), 403); // PIN petugas ATAU admin login
-        $data = $request->validate(['token' => 'required|string|max:64', 'studio_id' => 'nullable|integer']);
+        $data = $request->validate([
+            'token' => 'required|string|max:64',
+            'studio_id' => 'nullable|integer',
+            'mode' => 'nullable|in:entry,snack',
+            'confirm' => 'nullable|boolean',
+        ]);
         $token = trim($data['token']);
-        $door = (int) ($data['studio_id'] ?? 0); // 0 = tidak dibatasi studio
+        $snack = ($data['mode'] ?? 'entry') === 'snack';
+        $door = $snack ? 0 : (int) ($data['studio_id'] ?? 0); // 0 = tidak dibatasi studio; pos snack tidak terikat pintu
 
         $t = $this->ticket($token);
         if (! $t) {
@@ -82,26 +90,45 @@ class CheckinController extends Controller
         if ($door && $door !== (int) $t->studio_id) {
             return $this->reply('WRONG_STUDIO', "This ticket is for {$t->studio}, not this studio.", $t);
         }
+        if ($snack && $t->snack_at) {
+            return $this->reply('SNACK_TAKEN', 'The snack for this ticket has already been taken.', $t);
+        }
 
-        // Atomik: dua scanner yang memindai QR yang sama bersamaan, hanya satu yang berhasil masuk.
+        if (empty($data['confirm'])) {
+            if ($snack) {
+                return $this->reply('READY', 'Snack available. Press Give snack.', $t);
+            }
+
+            return $t->status === 'USED'
+                ? $this->reply('AGAIN', 'Already checked in. Re-entry is allowed, press Check in.', $t)
+                : $this->reply('READY', 'Valid ticket. Press Check in.', $t);
+        }
+
+        // Atomik: dua petugas menekan tombol bersamaan untuk tiket yang sama, hanya tercatat sekali.
         $now = now();
-        $first = DB::update(
+        if ($snack) {
+            $given = DB::update(
+                "UPDATE tickets SET snack_at = ?, updated_at = ? WHERE id = ? AND snack_at IS NULL AND status IN ('VALID','USED')",
+                [$now, $now, $t->id]
+            );
+
+            return $given
+                ? $this->reply('OK', 'Snack given.', $this->ticket($token))
+                : $this->reply('SNACK_TAKEN', 'The snack for this ticket has already been taken.', $this->ticket($token));
+        }
+
+        DB::update( // masuk ulang tidak mengubah jam masuk pertama
             "UPDATE tickets SET status = 'USED', checked_in_at = ?, updated_at = ? WHERE id = ? AND status = 'VALID'",
             [$now, $now, $t->id]
         );
-        if ($first) {
-            return $this->reply('OK', 'Welcome, please enter.', $t, $now);
-        }
 
-        $t = $this->ticket($token);
-
-        return $this->reply('AGAIN', 'This ticket has already been used to enter.', $t, $t->checked_in_at);
+        return $this->reply('OK', $t->status === 'USED' ? 'Welcome back, please enter.' : 'Welcome, please enter.', $this->ticket($token));
     }
 
     private function ticket(string $token)
     {
         return DB::selectOne(
-            "SELECT t.id, t.status, t.checked_in_at, t.holder_name, CONCAT(se.row_label, se.seat_number) AS seat,
+            "SELECT t.id, t.status, t.checked_in_at, t.snack_at, t.holder_name, CONCAT(se.row_label, se.seat_number) AS seat,
                     s.id AS studio_id, s.name AS studio, o.booking_code, t.ticket_type
              FROM tickets t
              JOIN seats se ON se.id = t.seat_id JOIN studios s ON s.id = se.studio_id JOIN orders o ON o.id = t.order_id
@@ -110,7 +137,7 @@ class CheckinController extends Controller
         );
     }
 
-    private function reply(string $result, string $message, $t = null, $at = null)
+    private function reply(string $result, string $message, $t = null)
     {
         return response()->json([
             'result' => $result,
@@ -118,7 +145,8 @@ class CheckinController extends Controller
             'ticket' => $t ? [
                 'seat' => $t->seat, 'studio' => $t->studio, 'holder' => $t->holder_name, 'code' => $t->booking_code,
                 'type' => $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents',
-                'at' => $at ? \Illuminate\Support\Carbon::parse($at)->format('H:i') : null,
+                'entered' => $t->checked_in_at ? \Illuminate\Support\Carbon::parse($t->checked_in_at)->format('H:i') : null,
+                'snack' => $t->snack_at ? \Illuminate\Support\Carbon::parse($t->snack_at)->format('H:i') : null,
             ] : null,
             'stats' => $this->stats(),
         ]);
@@ -126,8 +154,9 @@ class CheckinController extends Controller
 
     public function stats(): array
     {
-        return array_map(fn ($s) => (object) ['id' => (int) $s->id, 'name' => $s->name, 'sold' => (int) $s->sold, 'used' => (int) $s->used], DB::select(
-            "SELECT s.id, s.name, COALESCE(SUM(t.status IN ('VALID','USED')), 0) AS sold, COALESCE(SUM(t.status = 'USED'), 0) AS used
+        return array_map(fn ($s) => (object) ['id' => (int) $s->id, 'name' => $s->name, 'sold' => (int) $s->sold, 'used' => (int) $s->used, 'snack' => (int) $s->snack], DB::select(
+            "SELECT s.id, s.name, COALESCE(SUM(t.status IN ('VALID','USED')), 0) AS sold, COALESCE(SUM(t.status = 'USED'), 0) AS used,
+                    COALESCE(SUM(t.status IN ('VALID','USED') AND t.snack_at IS NOT NULL), 0) AS snack
              FROM studios s
              LEFT JOIN seats se ON se.studio_id = s.id
              LEFT JOIN tickets t ON t.seat_id = se.id AND t.seat_lock IS NOT NULL

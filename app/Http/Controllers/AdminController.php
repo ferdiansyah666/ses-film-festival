@@ -192,7 +192,7 @@ class AdminController extends Controller
         abort_unless($order, 404);
 
         $tickets = DB::select(
-            'SELECT t.status, t.checked_in_at, t.ticket_type, t.price, t.holder_name, t.id_number, st.year, CONCAT(se.row_label, se.seat_number) AS seat
+            'SELECT t.status, t.checked_in_at, t.snack_at, t.ticket_type, t.price, t.holder_name, t.id_number, st.year, CONCAT(se.row_label, se.seat_number) AS seat
              FROM tickets t JOIN seats se ON se.id = t.seat_id LEFT JOIN students st ON st.id_number = t.id_number
              WHERE t.order_id = ? ORDER BY t.ticket_type, se.row_label, se.col_pos',
             [$id]

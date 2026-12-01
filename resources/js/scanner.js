@@ -6,28 +6,56 @@ const studioSel = $('studio');
 const video = $('video');
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d', { willReadFrequently: true });
+const modes = [...document.querySelectorAll('[name=mode]')];
 
 let busy = false;
 let lastToken = '';
 let lastAt = 0;
+let pending = ''; // tiket yang sedang menunggu tombol ditekan: scan ulang QR yang sama diabaikan
 
-// pintu studio diingat di HP ini supaya tidak dipilih ulang tiap buka
-try { studioSel.value = localStorage.getItem('sffDoor') || '0'; } catch {}
+// pos (Entry/Snack) dan pintu studio diingat di HP ini supaya tidak dipilih ulang tiap buka
+const mode = () => modes.find(m => m.checked)?.value || 'entry';
+const applyMode = () => { $('door').hidden = mode() === 'snack'; pending = ''; idle(); };
+try {
+  studioSel.value = localStorage.getItem('sffDoor') || '0';
+  const m = modes.find(x => x.value === localStorage.getItem('sffMode')); if (m) m.checked = true;
+} catch {}
 studioSel.onchange = () => { try { localStorage.setItem('sffDoor', studioSel.value); } catch {} };
+modes.forEach(m => m.onchange = () => { try { localStorage.setItem('sffMode', mode()); } catch {} applyMode(); });
 
-function show(kind, message, t) {
+function idle() {
+  const box = $('result');
+  box.className = 'res';
+  box.replaceChildren(Object.assign(document.createElement('span'), {
+    textContent: mode() === 'snack' ? 'Snack station: point the camera at the ticket QR code.' : 'Point the camera at the ticket QR code.',
+  }));
+}
+
+function show(kind, message, t, token) {
+  const snack = mode() === 'snack';
   const box = $('result');
   box.className = 'res ' + kind;
   box.replaceChildren();
-  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); };
-  add('b', { OK: 'ADMITTED', AGAIN: 'ALREADY CHECKED IN', NOT_PAID: 'INVALID', INVALID: 'INVALID', WRONG_STUDIO: 'WRONG STUDIO', ERR: 'ERROR' }[kind] || '', 'head');
+  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); return e; };
+  add('b', {
+    READY: snack ? 'SNACK AVAILABLE' : 'VALID TICKET', OK: snack ? 'SNACK GIVEN' : 'ADMITTED', AGAIN: 'ALREADY CHECKED IN',
+    SNACK_TAKEN: 'SNACK ALREADY TAKEN', NOT_PAID: 'INVALID', INVALID: 'INVALID', WRONG_STUDIO: 'WRONG STUDIO', ERR: 'ERROR',
+  }[kind] || '', 'head');
   add('span', message);
   if (t) {
     add('strong', `Seat ${t.seat} · ${t.studio}`, 'seat');
     add('span', `${t.holder} · ${t.type} · ${t.code}`, 'sub');
-    if (t.at) add('span', `Checked in at ${t.at}`, 'sub');
+    if (t.entered) add('span', `Checked in at ${t.entered}`, 'sub');
+    if (t.snack) add('span', `Snack taken at ${t.snack}`, 'sub');
   }
-  navigator.vibrate?.(kind === 'OK' ? 80 : [120, 60, 120]);
+  // tercatat hanya setelah petugas menekan tombol
+  pending = kind === 'READY' || kind === 'AGAIN' ? token : '';
+  if (pending) {
+    const b = add('button', snack ? 'Give snack' : 'Check in', 'btn act');
+    b.type = 'button';
+    b.onclick = () => { b.disabled = true; send(token, true); };
+  }
+  navigator.vibrate?.(kind === 'OK' || kind === 'READY' ? 80 : [120, 60, 120]);
 }
 
 function showStats(stats) {
@@ -35,33 +63,42 @@ function showStats(stats) {
     const d = document.createElement('div');
     const n = document.createElement('small'); n.textContent = s.name;
     const b = document.createElement('b'); b.textContent = `${s.used} / ${s.sold}`;
-    d.append(n, b);
+    const k = document.createElement('small'); k.textContent = `Snack ${s.snack}`;
+    d.append(n, b, k);
     return d;
   }));
 }
 
-async function check(raw) {
-  const token = raw.trim();
-  if (!token || busy) return;
-  if (token === lastToken && Date.now() - lastAt < 4000) return; // QR yang sama masih di depan kamera
-  busy = true; lastToken = token; lastAt = Date.now();
+async function send(token, confirm) {
+  busy = true;
+  let hold = 0;
   try {
     const r = await fetch('/checkin/scan', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
-      body: JSON.stringify({ token, studio_id: +studioSel.value || null }),
+      body: JSON.stringify({ token, studio_id: +studioSel.value || null, mode: mode(), confirm }),
     });
     if (r.status === 403 || r.status === 419) { lastToken = ''; show('ERR', 'Session expired. Reload the page and enter the PIN again.'); return; }
     if (!r.ok) { lastToken = ''; show('ERR', 'Could not check the ticket. Please try again.'); return; }
     const d = await r.json();
-    show(d.result, d.message, d.ticket);
+    show(d.result, d.message, d.ticket, token);
     showStats(d.stats);
+    if (d.result === 'OK') hold = 6000; // biar layar hijau tidak langsung tertimpa kalau QR masih di depan kamera
   } catch {
     lastToken = '';
     show('ERR', 'No connection. Please try again.');
   } finally {
-    setTimeout(() => { busy = false; }, 1500);
+    lastAt = Date.now() + hold; // QR yang sama masih di depan kamera: jangan langsung terbaca lagi
+    setTimeout(() => { busy = false; }, 800);
   }
+}
+
+function check(raw) {
+  const token = raw.trim();
+  if (!token || busy || token === pending) return;
+  if (token === lastToken && Date.now() - lastAt < 4000) return; // QR yang sama masih di depan kamera
+  lastToken = token; lastAt = Date.now();
+  send(token, false);
 }
 
 function tick() {
@@ -86,4 +123,6 @@ $('start').onclick = async () => {
   }
 };
 
-$('manual').onsubmit = e => { e.preventDefault(); const i = $('token'); check(i.value); i.value = ''; };
+$('manual').onsubmit = e => { e.preventDefault(); const i = $('token'); lastToken = ''; pending = ''; check(i.value); i.value = ''; };
+
+applyMode();
