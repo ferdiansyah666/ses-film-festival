@@ -77,31 +77,29 @@ class CheckinController extends Controller
         $snack = ($data['mode'] ?? 'entry') === 'snack';
         $door = $snack ? 0 : (int) ($data['studio_id'] ?? 0); // 0 = tidak dibatasi studio; pos snack tidak terikat pintu
 
-        $t = $this->ticket($token);
+        // QR rusak / tidak terbaca: petugas ketik kode booking (tercetak di PDF), lalu pilih kursi dari daftar.
+        if (preg_match('/^SFF[A-Z0-9]{6}$/i', $token)) {
+            $rows = $this->tickets('o.booking_code', strtoupper($token));
+            if (! $rows) {
+                return $this->reply('INVALID', 'Booking code not found. Please check the code.');
+            }
+
+            return response()->json([
+                'result' => 'ORDER',
+                'message' => 'Choose the seat to process.',
+                'code' => strtoupper($token),
+                'tickets' => array_map(fn ($t) => $this->card($t) + array_combine(['result', 'message'], $this->verdict($t, $snack, $door)) + ['token' => $t->qr_token], $rows),
+                'stats' => $this->stats(),
+            ]);
+        }
+
+        $t = $this->tickets('t.qr_token', $token)[0] ?? null;
         if (! $t) {
             return $this->reply('INVALID', 'Unknown QR code. This is not a ticket for this festival.');
         }
-        if ($t->status === 'HELD') {
-            return $this->reply('NOT_PAID', 'This ticket is not paid yet.', $t);
-        }
-        if ($t->status === 'RELEASED') {
-            return $this->reply('NOT_PAID', 'This ticket was cancelled or has expired.', $t);
-        }
-        if ($door && $door !== (int) $t->studio_id) {
-            return $this->reply('WRONG_STUDIO', "This ticket is for {$t->studio}, not this studio.", $t);
-        }
-        if ($snack && $t->snack_at) {
-            return $this->reply('SNACK_TAKEN', 'The snack for this ticket has already been taken.', $t);
-        }
-
-        if (empty($data['confirm'])) {
-            if ($snack) {
-                return $this->reply('READY', 'Snack available. Press Give snack.', $t);
-            }
-
-            return $t->status === 'USED'
-                ? $this->reply('AGAIN', 'Already checked in. Re-entry is allowed, press Check in.', $t)
-                : $this->reply('READY', 'Valid ticket. Press Check in.', $t);
+        [$result, $message] = $this->verdict($t, $snack, $door);
+        if (empty($data['confirm']) || ! in_array($result, ['READY', 'AGAIN'], true)) {
+            return $this->reply($result, $message, $t);
         }
 
         // Atomik: dua petugas menekan tombol bersamaan untuk tiket yang sama, hanya tercatat sekali.
@@ -113,8 +111,8 @@ class CheckinController extends Controller
             );
 
             return $given
-                ? $this->reply('OK', 'Snack given.', $this->ticket($token))
-                : $this->reply('SNACK_TAKEN', 'The snack for this ticket has already been taken.', $this->ticket($token));
+                ? $this->reply('OK', 'Snack given.', $this->tickets('t.id', $t->id)[0])
+                : $this->reply('SNACK_TAKEN', 'The snack for this ticket has already been taken.', $this->tickets('t.id', $t->id)[0]);
         }
 
         DB::update( // masuk ulang tidak mengubah jam masuk pertama
@@ -122,19 +120,44 @@ class CheckinController extends Controller
             [$now, $now, $t->id]
         );
 
-        return $this->reply('OK', $t->status === 'USED' ? 'Welcome back, please enter.' : 'Welcome, please enter.', $this->ticket($token));
+        return $this->reply('OK', $t->status === 'USED' ? 'Welcome back, please enter.' : 'Welcome, please enter.', $this->tickets('t.id', $t->id)[0]);
     }
 
-    private function ticket(string $token)
+    // Hasil sebelum tombol ditekan. READY/AGAIN = boleh diproses, sisanya ditolak.
+    private function verdict(object $t, bool $snack, int $door): array
     {
-        return DB::selectOne(
-            "SELECT t.id, t.status, t.checked_in_at, t.snack_at, t.holder_name, CONCAT(se.row_label, se.seat_number) AS seat,
+        return match (true) {
+            $t->status === 'HELD' => ['NOT_PAID', 'This ticket is not paid yet.'],
+            $t->status === 'RELEASED' => ['NOT_PAID', 'This ticket was cancelled or has expired.'],
+            $door && $door !== (int) $t->studio_id => ['WRONG_STUDIO', "This ticket is for {$t->studio}, not this studio."],
+            $snack && (bool) $t->snack_at => ['SNACK_TAKEN', 'The snack for this ticket has already been taken.'],
+            $snack => ['READY', 'Snack available. Press Give snack.'],
+            $t->status === 'USED' => ['AGAIN', 'Already checked in. Re-entry is allowed, press Check in.'],
+            default => ['READY', 'Valid ticket. Press Check in.'],
+        };
+    }
+
+    // $col hanya dari kode ini (t.qr_token / t.id / o.booking_code), nilainya di-bind.
+    private function tickets(string $col, $value): array
+    {
+        return DB::select(
+            "SELECT t.id, t.qr_token, t.status, t.checked_in_at, t.snack_at, t.holder_name, CONCAT(se.row_label, se.seat_number) AS seat,
                     s.id AS studio_id, s.name AS studio, o.booking_code, t.ticket_type
              FROM tickets t
              JOIN seats se ON se.id = t.seat_id JOIN studios s ON s.id = se.studio_id JOIN orders o ON o.id = t.order_id
-             WHERE t.qr_token = ?",
-            [$token]
+             WHERE $col = ? ORDER BY t.ticket_type, se.row_label, se.col_pos",
+            [$value]
         );
+    }
+
+    private function card(object $t): array
+    {
+        return [
+            'seat' => $t->seat, 'studio' => $t->studio, 'holder' => $t->holder_name, 'code' => $t->booking_code,
+            'type' => $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents',
+            'entered' => $t->checked_in_at ? \Illuminate\Support\Carbon::parse($t->checked_in_at)->format('H:i') : null,
+            'snack' => $t->snack_at ? \Illuminate\Support\Carbon::parse($t->snack_at)->format('H:i') : null,
+        ];
     }
 
     private function reply(string $result, string $message, $t = null)
@@ -142,12 +165,7 @@ class CheckinController extends Controller
         return response()->json([
             'result' => $result,
             'message' => $message,
-            'ticket' => $t ? [
-                'seat' => $t->seat, 'studio' => $t->studio, 'holder' => $t->holder_name, 'code' => $t->booking_code,
-                'type' => $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents',
-                'entered' => $t->checked_in_at ? \Illuminate\Support\Carbon::parse($t->checked_in_at)->format('H:i') : null,
-                'snack' => $t->snack_at ? \Illuminate\Support\Carbon::parse($t->snack_at)->format('H:i') : null,
-            ] : null,
+            'ticket' => $t ? $this->card($t) : null,
             'stats' => $this->stats(),
         ]);
     }

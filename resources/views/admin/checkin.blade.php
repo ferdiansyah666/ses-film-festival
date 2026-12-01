@@ -31,7 +31,7 @@
         </select>
       </label>
       <form class="manual" id="manual">
-        <label>Ticket code (backup)<input id="token" autocomplete="off" maxlength="64"></label>
+        <label>Manual code (if the QR can't be scanned)<input id="token" autocomplete="off" autocapitalize="characters" maxlength="64" placeholder="SFF2D9QR8"></label>
         <button class="btn" type="submit">Check</button>
       </form>
     </div>

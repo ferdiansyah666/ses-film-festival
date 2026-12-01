@@ -123,6 +123,35 @@ class CheckinFlowTest extends TestCase
         $this->scan('x', mode: 'nope')->assertStatus(422);
     }
 
+    public function test_booking_code_lists_seats_for_manual_check_in(): void
+    {
+        $token = $this->ticket('A5');
+        $code = DB::table('orders')->value('booking_code');
+
+        // huruf kecil tetap diterima; belum ada yang tercatat
+        $r = $this->scan(strtolower($code))->assertOk()->assertJsonPath('result', 'ORDER')->assertJsonPath('code', $code)
+            ->assertJsonPath('tickets.0.seat', 'A5')->assertJsonPath('tickets.0.result', 'READY')->assertJsonPath('tickets.0.token', $token);
+        $this->assertSame('VALID', DB::table('tickets')->value('status'));
+
+        // tombol per kursi memakai token dari daftar
+        $this->scan($r->json('tickets.0.token'), confirm: true)->assertJsonPath('result', 'OK');
+        $this->scan($code)->assertJsonPath('tickets.0.result', 'AGAIN')->assertJsonPath('tickets.0.entered', now()->format('H:i'));
+        $this->scan($code, $this->studio('Studio 3'))->assertJsonPath('tickets.0.result', 'WRONG_STUDIO');
+        $this->scan($code, mode: 'snack')->assertJsonPath('tickets.0.result', 'READY');
+
+        $this->scan('SFFZZZZZZ')->assertJsonPath('result', 'INVALID');
+    }
+
+    public function test_pdf_shows_manual_code(): void
+    {
+        $this->ticket('A5');
+        $o = DB::table('orders')->first();
+        $html = view('orders.pdf', ['order' => (object) ((array) $o + ['studio_name' => 'Studio 2', 'studio_time' => '18:30']), 'logo' => '',
+            'tickets' => DB::select("SELECT t.*, CONCAT(se.row_label, se.seat_number) AS seat FROM tickets t JOIN seats se ON se.id = t.seat_id")])->render();
+        $this->assertStringContainsString('Tell the staff this manual code', $html);
+        $this->assertStringContainsString($o->booking_code, $html);
+    }
+
     public function test_unknown_unpaid_and_cancelled_tickets_are_refused(): void
     {
         $this->scan('tidak-ada')->assertJsonPath('result', 'INVALID')->assertJsonPath('ticket', null);

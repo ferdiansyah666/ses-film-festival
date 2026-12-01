@@ -69,7 +69,32 @@ function showStats(stats) {
   }));
 }
 
-async function send(token, confirm) {
+// Kode booking (QR tidak terbaca): daftar kursi order itu, tiap kursi punya tombol sendiri.
+function showOrder(d, note) {
+  const snack = mode() === 'snack';
+  pending = '';
+  const box = $('result');
+  box.className = 'res ORDER';
+  box.replaceChildren();
+  const add = (parent, tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
+  add(box, 'b', `BOOKING ${d.code}`, 'head');
+  add(box, 'span', note ? note.text : d.message, note?.ok ? 'sub done' : 'sub');
+  const list = add(box, 'div', '', 'tix');
+  d.tickets.forEach(t => {
+    const row = add(list, 'div', '');
+    add(row, 'b', `Seat ${t.seat} · ${t.type}`);
+    if (t.result === 'READY' || t.result === 'AGAIN') {
+      const b = add(row, 'button', snack ? 'Give snack' : 'Check in', 'btn act');
+      b.type = 'button';
+      b.onclick = () => { b.disabled = true; send(t.token, true, d.code); };
+    } else {
+      add(row, 'span', { NOT_PAID: 'Not paid', WRONG_STUDIO: `For ${t.studio}`, SNACK_TAKEN: 'Snack taken' }[t.result] || t.result, 'no');
+    }
+    add(row, 'small', [t.holder, t.studio, t.entered && `In ${t.entered}`, t.snack && `Snack ${t.snack}`].filter(Boolean).join(' · '));
+  });
+}
+
+async function send(token, confirm, back = '', note = null) {
   busy = true;
   let hold = 0;
   try {
@@ -81,8 +106,11 @@ async function send(token, confirm) {
     if (r.status === 403 || r.status === 419) { lastToken = ''; show('ERR', 'Session expired. Reload the page and enter the PIN again.'); return; }
     if (!r.ok) { lastToken = ''; show('ERR', 'Could not check the ticket. Please try again.'); return; }
     const d = await r.json();
-    show(d.result, d.message, d.ticket, token);
     showStats(d.stats);
+    // tombol dari daftar kode booking: muat ulang daftarnya supaya kursi berikutnya bisa langsung diproses
+    if (back) return await send(back, false, '', { ok: d.result === 'OK', text: `Seat ${d.ticket?.seat ?? ''}: ${d.message}` });
+    if (d.result === 'ORDER') showOrder(d, note);
+    else show(d.result, d.message, d.ticket, token);
     if (d.result === 'OK') hold = 6000; // biar layar hijau tidak langsung tertimpa kalau QR masih di depan kamera
   } catch {
     lastToken = '';

@@ -30,7 +30,9 @@
   <div class="ticket"><table><tr>
     <td style="width:170px"><img width="150" height="150" src="data:image/svg+xml;base64,{{ base64_encode(Booking::qrSvg($t->qr_token)) }}"></td>
     <td><div class="seat">Seat {{ $t->seat }}</div>{{ $order->studio_name }}<br>{{ $order->studio_time }}<br><b>{{ $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &middot; {{ $t->holder_name }}</b>
-      <div class="muted" style="margin-top:8px">Show this QR code at the door. Each ticket can be scanned once.</div></td>
+      <div class="muted" style="margin-top:8px">Show this QR code at the door.</div>
+      <div style="margin-top:6px;padding:6px 8px;background:#F3EEFB;border-radius:6px">QR code not scanning? Tell the staff this manual code:
+        <b style="font-size:14px;letter-spacing:1px">{{ $order->booking_code }}</b> (seat {{ $t->seat }})</div></td>
   </tr></table></div>
 @endforeach
 </body></html>
