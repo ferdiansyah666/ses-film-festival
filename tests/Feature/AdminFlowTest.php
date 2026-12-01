@@ -159,6 +159,22 @@ class AdminFlowTest extends TestCase
         $this->assertNull(DB::table('tickets')->value('seat_lock'));
     }
 
+    public function test_receipts_feed_for_chrome_notifications(): void
+    {
+        $this->actingAs($this->admin);
+        $since = $this->getJson('/admin/receipts')->assertOk()->assertJsonCount(0, 'items')->json('now'); // tab baru dibuka: tanpa riwayat
+
+        $o = $this->order(); // pembeli upload bukti
+        $this->getJson('/admin/receipts?since='.urlencode($since))->assertOk()
+            ->assertJsonPath('items.0.code', $o->booking_code)->assertJsonPath('items.0.url', route('admin.orders.show', $o->id));
+
+        $this->actingAs($this->admin)->post("/admin/orders/{$o->id}/approve");
+        $this->getJson('/admin/receipts?since='.urlencode($since))->assertJsonCount(0, 'items'); // sudah diproses, tidak dinotifikasi
+        $this->getJson('/admin/receipts?since=abc')->assertStatus(422);
+        auth()->logout();
+        $this->getJson('/admin/receipts')->assertUnauthorized();
+    }
+
     public function test_cancel_releases_seat_and_id_number_even_when_paid(): void
     {
         $o = $this->order();

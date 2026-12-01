@@ -29,6 +29,8 @@ h2{font-size:15px;margin-bottom:14px}
 .bar{display:flex;align-items:center;gap:12px;height:60px;padding:0 28px;background:rgba(1,1,13,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
 .bar h1{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who{color:var(--mute);font-size:14px}
+.notif-btn{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--accent-soft);border:1px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.notif-btn:disabled{color:var(--mute);background:none;border-color:var(--line);cursor:help}
 .burger{display:none;background:none;border:0;padding:6px;border-radius:8px;cursor:pointer;color:var(--ink)}
 main{padding:24px 28px 60px;max-width:1240px}
 main:has(>.login){max-width:none} /* halaman login: kartu di tengah layar, bukan di tengah kotak 1240px */

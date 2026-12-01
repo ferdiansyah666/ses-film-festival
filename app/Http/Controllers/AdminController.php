@@ -101,6 +101,28 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('counts', 'revenue', 'studios', 'queue', 'days', 'types'));
     }
 
+    // Dipanggil layout admin tiap 20 detik: bukti transfer yang masuk sejak `since` -> notifikasi Chrome.
+    // Tanpa `since` (tab pertama kali dibuka) cuma mengembalikan waktu sekarang, jadi bukti lama tidak dinotifikasi.
+    // `>=` supaya upload di detik yang sama tidak terlewat; duplikat disaring browser lewat `key`.
+    public function receipts(Request $request)
+    {
+        $since = $request->validate(['since' => 'nullable|date_format:Y-m-d H:i:s'])['since'] ?? null;
+        $now = now()->toDateTimeString();
+        $items = $since ? DB::select(
+            "SELECT id, booking_code, buyer_name, proof_uploaded_at FROM orders
+             WHERE status = 'WAITING_VERIFY' AND proof_uploaded_at >= ? AND proof_uploaded_at <= ?
+             ORDER BY proof_uploaded_at LIMIT 20",
+            [$since, $now],
+        ) : [];
+
+        return response()->json(['now' => $now, 'items' => array_map(fn ($o) => [
+            'key' => $o->id.'@'.$o->proof_uploaded_at,
+            'code' => $o->booking_code,
+            'name' => $o->buyer_name,
+            'url' => route('admin.orders.show', $o->id),
+        ], $items)]);
+    }
+
     // ---------------------------------------------------------------- daftar & detail order
 
     private function ordersQuery(Request $request)

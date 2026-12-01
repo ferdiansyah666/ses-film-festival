@@ -30,6 +30,7 @@ Route::prefix('admin')->name('admin.')->controller(AdminController::class)->grou
     Route::middleware('auth')->group(function () {
         Route::post('/logout', 'logout')->name('logout');
         Route::get('/', 'dashboard')->name('dashboard');
+        Route::get('/receipts', 'receipts')->name('receipts');
         Route::get('/orders', 'orders')->name('orders');
         Route::get('/orders/export', 'export')->name('orders.export');
         Route::get('/orders/{id}', 'show')->whereNumber('id')->name('orders.show');
