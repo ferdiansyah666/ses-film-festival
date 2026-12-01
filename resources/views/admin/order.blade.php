@@ -37,6 +37,7 @@
           <dt>ID Number</dt><dd>{{ $order->id_number }}</dd>
         @else
           <dt>Child's name</dt><dd>{{ $order->student_name }}</dd>
+          <dt>Child's ID Number</dt><dd>{{ $order->id_number ?: '-' }}</dd>
         @endif
         <dt>Class</dt><dd>{{ $order->class_name ?: '-' }}</dd>
         <dt>Studio</dt><dd>{{ $order->studio }}</dd>

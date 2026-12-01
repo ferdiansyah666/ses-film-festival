@@ -15,8 +15,8 @@ return [
     ],
 
     'tickets' => [
-        ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['For SES students', 'Your own ID Number required', 'One ticket per ID Number', 'Choose your studio and seat']],
-        ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['For parents of SES students', "Just your child's name and class", 'Book more than one seat', 'Choose your studio and seat']],
+        ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['For SES students', 'Pick your name from the student list', 'One ticket per student', 'Choose your studio and seat']],
+        ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['For parents of SES students', "Pick your child's name from the list", 'Book more than one seat', 'Choose your studio and seat']],
     ],
 
     // Sponsor: logo null = tampil kotak "Logo". Ganti: 'logo' => '/img/sponsors/xxx.webp', 'url' => 'https://...'
@@ -29,7 +29,7 @@ return [
         ['When and where is it held?', 'Tuesday, 8 December 2026 at Pakuwon Mall XXI Surabaya. Studio 2 starts at 18:30 and Studio 3 starts at 18:45.'],
         ['How much are tickets?', 'Student tickets are Rp100.000 and Parents tickets are Rp200.000 per seat.'],
         ['How do I book?', 'Click BUY TICKET, enter the SES community passkey, choose your ticket type, studio and seats, fill in your details, then pay by bank transfer and upload your receipt.'],
-        ['Does a student need their own ticket?', 'Yes. Each student needs a Student ticket registered with their own ID Number, and there is one ticket per ID Number. Parents may book as many Parents tickets as they need.'],
+        ['Does a student need their own ticket?', 'Yes. Each student needs a Student ticket under their own name, chosen from the SES student list, and there is one ticket per student. Parents may book as many Parents tickets as they need.'],
         ['Do I choose which film to watch?', 'No. One ticket is valid for the whole festival evening. You choose your studio and seat, and all films are screened.'],
         ['How do I get my ticket?', 'Once the admin verifies your payment, your QR ticket appears on your order status page and we notify you via WhatsApp. You can always find it again with your booking code and email under Find my order.'],
         ['How long is my seat held?', 'Your seats are held for 6 hours after you place an order. If payment is not received in that time, the order expires and the seats are released.'],

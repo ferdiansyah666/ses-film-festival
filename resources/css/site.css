@@ -216,6 +216,17 @@ footer .orb{position:static;--s:72px}
 .field input[type=file]{padding:28px 18px;border:1.5px dashed rgba(255,255,255,.3);text-align:center;cursor:pointer}
 .field input[type=file]::file-selector-button{font:600 14px inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;margin-right:12px;cursor:pointer}
 .hint{font-weight:400;color:var(--dim);font-size:13px}
+.pick-box{position:relative}
+/* kartu punya backdrop-filter (stacking context sendiri): naikkan saat mengetik supaya saran tidak tertutup bar Total yang sticky */
+.step:has(.suggest:not([hidden])){position:relative;z-index:6}
+.suggest{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:300px;overflow-y:auto;background:#141838;border:1px solid rgba(255,255,255,.2);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.suggest li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.suggest li b{font-weight:500;color:#fff}
+.suggest li small{font-size:13px;color:var(--dim)}
+.suggest li:hover,.suggest li.on{background:rgba(78,130,239,.22)}
+.suggest li.none{cursor:default;color:var(--dim);font-size:14px}
+.suggest li.none:hover{background:none}
+.pick-info.ok{color:#8FE3B5;font-weight:500}
 .err{font-weight:500;color:#FF8FA3;font-size:13px}
 .alert{background:rgba(255,90,120,.1);border:1px solid rgba(255,90,120,.45);color:#FFD0D9;border-radius:14px;padding:14px 18px;font-weight:500;margin-bottom:16px}
 .alert.ok{background:rgba(43,212,160,.1);border-color:rgba(43,212,160,.4);color:#BFF5E3}

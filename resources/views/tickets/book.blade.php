@@ -24,7 +24,7 @@
         <div class="choices">
           <label class="choice">
             <input type="radio" name="type" value="student" @checked($type === 'student')>
-            <span><b>Student</b><em>{{ Booking::rupiah($priceStudent) }} / seat</em><small>One seat, your own ID Number</small></span>
+            <span><b>Student</b><em>{{ Booking::rupiah($priceStudent) }} / seat</em><small>One seat for one SES student</small></span>
           </label>
           <label class="choice">
             <input type="radio" name="type" value="parents" @checked($type === 'parents')>
@@ -77,27 +77,34 @@
       <div class="step card">
         <h2><span class="num">3</span> Your details</h2>
         <div class="fields">
-          <label class="field">
-            <span class="s-only">Student's full name</span><span class="p-only">Parent's full name</span>
-            <input name="buyer_name" value="{{ old('buyer_name') }}" required maxlength="100" autocomplete="name">
+          {{-- Student: pilih nama sendiri dari daftar siswa; ID Number ikut terkirim lewat input tersembunyi --}}
+          <div class="field s-only pick">
+            <label for="pick-student">Student's full name</label>
+            <div class="pick-box">
+            <input id="pick-student" value="{{ $type === 'student' ? old('pick_student') : '' }}" name="pick_student" required maxlength="100" autocomplete="off"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-student" placeholder="Start typing your name">
+            <input type="hidden" name="id_number" value="{{ $type === 'student' ? old('id_number') : '' }}">
+            <ul class="suggest" id="sug-student" role="listbox" hidden></ul>
+            </div>
+            <small class="hint pick-info">Choose your name from the list. One Student ticket per student.</small>
+            @error('id_number')<small class="err">{{ $message }}</small>@enderror
+          </div>
+          <label class="field p-only">
+            <span>Parent's full name</span>
+            <input name="buyer_name" value="{{ $type === 'parents' ? old('buyer_name') : '' }}" required maxlength="100" autocomplete="name">
             @error('buyer_name')<small class="err">{{ $message }}</small>@enderror
           </label>
-          <label class="field s-only">
-            <span>ID Number</span>
-            <input name="id_number" value="{{ old('id_number') }}" required inputmode="numeric" maxlength="20" autocomplete="off">
-            <small class="hint">Your SES student ID Number. One Student ticket per ID Number.</small>
-            @error('id_number')<small class="err">{{ $message }}</small>@enderror
-          </label>
-          <label class="field p-only">
-            <span>Child's full name</span>
-            <input name="child_name" value="{{ old('child_name') }}" required maxlength="100">
-            @error('child_name')<small class="err">{{ $message }}</small>@enderror
-          </label>
-          <label class="field p-only">
-            <span>Child's class</span>
-            <select name="class_name" required><option value="">Select class</option>@foreach (range(2, 13) as $y)<option value="Year {{ $y }}" @selected(old('class_name') === "Year $y")>Year {{ $y }}</option>@endforeach</select>
-            @error('class_name')<small class="err">{{ $message }}</small>@enderror
-          </label>
+          <div class="field p-only pick">
+            <label for="pick-child">Child's full name</label>
+            <div class="pick-box">
+            <input id="pick-child" value="{{ $type === 'parents' ? old('pick_child') : '' }}" name="pick_child" required maxlength="100" autocomplete="off"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-child" placeholder="Start typing your child's name">
+            <input type="hidden" name="child_id_number" value="{{ $type === 'parents' ? old('child_id_number') : '' }}">
+            <ul class="suggest" id="sug-child" role="listbox" hidden></ul>
+            </div>
+            <small class="hint pick-info">Choose your child's name from the list. The class is filled in automatically.</small>
+            @error('child_id_number')<small class="err">{{ $message }}</small>@enderror
+          </div>
           <label class="field">
             <span>Email</span>
             <input type="email" name="buyer_email" value="{{ old('buyer_email') }}" required maxlength="120" autocomplete="email">
@@ -170,6 +177,60 @@
     p.classList.add('warn');
     clearTimeout(tip); tip = setTimeout(() => p.classList.remove('warn'), 1500);
   }
+
+  // Saran nama dari daftar siswa. Nama wajib dipilih dari daftar; ID Number masuk ke input tersembunyi.
+  const roster = @json($roster);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  f.querySelectorAll('.pick').forEach(box => {
+    const input = box.querySelector('[role=combobox]'), hidden = box.querySelector('input[type=hidden]');
+    const list = box.querySelector('.suggest'), info = box.querySelector('.pick-info'), infoText = info.textContent;
+    const MSG = 'Please choose a name from the list.';
+    let items = [], active = -1;
+
+    const open = on => { list.hidden = !on; input.setAttribute('aria-expanded', on); };
+    const choose = s => {
+      input.value = s.name; hidden.value = s.id_number; input.setCustomValidity('');
+      info.textContent = `ID Number ${s.id_number} · Year ${s.year}`; info.classList.add('ok');
+      open(false);
+    };
+    const mark = () => list.querySelectorAll('[role=option]').forEach((li, i) => {
+      li.classList.toggle('on', i === active);
+      if (i === active) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+    });
+    const render = () => {
+      const typed = input.value.trim(), words = norm(typed).split(/\s+/).filter(Boolean);
+      items = typed.length >= 2 ? roster.filter(s => words.every(w => norm(s.name).includes(w))).slice(0, 8) : [];
+      active = -1; input.removeAttribute('aria-activedescendant'); list.innerHTML = '';
+      items.forEach((s, i) => {
+        const li = document.createElement('li');
+        li.id = list.id + '-' + i; li.setAttribute('role', 'option');
+        li.append(Object.assign(document.createElement('b'), { textContent: s.name }),
+                  Object.assign(document.createElement('small'), { textContent: `Year ${s.year} · ID ${s.id_number}` }));
+        li.addEventListener('mousedown', e => { e.preventDefault(); choose(s); });
+        list.append(li);
+      });
+      if (typed.length >= 2 && !items.length) list.append(Object.assign(document.createElement('li'), { className: 'none', textContent: 'No student found. Please check the spelling.' }));
+      open(typed.length >= 2);
+    };
+
+    input.addEventListener('input', () => {
+      hidden.value = ''; info.textContent = infoText; info.classList.remove('ok');
+      input.setCustomValidity(input.value.trim() ? MSG : '');
+      render();
+    });
+    input.addEventListener('keydown', e => {
+      if (list.hidden || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length; mark(); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(items[Math.max(active, 0)]); }
+      else if (e.key === 'Escape') open(false);
+    });
+    input.addEventListener('blur', () => open(false));
+    input.addEventListener('focus', () => { if (!hidden.value) render(); });
+
+    // setelah error validasi: pulihkan pilihan sebelumnya
+    const prev = roster.find(s => s.id_number === hidden.value);
+    if (prev) choose(prev); else { hidden.value = ''; input.setCustomValidity(input.value.trim() ? MSG : ''); }
+  });
 
   refresh();
 })();

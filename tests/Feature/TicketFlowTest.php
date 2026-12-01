@@ -36,7 +36,6 @@ class TicketFlowTest extends TestCase
             'buyer_email' => 'budi@example.com',
             'buyer_phone' => '081234567890',
             'id_number' => '2026200302',
-            'class_name' => 'Year 7',
         ], $over));
     }
 
@@ -78,6 +77,7 @@ class TicketFlowTest extends TestCase
         $this->book(['id_number' => '2026200302', 'buyer_name' => 'Mama Hugo'])->assertSessionHasNoErrors();
         $o = DB::table('orders')->first();
         $this->assertSame('Hugo Ardana Ng', $o->student_name);
+        $this->assertSame('Hugo Ardana Ng', $o->buyer_name);
         $this->assertSame('Year 2', $o->class_name);
 
         $this->book(['id_number' => '0000000000', 'seats' => [$this->seat('A6')]])->assertSessionHasErrors('id_number');
@@ -96,7 +96,7 @@ class TicketFlowTest extends TestCase
 
         $this->post('/tickets', ['passkey' => 'wrong'])->assertSessionHasErrors('passkey');
         $this->post('/tickets', ['passkey' => 'ses2026', 'type' => 'parents'])->assertRedirect('/tickets/book?type=parents');
-        $this->get('/tickets/book')->assertOk()->assertSee('Studio 2')->assertSee('Studio 3');
+        $this->get('/tickets/book')->assertOk()->assertSee('Studio 2')->assertSee('Studio 3')->assertSee('Hugo Ardana Ng');
     }
 
     public function test_passkey_locks_after_five_wrong_attempts(): void
@@ -167,23 +167,29 @@ class TicketFlowTest extends TestCase
         $this->assertSame(0, DB::table('orders')->count());
     }
 
-    public function test_parents_booking_multiple_seats_without_id_number(): void
+    public function test_parents_booking_multiple_seats_with_child_from_roster(): void
     {
         $seats = [$this->seat('D8'), $this->seat('D9'), $this->seat('D10')];
-        $this->book(['type' => 'parents', 'seats' => $seats, 'id_number' => '', 'child_name' => 'Ani'])->assertSessionHasNoErrors();
+        $this->book(['type' => 'parents', 'seats' => $seats, 'buyer_name' => 'Mama Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
 
         $o = $this->lastOrder();
         $this->assertSame('PARENTS', $o->ticket_type);
-        $this->assertNull($o->id_number);
+        $this->assertSame('Mama Ayla', $o->buyer_name);
+        $this->assertSame('2026200287', $o->id_number);
         $this->assertNull($o->id_lock);
-        $this->assertSame('Ani', $o->student_name);
+        $this->assertSame('Ayla Fiona Johnson', $o->student_name);
+        $this->assertSame('Year 2', $o->class_name);
         $this->assertSame(3, $o->qty);
         $this->assertSame(600000 + $o->unique_code, $o->total_amount);
 
+        // anak yang sama boleh dipakai di order Parents lain (tidak ada batas 1 per ID)
+        $this->book(['type' => 'parents', 'seats' => [$this->seat('D11')], 'buyer_name' => 'Papa Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
+
         $eleven = DB::table('seats')->where('studio_id', $this->studio())->where('row_label', 'E')->limit(11)->pluck('id')->all();
-        $this->book(['type' => 'parents', 'seats' => $eleven, 'child_name' => 'Ani'])->assertSessionHasErrors('seats');
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_name' => ''])->assertSessionHasErrors('child_name');
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_name' => 'Ani', 'class_name' => ''])->assertSessionHasErrors('class_name');
+        $this->book(['type' => 'parents', 'seats' => $eleven, 'child_id_number' => '2026200287'])->assertSessionHasErrors('seats');
+        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_id_number' => ''])->assertSessionHasErrors('child_id_number');
+        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_id_number' => '0000000000'])->assertSessionHasErrors('child_id_number');
+        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'buyer_name' => '', 'child_id_number' => '2026200287'])->assertSessionHasErrors('buyer_name');
     }
 
     public function test_unpaid_order_expires_and_releases_seat_and_id_number(): void

@@ -33,7 +33,7 @@
           <td><a href="{{ route('admin.orders.show', $o->id) }}"><b>{{ $o->booking_code }}</b></a></td>
           <td><span class="badge b-{{ strtolower($o->status) }}">{{ AdminController::STATUS[$o->status] ?? $o->status }}</span></td>
           <td>{{ $o->buyer_name }}<div class="muted small">{{ $o->buyer_phone }}</div></td>
-          <td class="hm">{{ $o->student_name }}<div class="muted small">{{ $o->ticket_type === 'STUDENT' ? 'ID Number '.$o->id_number : 'Parents' }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
+          <td class="hm">{{ $o->student_name }}<div class="muted small">{{ implode(' · ', array_filter([$o->ticket_type === 'PARENTS' ? 'Parents' : null, $o->id_number ? 'ID Number '.$o->id_number : null, $o->class_name])) }}</div></td>
           <td class="hs">{{ $o->studio }}<div class="muted small">{{ $o->seats }}</div></td>
           <td class="num hs">{{ Booking::rupiah($o->total_amount) }}</td>
           <td class="muted small hm">{{ \Illuminate\Support\Carbon::parse($o->created_at)->format('d M H:i') }}</td>

@@ -6,7 +6,6 @@ use App\Support\Booking;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
@@ -85,6 +84,8 @@ class TicketController extends Controller
             'priceParents' => Booking::price('PARENTS'),
             'maxParents' => (int) Booking::setting('max_parents_qty'),
             'holdHours' => (int) Booking::setting('hold_hours'),
+            // ~100 siswa: ditanam di halaman (sudah di balik passkey) untuk saran nama, tanpa endpoint.
+            'roster' => DB::table('students')->orderBy('name')->get(['id_number', 'name', 'year']),
         ]);
     }
 
@@ -102,20 +103,22 @@ class TicketController extends Controller
             'studio_id' => 'required|integer|exists:studios,id',
             'seats' => "required|array|min:1|max:$max",
             'seats.*' => 'required|integer|distinct',
-            'buyer_name' => 'required|string|max:100',
+            'buyer_name' => $isStudent ? 'exclude' : 'required|string|max:100',
             'buyer_email' => 'required|email|max:120',
             'buyer_phone' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9][0-9\s-]{7,18}$/'],
             'id_number' => $isStudent ? 'required|string|max:20|exists:students,id_number' : 'exclude',
-            'child_name' => $isStudent ? 'exclude' : 'required|string|max:100',
-            'class_name' => $isStudent ? 'exclude' : ['required', Rule::in(array_map(fn ($y) => "Year $y", range(2, 13)))],
+            'child_id_number' => $isStudent ? 'exclude' : 'required|string|max:20|exists:students,id_number',
         ], [
+            'id_number.required' => 'Please choose your name from the list.',
+            'id_number.exists' => 'Please choose your name from the list.',
+            'child_id_number.required' => "Please choose your child's name from the list.",
+            'child_id_number.exists' => "Please choose your child's name from the list.",
             'seats.required' => 'Please choose your seat.',
             'seats.max' => $isStudent ? 'A Student ticket is for one seat only.' : "You can book up to $max seats per order.",
-            'id_number.exists' => 'We could not find this ID Number. Please check it and try again.',
             'buyer_phone.regex' => 'Please enter a valid WhatsApp number.',
         ], [
-            'buyer_name' => $isStudent ? 'student name' : 'your name',
-            'id_number' => 'ID Number', 'buyer_email' => 'email', 'buyer_phone' => 'WhatsApp number', 'child_name' => "child's name", 'class_name' => 'class',
+            'buyer_name' => 'your name',
+            'id_number' => 'ID Number', 'buyer_email' => 'email', 'buyer_phone' => 'WhatsApp number', 'child_id_number' => "child's name",
         ]);
 
         Booking::sweepExpired();
@@ -129,11 +132,14 @@ class TicketController extends Controller
 
         $id_number = $isStudent ? $data['id_number'] : null;
         if ($id_number && DB::table('orders')->where('id_lock', $id_number)->exists()) {
-            throw ValidationException::withMessages(['id_number' => 'This ID Number already has a Student ticket.']);
+            throw ValidationException::withMessages(['id_number' => 'This student already has a Student ticket.']);
         }
 
-        // Student: nama + kelas diambil dari daftar siswa resmi, bukan dari ketikan pembeli.
-        $student = $isStudent ? DB::table('students')->where('id_number', $id_number)->first() : null;
+        // Nama + kelas siswa (Student: dirinya, Parents: anaknya) diambil dari daftar siswa resmi, bukan dari ketikan.
+        $student = DB::table('students')->where('id_number', $isStudent ? $id_number : $data['child_id_number'])->first();
+        if ($isStudent) {
+            $data['buyer_name'] = $student->name;
+        }
 
         $type = $isStudent ? 'STUDENT' : 'PARENTS';
         $price = Booking::price($type);
@@ -151,9 +157,9 @@ class TicketController extends Controller
                     'buyer_name' => $data['buyer_name'],
                     'buyer_phone' => $data['buyer_phone'],
                     'buyer_email' => $data['buyer_email'],
-                    'id_number' => $id_number,
-                    'student_name' => $student->name ?? $data['child_name'],
-                    'class_name' => $student ? 'Year '.$student->year : ($data['class_name'] ?? null),
+                    'id_number' => $student->id_number,
+                    'student_name' => $student->name,
+                    'class_name' => 'Year '.$student->year,
                     'studio_id' => $data['studio_id'],
                     'qty' => $qty,
                     'unit_price' => $price,
@@ -180,7 +186,7 @@ class TicketController extends Controller
         } catch (UniqueConstraintViolationException $e) {
             // Pembeli lain lebih dulu: kunci di DB yang menolak, bukan pengecekan di atas.
             if (str_contains($e->getMessage(), 'id_lock')) {
-                throw ValidationException::withMessages(['id_number' => 'This ID Number already has a Student ticket.']);
+                throw ValidationException::withMessages(['id_number' => 'This student already has a Student ticket.']);
             }
             if (str_contains($e->getMessage(), 'seat_lock')) {
                 throw ValidationException::withMessages(['seats' => 'Sorry, one of your seats was just taken by someone else. Please choose again.']);
