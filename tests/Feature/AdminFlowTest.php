@@ -33,9 +33,9 @@ class AdminFlowTest extends TestCase
     private function order(string $seat = 'A5', string $id_number = '2026200302', bool $upload = true)
     {
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
-            'type' => 'student', 'studio_id' => DB::table('studios')->where('name', 'Studio 2')->value('id'),
+            'student_qty' => 1, 'parents_qty' => 0, 'studio_id' => DB::table('studios')->where('name', 'Studio 2')->value('id'),
             'seats' => [$this->seat($seat)], 'buyer_name' => 'Budi', 'buyer_email' => 'budi@example.com',
-            'buyer_phone' => '081234567890', 'id_number' => $id_number,
+            'buyer_phone' => '081234567890', 'students' => [$id_number],
         ])->assertSessionHasNoErrors();
         $o = DB::table('orders')->latest('id')->first();
         if ($upload) {
@@ -167,7 +167,7 @@ class AdminFlowTest extends TestCase
 
         $row = DB::table('orders')->find($o->id);
         $this->assertSame('CANCELLED', $row->status);
-        $this->assertNull($row->id_lock);
+        $this->assertNull(DB::table('tickets')->value('id_lock'));
         $this->assertSame('RELEASED', DB::table('tickets')->value('status'));
         $this->assertNull(DB::table('tickets')->value('seat_lock'));
         $this->post("/admin/orders/{$o->id}/cancel")->assertSessionHas('err');
@@ -191,8 +191,8 @@ class AdminFlowTest extends TestCase
         $this->assertSame(1, DB::table('seats')->where('id', $this->seat('A1', 'Studio 3'))->value('is_active'));
 
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
-            'type' => 'student', 'studio_id' => $studio, 'seats' => [$this->seat('A1')], 'buyer_name' => 'X',
-            'buyer_email' => 'x@example.com', 'buyer_phone' => '081234567890', 'id_number' => '2026200290',
+            'student_qty' => 1, 'parents_qty' => 0, 'studio_id' => $studio, 'seats' => [$this->seat('A1')], 'buyer_name' => 'X',
+            'buyer_email' => 'x@example.com', 'buyer_phone' => '081234567890', 'students' => ['2026200290'],
         ])->assertSessionHasErrors('seats');
 
         // buka lagi

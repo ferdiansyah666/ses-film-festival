@@ -29,14 +29,21 @@ class TicketFlowTest extends TestCase
     private function book(array $over = [])
     {
         return $this->withSession(['ticket_access' => true])->post('/tickets/book', array_merge([
-            'type' => 'student',
+            'student_qty' => 1,
+            'parents_qty' => 0,
             'studio_id' => $this->studio(),
             'seats' => [$this->seat('A5')],
             'buyer_name' => 'Budi Santoso',
             'buyer_email' => 'budi@example.com',
             'buyer_phone' => '081234567890',
-            'id_number' => '2026200302',
+            'students' => ['2026200302'],
         ], $over));
+    }
+
+    /** Order Parents saja: jumlah = banyak kursi, wajib pilih 1 anak. */
+    private function bookParents(array $seats, array $over = [])
+    {
+        return $this->book(array_merge(['student_qty' => 0, 'parents_qty' => count($seats), 'seats' => $seats, 'students' => null], $over));
     }
 
     private function lastOrder()
@@ -74,13 +81,14 @@ class TicketFlowTest extends TestCase
 
     public function test_student_name_and_class_come_from_roster(): void
     {
-        $this->book(['id_number' => '2026200302', 'buyer_name' => 'Mama Hugo'])->assertSessionHasNoErrors();
+        $this->book(['buyer_name' => 'Mama Hugo'])->assertSessionHasNoErrors();
         $o = DB::table('orders')->first();
         $this->assertSame('Hugo Ardana Ng', $o->student_name);
-        $this->assertSame('Hugo Ardana Ng', $o->buyer_name);
+        $this->assertSame('Mama Hugo', $o->buyer_name); // pemesan = yang bayar
         $this->assertSame('Year 2', $o->class_name);
+        $this->assertSame('Hugo Ardana Ng', DB::table('tickets')->value('holder_name'));
 
-        $this->book(['id_number' => '0000000000', 'seats' => [$this->seat('A6')]])->assertSessionHasErrors('id_number');
+        $this->book(['students' => ['0000000000'], 'seats' => [$this->seat('A6')]])->assertSessionHasErrors('students.0');
     }
 
     public function test_order_page_shows_official_bank_account(): void
@@ -121,7 +129,7 @@ class TicketFlowTest extends TestCase
         $this->assertSame(1, $o->qty);
         $this->assertSame(100000 + $o->unique_code, $o->total_amount);
         $this->assertTrue($o->unique_code >= 1 && $o->unique_code <= 999);
-        $this->assertSame('2026200302', $o->id_lock);
+        $this->assertSame('2026200302', DB::table('tickets')->where('order_id', $o->id)->value('id_lock'));
         $this->assertSame($this->seat('A5'), DB::table('tickets')->where('order_id', $o->id)->value('seat_lock'));
 
         $this->get("/orders/{$o->access_token}")->assertOk()->assertSee($o->booking_code)->assertSee('A5')
@@ -131,25 +139,25 @@ class TicketFlowTest extends TestCase
     public function test_one_student_ticket_per_id_number(): void
     {
         $this->book();
-        $this->book(['seats' => [$this->seat('A6')]])->assertSessionHasErrors('id_number');
+        $this->book(['seats' => [$this->seat('A6')]])->assertSessionHasErrors('students.0');
         $this->assertSame(1, DB::table('orders')->count());
     }
 
     public function test_seat_cannot_be_taken_twice(): void
     {
         $this->book();
-        $this->book(['id_number' => '2026200287'])->assertSessionHasErrors('seats');
+        $this->book(['students' => ['2026200287']])->assertSessionHasErrors('seats');
         // kursi yang sama di studio lain tetap bebas
-        $this->book(['id_number' => '2026200287', 'studio_id' => $this->studio('Studio 3'), 'seats' => [$this->seat('A5', 'Studio 3')]])
+        $this->book(['students' => ['2026200287'], 'studio_id' => $this->studio('Studio 3'), 'seats' => [$this->seat('A5', 'Studio 3')]])
             ->assertSessionHasNoErrors();
     }
 
     public function test_race_is_stopped_by_database_lock(): void
     {
         // pesaing menyelinap memegang kursi setelah halaman dibuka: kunci UNIQUE seat_lock yang menolak
-        $this->book(['id_number' => '2026200288', 'seats' => [$this->seat('C3')]]);
-        DB::table('orders')->update(['id_lock' => null]); // supaya yang diuji murni kunci kursi
-        $this->book(['id_number' => '2026200289', 'seats' => [$this->seat('C3')]])->assertSessionHasErrors('seats');
+        $this->book(['students' => ['2026200288'], 'seats' => [$this->seat('C3')]]);
+        DB::table('tickets')->update(['id_lock' => null]); // supaya yang diuji murni kunci kursi
+        $this->book(['students' => ['2026200289'], 'seats' => [$this->seat('C3')]])->assertSessionHasErrors('seats');
         $this->assertSame(1, DB::table('orders')->count()); // transaksi gagal di-rollback, tidak ada order yatim
     }
 
@@ -162,7 +170,9 @@ class TicketFlowTest extends TestCase
         DB::table('seats')->where('id', $this->seat('A7'))->update(['is_active' => false]);
         $this->book(['seats' => [$this->seat('A7')]])->assertSessionHasErrors('seats');
 
-        $this->book(['id_number' => '12345'])->assertSessionHasErrors('id_number');
+        $this->book(['students' => ['12345']])->assertSessionHasErrors('students.0');
+        $this->book(['student_qty' => 0, 'parents_qty' => 0, 'students' => null])->assertSessionHasErrors('student_qty');
+        $this->book(['student_qty' => 6, 'students' => array_fill(0, 6, '2026200302')])->assertSessionHasErrors('student_qty');
         $this->book(['buyer_phone' => 'abc'])->assertSessionHasErrors('buyer_phone');
         $this->assertSame(0, DB::table('orders')->count());
     }
@@ -170,26 +180,59 @@ class TicketFlowTest extends TestCase
     public function test_parents_booking_multiple_seats_with_child_from_roster(): void
     {
         $seats = [$this->seat('D8'), $this->seat('D9'), $this->seat('D10')];
-        $this->book(['type' => 'parents', 'seats' => $seats, 'buyer_name' => 'Mama Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
+        $this->bookParents($seats, ['buyer_name' => 'Mama Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
 
         $o = $this->lastOrder();
-        $this->assertSame('PARENTS', $o->ticket_type);
+        $this->assertSame([0, 3], [$o->student_qty, $o->parents_qty]);
+        $this->assertSame(['PARENTS'], DB::table('tickets')->distinct()->pluck('ticket_type')->all());
         $this->assertSame('Mama Ayla', $o->buyer_name);
         $this->assertSame('2026200287', $o->id_number);
-        $this->assertNull($o->id_lock);
+        $this->assertNull(DB::table('tickets')->whereNotNull('id_lock')->value('id'));
         $this->assertSame('Ayla Fiona Johnson', $o->student_name);
         $this->assertSame('Year 2', $o->class_name);
         $this->assertSame(3, $o->qty);
         $this->assertSame(600000 + $o->unique_code, $o->total_amount);
 
         // anak yang sama boleh dipakai di order Parents lain (tidak ada batas 1 per ID)
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('D11')], 'buyer_name' => 'Papa Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
+        $this->bookParents([$this->seat('D11')], ['buyer_name' => 'Papa Ayla', 'child_id_number' => '2026200287'])->assertSessionHasNoErrors();
 
         $eleven = DB::table('seats')->where('studio_id', $this->studio())->where('row_label', 'E')->limit(11)->pluck('id')->all();
-        $this->book(['type' => 'parents', 'seats' => $eleven, 'child_id_number' => '2026200287'])->assertSessionHasErrors('seats');
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_id_number' => ''])->assertSessionHasErrors('child_id_number');
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'child_id_number' => '0000000000'])->assertSessionHasErrors('child_id_number');
-        $this->book(['type' => 'parents', 'seats' => [$this->seat('F3')], 'buyer_name' => '', 'child_id_number' => '2026200287'])->assertSessionHasErrors('buyer_name');
+        $this->bookParents($eleven, ['child_id_number' => '2026200287'])->assertSessionHasErrors('parents_qty');
+        $this->bookParents([$this->seat('F3')], ['child_id_number' => ''])->assertSessionHasErrors('child_id_number');
+        $this->bookParents([$this->seat('F3')], ['child_id_number' => '0000000000'])->assertSessionHasErrors('child_id_number');
+        $this->bookParents([$this->seat('F3')], ['buyer_name' => '', 'child_id_number' => '2026200287'])->assertSessionHasErrors('buyer_name');
+    }
+
+    public function test_mixed_order_student_and_parents_in_one_transaction(): void
+    {
+        // kursi dikirim acak: tiket Student tetap dapat kursi paling depan sesuai urutan field
+        $seats = [$this->seat('G9'), $this->seat('G5'), $this->seat('G8'), $this->seat('G6'), $this->seat('G7')];
+        $this->book(['student_qty' => 2, 'parents_qty' => 3, 'seats' => $seats, 'buyer_name' => 'Mama Hugo',
+            'students' => ['2026200302', '2026200287']])->assertSessionHasNoErrors();
+
+        $o = $this->lastOrder();
+        $this->assertSame([2, 3, 5], [$o->student_qty, $o->parents_qty, $o->qty]);
+        $this->assertSame(2 * 100000 + 3 * 200000 + $o->unique_code, $o->total_amount);
+        $this->assertSame('Hugo Ardana Ng', $o->student_name);
+
+        $t = DB::table('tickets')->join('seats', 'seats.id', '=', 'tickets.seat_id')->where('order_id', $o->id)
+            ->orderBy('seats.col_pos')->get(['seat_number', 'ticket_type', 'price', 'id_lock', 'holder_name']);
+        $this->assertSame([5, 'STUDENT', 100000, '2026200302', 'Hugo Ardana Ng'], array_values((array) $t[0]));
+        $this->assertSame([6, 'STUDENT', 100000, '2026200287', 'Ayla Fiona Johnson'], array_values((array) $t[1]));
+        $this->assertSame([7, 'PARENTS', 200000, null, 'Mama Hugo'], array_values((array) $t[2]));
+
+        $this->get("/orders/{$o->access_token}")->assertOk()->assertSee('2 Student, 3 Parents')
+            ->assertSee('Ayla Fiona Johnson')->assertSee('2 × Rp100.000 Student + 3 × Rp200.000 Parents');
+
+        // siswa yang sama tidak boleh dobel dalam 1 order, dan siswa yang sudah punya tiket ditolak di order lain
+        $this->book(['student_qty' => 2, 'seats' => [$this->seat('H5'), $this->seat('H6')], 'students' => ['2026200288', '2026200288']])
+            ->assertSessionHasErrors('students.1');
+        $this->book(['student_qty' => 2, 'seats' => [$this->seat('H5'), $this->seat('H6')], 'students' => ['2026200288', '2026200287']])
+            ->assertSessionHasErrors('students.1');
+        // jumlah kursi wajib = jumlah tiket, jumlah nama wajib = jumlah tiket Student
+        $this->book(['student_qty' => 1, 'parents_qty' => 1, 'seats' => [$this->seat('H5')]])->assertSessionHasErrors('seats');
+        $this->book(['student_qty' => 2, 'seats' => [$this->seat('H5'), $this->seat('H6')]])->assertSessionHasErrors('students');
+        $this->assertSame(1, DB::table('orders')->count());
     }
 
     public function test_unpaid_order_expires_and_releases_seat_and_id_number(): void
@@ -202,7 +245,7 @@ class TicketFlowTest extends TestCase
         $this->get("/orders/{$o->access_token}")->assertOk()->assertSee('Expired');
 
         $this->assertSame('EXPIRED', DB::table('orders')->value('status'));
-        $this->assertNull(DB::table('orders')->value('id_lock'));
+        $this->assertNull(DB::table('tickets')->value('id_lock'));
         $this->assertSame('RELEASED', DB::table('tickets')->value('status'));
         $this->book()->assertSessionHasNoErrors(); // ID Number & kursi bisa dipakai lagi
     }
@@ -279,8 +322,8 @@ class TicketFlowTest extends TestCase
     public function test_find_order_lists_several_orders_for_same_buyer(): void
     {
         $this->book();
-        $this->book(['seats' => [$this->seat('A6')], 'id_number' => '2026200287']);
-        $this->book(['seats' => [$this->seat('A7')], 'id_number' => '2026200288', 'buyer_phone' => '082026200290']); // nomor lain
+        $this->book(['seats' => [$this->seat('A6')], 'students' => ['2026200287']]);
+        $this->book(['seats' => [$this->seat('A7')], 'students' => ['2026200288'], 'buyer_phone' => '082026200290']); // nomor lain
 
         $res = $this->post('/orders', ['buyer_email' => 'budi@example.com', 'buyer_phone' => '081234567890']);
         $res->assertOk()->assertSee('A5')->assertSee('A6')->assertDontSee('A7');

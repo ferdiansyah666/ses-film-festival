@@ -102,7 +102,7 @@ class CheckinController extends Controller
     {
         return DB::selectOne(
             "SELECT t.id, t.status, t.checked_in_at, t.holder_name, CONCAT(se.row_label, se.seat_number) AS seat,
-                    s.id AS studio_id, s.name AS studio, o.booking_code, o.ticket_type
+                    s.id AS studio_id, s.name AS studio, o.booking_code, t.ticket_type
              FROM tickets t
              JOIN seats se ON se.id = t.seat_id JOIN studios s ON s.id = se.studio_id JOIN orders o ON o.id = t.order_id
              WHERE t.qr_token = ?",

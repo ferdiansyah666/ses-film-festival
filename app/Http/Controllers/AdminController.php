@@ -80,7 +80,7 @@ class AdminController extends Controller
         );
 
         $queue = DB::select(
-            "SELECT o.id, o.booking_code, o.buyer_name, o.ticket_type, o.qty, o.total_amount, o.proof_uploaded_at, s.name AS studio
+            "SELECT o.id, o.booking_code, o.buyer_name, o.student_qty, o.parents_qty, o.qty, o.total_amount, o.proof_uploaded_at, s.name AS studio
              FROM orders o JOIN studios s ON s.id = o.studio_id
              WHERE o.status = 'WAITING_VERIFY' ORDER BY o.proof_uploaded_at"
         );
@@ -95,8 +95,8 @@ class AdminController extends Controller
             $days[] = ['label' => $day->format('j'), 'q' => (int) ($perDay[$day->toDateString()] ?? 0)];
         }
 
-        $types = DB::table('orders')->whereIn('status', ['PENDING', 'WAITING_VERIFY', 'PAID'])
-            ->selectRaw('ticket_type, SUM(qty) AS q')->groupBy('ticket_type')->pluck('q', 'ticket_type');
+        $types = (array) DB::table('orders')->whereIn('status', ['PENDING', 'WAITING_VERIFY', 'PAID'])
+            ->selectRaw('COALESCE(SUM(student_qty), 0) AS STUDENT, COALESCE(SUM(parents_qty), 0) AS PARENTS')->first();
 
         return view('admin.dashboard', compact('counts', 'revenue', 'studios', 'queue', 'days', 'types'));
     }
@@ -114,7 +114,7 @@ class AdminController extends Controller
             $q->where('o.status', $request->query('status'));
         }
         if ($type = $request->query('type')) {
-            $q->where('o.ticket_type', $type === 'PARENTS' ? 'PARENTS' : 'STUDENT');
+            $q->where($type === 'PARENTS' ? 'o.parents_qty' : 'o.student_qty', '>', 0); // order yang memuat tiket tipe itu
         }
         if ($search = trim((string) $request->query('q'))) {
             $q->where(fn ($w) => $w->where('o.booking_code', 'like', "%$search%")
@@ -141,15 +141,17 @@ class AdminController extends Controller
     public function export(Request $request)
     {
         Booking::sweepExpired();
-        $rows = $this->ordersQuery($request)->get();
+        $rows = $this->ordersQuery($request)
+            ->selectRaw("(SELECT GROUP_CONCAT(CONCAT(t.holder_name, ' (', t.id_number, ')') ORDER BY t.id SEPARATOR ', ')
+                          FROM tickets t WHERE t.order_id = o.id AND t.ticket_type = 'STUDENT') AS students")->get();
 
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM supaya Excel baca UTF-8
-            fputcsv($out, ['Code', 'Status', 'Type', 'Buyer name', 'Email', 'WhatsApp', 'ID Number', 'Student/child name', 'Class', 'Studio', 'Seats', 'Qty', 'Total', 'Created', 'Verified']);
+            fputcsv($out, ['Code', 'Status', 'Student tickets', 'Parents tickets', 'Buyer name', 'Email', 'WhatsApp', 'Students (ID Number)', 'Child (Parents only)', 'Class', 'Studio', 'Seats', 'Qty', 'Total', 'Created', 'Verified']);
             foreach ($rows as $o) {
-                fputcsv($out, [$o->booking_code, self::STATUS[$o->status] ?? $o->status, $o->ticket_type, $o->buyer_name, $o->buyer_email,
-                    $o->buyer_phone, $o->id_number, $o->student_name, $o->class_name, $o->studio, $o->seats, $o->qty, $o->total_amount,
+                fputcsv($out, [$o->booking_code, self::STATUS[$o->status] ?? $o->status, $o->student_qty, $o->parents_qty, $o->buyer_name, $o->buyer_email,
+                    $o->buyer_phone, $o->students, $o->student_qty ? '' : $o->student_name, $o->class_name, $o->studio, $o->seats, $o->qty, $o->total_amount,
                     $o->created_at, $o->verified_at]);
             }
             fclose($out);
@@ -168,8 +170,9 @@ class AdminController extends Controller
         abort_unless($order, 404);
 
         $tickets = DB::select(
-            'SELECT t.status, t.checked_in_at, CONCAT(se.row_label, se.seat_number) AS seat
-             FROM tickets t JOIN seats se ON se.id = t.seat_id WHERE t.order_id = ? ORDER BY se.row_label, se.seat_number',
+            'SELECT t.status, t.checked_in_at, t.ticket_type, t.price, t.holder_name, t.id_number, st.year, CONCAT(se.row_label, se.seat_number) AS seat
+             FROM tickets t JOIN seats se ON se.id = t.seat_id LEFT JOIN students st ON st.id_number = t.id_number
+             WHERE t.order_id = ? ORDER BY t.ticket_type, se.row_label, se.col_pos',
             [$id]
         );
 
@@ -228,18 +231,18 @@ class AdminController extends Controller
         $now = now();
         $ok = DB::transaction(function () use ($id, $now) {
             $ok = DB::update(
-                "UPDATE orders SET status = 'CANCELLED', id_lock = NULL, verified_by = ?, verified_at = ?, updated_at = ?
+                "UPDATE orders SET status = 'CANCELLED', verified_by = ?, verified_at = ?, updated_at = ?
                  WHERE id = ? AND status IN ('PENDING','WAITING_VERIFY','PAID')",
                 [Auth::id(), $now, $now, $id]
             );
             if ($ok) {
-                DB::update("UPDATE tickets SET status = 'RELEASED', seat_lock = NULL, updated_at = ? WHERE order_id = ?", [$now, $id]);
+                DB::update("UPDATE tickets SET status = 'RELEASED', seat_lock = NULL, id_lock = NULL, updated_at = ? WHERE order_id = ?", [$now, $id]);
             }
 
             return $ok;
         });
 
-        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order cancelled. The seats and ID Number have been released.' : 'This order is no longer active.');
+        return back()->with($ok ? 'ok' : 'err', $ok ? 'Order cancelled. The seats and students have been released.' : 'This order is no longer active.');
     }
 
     // ---------------------------------------------------------------- denah: tutup / buka kursi

@@ -3,16 +3,18 @@
 @section('content')
 @php
   use App\Support\Booking;
-  $type = old('type', $type);
+  $studentQty = (int) old('student_qty', $type === 'student' ? 1 : 0);
+  $parentsQty = (int) old('parents_qty', $type === 'parents' ? 1 : 0);
   $studioId = (int) old('studio_id', $studios[0]->id ?? 0);
   $oldSeats = array_map('intval', (array) old('seats', []));
+  $oldStudents = (array) old('students', []);
 @endphp
 @include('partials.pagehead', ['title' => 'Buy Tickets', 'sub' => config('festival.date').' · '.config('festival.venue')])
 
 <section class="paper">
   <div class="wrap">
-    <form class="book" id="book" method="POST" action="{{ route('tickets.store') }}" data-type="{{ $type }}"
-          data-max-parents="{{ $maxParents }}" data-price-student="{{ $priceStudent }}" data-price-parents="{{ $priceParents }}">
+    <form class="book" id="book" method="POST" action="{{ route('tickets.store') }}"
+          data-price-student="{{ $priceStudent }}" data-price-parents="{{ $priceParents }}">
       @csrf
 
       @if ($errors->any())
@@ -20,18 +22,23 @@
       @endif
 
       <div class="step card">
-        <h2><span class="num">1</span> Ticket type</h2>
-        <div class="choices">
-          <label class="choice">
-            <input type="radio" name="type" value="student" @checked($type === 'student')>
-            <span><b>Student</b><em>{{ Booking::rupiah($priceStudent) }} / seat</em><small>One seat for one SES student</small></span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="type" value="parents" @checked($type === 'parents')>
-            <span><b>Parents</b><em>{{ Booking::rupiah($priceParents) }} / seat</em><small>Up to {{ $maxParents }} seats per order</small></span>
-          </label>
+        <h2><span class="num">1</span> How many tickets?</h2>
+        <div class="qtys">
+          @foreach ([['student_qty', 'Student', $priceStudent, $maxStudents, $studentQty, "For SES students. One ticket per student; choose each name in step 3."],
+                     ['parents_qty', 'Parents', $priceParents, $maxParents, $parentsQty, "For parents and family. Up to $maxParents per order."]] as [$name, $label, $price, $max, $val, $desc])
+            <div class="qty">
+              <div><b>{{ $label }}</b><em>{{ Booking::rupiah($price) }} / seat</em><small>{{ $desc }}</small></div>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer {{ $label }} tickets">&minus;</button>
+                <input type="number" name="{{ $name }}" value="{{ $val }}" min="0" max="{{ $max }}" inputmode="numeric" aria-label="{{ $label }} tickets">
+                <button type="button" data-step="1" aria-label="More {{ $label }} tickets">+</button>
+              </div>
+            </div>
+          @endforeach
         </div>
-        @error('type')<small class="err">{{ $message }}</small>@enderror
+        @error('student_qty')<small class="err">{{ $message }}</small>@enderror
+        @error('parents_qty')<small class="err">{{ $message }}</small>@enderror
+        <p class="seats-total" id="seats-total"></p>
       </div>
 
       <div class="step card">
@@ -46,7 +53,7 @@
         </div>
 
         <p class="swipe">Swipe the seat map sideways to see all seats.</p>
-        <div class="legend"><span><i class="sw"></i>Available</span><span><i class="sw off"></i>Taken</span><span><i class="sw on"></i>Your choice</span></div>
+        <div class="legend"><span><i class="sw"></i>Available</span><span><i class="sw pend"></i>Pending payment</span><span><i class="sw off"></i>Sold</span><span><i class="sw on"></i>Your choice</span></div>
 
         @foreach ($studios as $s)
           <div class="seatmap" data-studio="{{ $s->id }}" @if($studioId !== $s->id) hidden @endif>
@@ -56,8 +63,8 @@
                 @for ($c = 1; $c <= $s->cols; $c++)
                   @if (isset($cells[$c]))
                     @php $seat = $cells[$c]; @endphp
-                    <label class="seat" title="{{ $row.$seat->seat_number }}">
-                      <input type="checkbox" name="seats[]" value="{{ $seat->id }}" data-label="{{ $row.$seat->seat_number }}" data-taken="{{ $seat->available ? 0 : 1 }}"
+                    <label class="seat" title="{{ $row.$seat->seat_number }}{{ $seat->pending ? ' (pending payment)' : '' }}">
+                      <input type="checkbox" name="seats[]" value="{{ $seat->id }}" data-label="{{ $row.$seat->seat_number }}" data-taken="{{ $seat->available ? 0 : 1 }}" data-pending="{{ $seat->pending ? 1 : 0 }}"
                              @disabled(! $seat->available || $studioId !== $s->id) @checked($seat->available && in_array($seat->id, $oldSeats, true))>
                       <span>{{ $seat->seat_number }}</span>
                     </label>
@@ -76,52 +83,78 @@
 
       <div class="step card">
         <h2><span class="num">3</span> Your details</h2>
-        <div class="fields">
-          {{-- Student: pilih nama sendiri dari daftar siswa; ID Number ikut terkirim lewat input tersembunyi --}}
-          <div class="field s-only pick">
-            <label for="pick-student">Student's full name</label>
-            <div class="pick-box">
-            <input id="pick-student" value="{{ $type === 'student' ? old('pick_student') : '' }}" name="pick_student" required maxlength="100" autocomplete="off"
-                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-student" placeholder="Start typing your name">
-            <input type="hidden" name="id_number" value="{{ $type === 'student' ? old('id_number') : '' }}">
-            <ul class="suggest" id="sug-student" role="listbox" hidden></ul>
-            </div>
-            <small class="hint pick-info">Choose your name from the list. One Student ticket per student.</small>
-            @error('id_number')<small class="err">{{ $message }}</small>@enderror
+
+        <div class="group">
+          <h3>Booked by</h3>
+          <p class="hint">The person paying. QR tickets and updates go to this WhatsApp number and email.</p>
+          <div class="fields">
+            <label class="field">
+              <span>Your full name</span>
+              <input name="buyer_name" value="{{ old('buyer_name') }}" required maxlength="100" autocomplete="name">
+              @error('buyer_name')<small class="err">{{ $message }}</small>@enderror
+            </label>
+            <label class="field">
+              <span>WhatsApp number</span>
+              <input type="tel" name="buyer_phone" value="{{ old('buyer_phone') }}" required maxlength="20" placeholder="08xx or +62" autocomplete="tel">
+              @error('buyer_phone')<small class="err">{{ $message }}</small>@enderror
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="buyer_email" value="{{ old('buyer_email') }}" required maxlength="120" autocomplete="email">
+              <small class="hint">Your QR tickets will be sent here.</small>
+              @error('buyer_email')<small class="err">{{ $message }}</small>@enderror
+            </label>
           </div>
-          <label class="field p-only">
-            <span>Parent's full name</span>
-            <input name="buyer_name" value="{{ $type === 'parents' ? old('buyer_name') : '' }}" required maxlength="100" autocomplete="name">
-            @error('buyer_name')<small class="err">{{ $message }}</small>@enderror
-          </label>
-          <div class="field p-only pick">
-            <label for="pick-child">Child's full name</label>
-            <div class="pick-box">
-            <input id="pick-child" value="{{ $type === 'parents' ? old('pick_child') : '' }}" name="pick_child" required maxlength="100" autocomplete="off"
-                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-child" placeholder="Start typing your child's name">
-            <input type="hidden" name="child_id_number" value="{{ $type === 'parents' ? old('child_id_number') : '' }}">
-            <ul class="suggest" id="sug-child" role="listbox" hidden></ul>
-            </div>
-            <small class="hint pick-info">Choose your child's name from the list. The class is filled in automatically.</small>
-            @error('child_id_number')<small class="err">{{ $message }}</small>@enderror
+        </div>
+
+        {{-- Satu field per tiket Student (maks {{ $maxStudents }}), sisanya disembunyikan JS sesuai jumlah --}}
+        <div class="group" id="g-students">
+          <h3>Student tickets (<span class="n-student">{{ $studentQty }}</span>)</h3>
+          <p class="hint">Type each student's name and choose it from the list. One Student ticket per student.</p>
+          @error('students')<small class="err">{{ $message }}</small>@enderror
+          <div class="fields">
+            @for ($i = 0; $i < $maxStudents; $i++)
+              <div class="field pick stu">
+                <label for="pick-s{{ $i }}">Student {{ $i + 1 }}</label>
+                <div class="pick-box">
+                  <input id="pick-s{{ $i }}" name="pick_students[{{ $i }}]" value="{{ old("pick_students.$i") }}" required maxlength="100" autocomplete="off"
+                         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-s{{ $i }}" placeholder="Start typing a name">
+                  <input type="hidden" name="students[{{ $i }}]" value="{{ $oldStudents[$i] ?? '' }}">
+                  <ul class="suggest" id="sug-s{{ $i }}" role="listbox" hidden></ul>
+                </div>
+                <small class="hint pick-info">Choose a name from the list.</small>
+                @error("students.$i")<small class="err">{{ $message }}</small>@enderror
+              </div>
+            @endfor
           </div>
-          <label class="field">
-            <span>Email</span>
-            <input type="email" name="buyer_email" value="{{ old('buyer_email') }}" required maxlength="120" autocomplete="email">
-            <small class="hint">Your QR ticket will be sent here.</small>
-            @error('buyer_email')<small class="err">{{ $message }}</small>@enderror
-          </label>
-          <label class="field">
-            <span>WhatsApp number</span>
-            <input type="tel" name="buyer_phone" value="{{ old('buyer_phone') }}" required maxlength="20" placeholder="08xx or +62" autocomplete="tel">
-            @error('buyer_phone')<small class="err">{{ $message }}</small>@enderror
-          </label>
+        </div>
+
+        <div class="group" id="g-parents">
+          <h3>Parents tickets (<span class="n-parents">{{ $parentsQty }}</span>)</h3>
+          <p class="hint">{{ Booking::rupiah($priceParents) }} per seat.</p>
+          <div class="pnote" id="parents-note">
+            <b>No extra details needed for Parents tickets.</b>
+            <span>Your children are already listed on the Student tickets above.</span>
+          </div>
+          <div class="fields" id="parents-child">
+            <div class="field pick">
+              <label for="pick-child">Child's full name</label>
+              <div class="pick-box">
+                <input id="pick-child" name="pick_child" value="{{ old('pick_child') }}" required maxlength="100" autocomplete="off"
+                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-child" placeholder="Start typing your child's name">
+                <input type="hidden" name="child_id_number" value="{{ old('child_id_number') }}">
+                <ul class="suggest" id="sug-child" role="listbox" hidden></ul>
+              </div>
+              <small class="hint pick-info">Choose your child's name from the list. The class is filled in automatically.</small>
+              @error('child_id_number')<small class="err">{{ $message }}</small>@enderror
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="summary card glow">
         <div><small>Total</small><b id="total">Rp0</b><small class="note-hold">Your seats are held for {{ $holdHours }} hours after booking while you pay by bank transfer.</small></div>
-        <p class="muted small">Your details are used only for this festival's ticketing and are not shared with third parties.</p>
+        <div class="breakdown" id="breakdown"></div>
         <button class="btn" type="submit">Book &amp; Pay</button>
       </div>
     </form>
@@ -131,26 +164,52 @@
 <script>
 (() => {
   const f = document.getElementById('book');
+  const $ = s => f.querySelector(s), $$ = s => [...f.querySelectorAll(s)];
   const rp = n => 'Rp' + n.toLocaleString('id-ID');
-  const type = () => f.querySelector('[name=type]:checked')?.value || 'student';
-  const studio = () => f.querySelector('[name=studio_id]:checked')?.value;
-  const limit = () => type() === 'student' ? 1 : +f.dataset.maxParents;
-  const checked = () => [...f.querySelectorAll('.seatmap:not([hidden]) [name="seats[]"]:checked')];
+  const qty = n => Math.max(0, Math.min(+$(`[name=${n}]`).max, parseInt($(`[name=${n}]`).value) || 0));
+  const checked = () => $$('.seatmap:not([hidden]) [name="seats[]"]:checked');
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  let total = 0;
 
   function refresh() {
-    const t = type();
-    f.dataset.type = t;
-    // input di blok yang disembunyikan dimatikan supaya tidak ikut terkirim / tidak memblokir "required"
-    f.querySelectorAll('.s-only input').forEach(i => i.disabled = t !== 'student');
-    f.querySelectorAll('.p-only input, .p-only select').forEach(i => i.disabled = t !== 'parents');
+    const sq = qty('student_qty'), pq = qty('parents_qty');
+    $('[name=student_qty]').value = sq; $('[name=parents_qty]').value = pq;
+    total = sq + pq;
+
+    // kursi lebih dari jumlah tiket dilepas dari belakang
     let picked = checked();
-    while (picked.length > limit()) { picked.pop().checked = false; picked = checked(); }
-    const price = t === 'student' ? +f.dataset.priceStudent : +f.dataset.priceParents;
-    document.getElementById('picked').textContent = picked.length
-      ? `Selected: ${picked.map(i => i.dataset.label).join(', ')} (${picked.length} seat${picked.length > 1 ? 's' : ''})`
-      : (t === 'student' ? 'Choose 1 seat.' : `Choose up to ${limit()} seats.`);
-    document.getElementById('total').textContent = rp(price * picked.length);
+    while (picked.length > total) { picked.pop().checked = false; picked = checked(); }
+
+    // field siswa sejumlah tiket Student; input di bagian tersembunyi dimatikan (tidak terkirim, tidak memblokir "required")
+    $$('.pick.stu').forEach((box, i) => { box.hidden = i >= sq; box.querySelectorAll('input').forEach(x => x.disabled = i >= sq); });
+    $('#g-students').hidden = !sq;
+    $('#g-parents').hidden = !pq;
+    $('#parents-note').hidden = !sq;
+    $('#parents-child').hidden = !!sq;
+    $$('#parents-child input').forEach(x => x.disabled = !!sq || !pq);
+    $('.n-student').textContent = sq; $('.n-parents').textContent = pq;
+
+    $('#seats-total').innerHTML = total
+      ? `<b>${plural(total, 'seat')} in total.</b> Choose ${plural(total, 'seat')} next to each other in step 2.`
+      : 'Add at least one ticket.';
+    $('#picked').textContent = picked.length
+      ? `Selected: ${picked.map(i => i.dataset.label).join(', ')} (${picked.length} of ${plural(total, 'seat')})`
+      : (total ? `Choose ${plural(total, 'seat')}.` : 'Add tickets in step 1 first.');
+
+    const ps = +f.dataset.priceStudent, pp = +f.dataset.priceParents;
+    $('#breakdown').innerHTML = [[sq, 'Student', ps], [pq, 'Parents', pp]].filter(r => r[0])
+      .map(([n, l, p]) => `<div><span>${l} &times; ${n}</span><b>${rp(n * p)}</b></div>`).join('')
+      + (total ? '<small>+ unique transfer code on the next page</small>' : '');
+    $('#total').textContent = rp(sq * ps + pq * pp);
   }
+
+  f.addEventListener('click', e => {
+    const b = e.target.closest('[data-step]');
+    if (!b) return;
+    const input = b.parentElement.querySelector('input');
+    input.value = (parseInt(input.value) || 0) + +b.dataset.step;
+    refresh();
+  });
 
   f.addEventListener('change', e => {
     const el = e.target;
@@ -164,26 +223,37 @@
         });
       });
     }
-    if (el.name === 'seats[]' && el.checked && checked().length > limit()) {
-      if (limit() === 1) checked().filter(i => i !== el).forEach(i => i.checked = false);
-      else { el.checked = false; alertMax(); }
+    if (el.name === 'seats[]' && el.checked && checked().length > total) {
+      if (total === 1) checked().filter(i => i !== el).forEach(i => i.checked = false);
+      else { el.checked = false; warn(); }
     }
     refresh();
   });
+  f.addEventListener('input', e => { if (e.target.type === 'number') refresh(); });
 
   let tip;
-  function alertMax() {
-    const p = document.getElementById('picked');
+  function warn() {
+    const p = $('#picked');
     p.classList.add('warn');
     clearTimeout(tip); tip = setTimeout(() => p.classList.remove('warn'), 1500);
   }
 
+  // jumlah kursi harus pas dengan jumlah tiket sebelum dikirim
+  f.addEventListener('submit', e => {
+    if (total && checked().length === total) return;
+    e.preventDefault(); warn();
+    (total ? $('#picked') : $('#seats-total')).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   // Saran nama dari daftar siswa. Nama wajib dipilih dari daftar; ID Number masuk ke input tersembunyi.
+  // Siswa yang sudah dipilih di field Student lain tidak ditawarkan lagi.
   const roster = @json($roster);
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const chosenElsewhere = me => new Set($$('.pick.stu input[type=hidden]').filter(h => h !== me && !h.disabled && h.value).map(h => h.value));
   f.querySelectorAll('.pick').forEach(box => {
     const input = box.querySelector('[role=combobox]'), hidden = box.querySelector('input[type=hidden]');
     const list = box.querySelector('.suggest'), info = box.querySelector('.pick-info'), infoText = info.textContent;
+    const isStudent = box.classList.contains('stu');
     const MSG = 'Please choose a name from the list.';
     let items = [], active = -1;
 
@@ -199,7 +269,8 @@
     });
     const render = () => {
       const typed = input.value.trim(), words = norm(typed).split(/\s+/).filter(Boolean);
-      items = typed.length >= 2 ? roster.filter(s => words.every(w => norm(s.name).includes(w))).slice(0, 8) : [];
+      const skip = isStudent ? chosenElsewhere(hidden) : new Set();
+      items = typed.length >= 2 ? roster.filter(s => !skip.has(s.id_number) && words.every(w => norm(s.name).includes(w))).slice(0, 8) : [];
       active = -1; input.removeAttribute('aria-activedescendant'); list.innerHTML = '';
       items.forEach((s, i) => {
         const li = document.createElement('li');

@@ -32,16 +32,33 @@ class Booking
         DB::transaction(function () use ($now) {
             DB::update(
                 "UPDATE tickets t JOIN orders o ON o.id = t.order_id
-                 SET t.status = 'RELEASED', t.seat_lock = NULL, t.updated_at = ?
+                 SET t.status = 'RELEASED', t.seat_lock = NULL, t.id_lock = NULL, t.updated_at = ?
                  WHERE o.status = 'PENDING' AND o.expires_at <= ? AND t.status = 'HELD'",
                 [$now, $now]
             );
             DB::update(
-                "UPDATE orders SET status = 'EXPIRED', id_lock = NULL, updated_at = ?
+                "UPDATE orders SET status = 'EXPIRED', updated_at = ?
                  WHERE status = 'PENDING' AND expires_at <= ?",
                 [$now, $now]
             );
         });
+    }
+
+    // "2 Student, 5 Parents" dari kolom ringkasan order
+    public static function ticketSummary(object $order): string
+    {
+        return implode(', ', array_filter([
+            $order->student_qty ? $order->student_qty.' Student' : null,
+            $order->parents_qty ? $order->parents_qty.' Parents' : null,
+        ]));
+    }
+
+    // "2 × Rp100.000 Student + 5 × Rp200.000 Parents" dari harga yang tersimpan di tiap tiket
+    public static function priceBreakdown(array $tickets): string
+    {
+        return collect($tickets)->groupBy('ticket_type')->sortKeysDesc() // STUDENT dulu
+            ->map(fn ($g, $type) => count($g).' × '.self::rupiah((int) $g[0]->price).' '.($type === 'STUDENT' ? 'Student' : 'Parents'))
+            ->implode(' + ');
     }
 
     public static function rupiah(int $n): string

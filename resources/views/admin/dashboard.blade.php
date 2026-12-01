@@ -123,7 +123,7 @@
           <tr>
             <td><b>{{ $o->booking_code }}</b></td>
             <td>{{ $o->buyer_name }}</td>
-            <td class="hm">{{ $o->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $o->qty }}</td>
+            <td class="hm">{{ Booking::ticketSummary($o) }}</td>
             <td class="hs">{{ $o->studio }}</td>
             <td class="num">{{ Booking::rupiah($o->total_amount) }}</td>
             <td class="muted hm">{{ \Illuminate\Support\Carbon::parse($o->proof_uploaded_at)->diffForHumans() }}</td>

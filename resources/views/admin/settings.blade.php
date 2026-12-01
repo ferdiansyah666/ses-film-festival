@@ -10,7 +10,7 @@
       <label>Student price (Rp)<input type="number" name="price_student" value="{{ old('price_student', $s['price_student'] ?? '') }}" min="0" required></label>
       <label>Parents price (Rp)<input type="number" name="price_parents" value="{{ old('price_parents', $s['price_parents'] ?? '') }}" min="0" required></label>
       <label>Seat hold time (hours)<small>Payment deadline after booking.</small><input type="number" name="hold_hours" value="{{ old('hold_hours', $s['hold_hours'] ?? '') }}" min="1" max="72" required></label>
-      <label>Max seats per Parents order<small>Student is always 1 seat.</small><input type="number" name="max_parents_qty" value="{{ old('max_parents_qty', $s['max_parents_qty'] ?? '') }}" min="1" max="50" required></label>
+      <label>Max seats per Parents order<small>Student tickets: up to 5 per order, one per student.</small><input type="number" name="max_parents_qty" value="{{ old('max_parents_qty', $s['max_parents_qty'] ?? '') }}" min="1" max="50" required></label>
     </div>
     <p class="muted small">Price changes only apply to new orders.</p>
     @foreach (['price_student', 'price_parents', 'hold_hours', 'max_parents_qty'] as $f)@error($f)<p class="err">{{ $message }}</p>@enderror @endforeach

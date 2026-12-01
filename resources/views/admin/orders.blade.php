@@ -16,8 +16,8 @@
   <label>Type
     <select name="type">
       <option value="">All</option>
-      <option value="STUDENT" @selected(request('type') === 'STUDENT')>Student</option>
-      <option value="PARENTS" @selected(request('type') === 'PARENTS')>Parents</option>
+      <option value="STUDENT" @selected(request('type') === 'STUDENT')>Has Student tickets</option>
+      <option value="PARENTS" @selected(request('type') === 'PARENTS')>Has Parents tickets</option>
     </select>
   </label>
   <button class="btn" type="submit">@include('admin.icon', ['n' => 'search'])Apply</button>
@@ -33,7 +33,7 @@
           <td><a href="{{ route('admin.orders.show', $o->id) }}"><b>{{ $o->booking_code }}</b></a></td>
           <td><span class="badge b-{{ strtolower($o->status) }}">{{ AdminController::STATUS[$o->status] ?? $o->status }}</span></td>
           <td>{{ $o->buyer_name }}<div class="muted small">{{ $o->buyer_phone }}</div></td>
-          <td class="hm">{{ $o->student_name }}<div class="muted small">{{ implode(' · ', array_filter([$o->ticket_type === 'PARENTS' ? 'Parents' : null, $o->id_number ? 'ID Number '.$o->id_number : null, $o->class_name])) }}</div></td>
+          <td class="hm">{{ $o->student_name }}{{ $o->student_qty > 1 ? ' +'.($o->student_qty - 1) : '' }}<div class="muted small">{{ Booking::ticketSummary($o) }}{{ $o->class_name ? ' · '.$o->class_name : '' }}</div></td>
           <td class="hs">{{ $o->studio }}<div class="muted small">{{ $o->seats }}</div></td>
           <td class="num hs">{{ Booking::rupiah($o->total_amount) }}</td>
           <td class="muted small hm">{{ \Illuminate\Support\Carbon::parse($o->created_at)->format('d M H:i') }}</td>
@@ -46,7 +46,7 @@
                 </form>
               @endif
               @if (in_array($o->status, ['PENDING', 'WAITING_VERIFY', 'PAID'], true))
-                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Cancel order {{ $o->booking_code }}? The seats and ID Number will be released.')">
+                <form method="POST" action="{{ route('admin.orders.cancel', $o->id) }}" onsubmit="return confirm('Cancel order {{ $o->booking_code }}? The seats and students will be released.')">
                   @csrf<button class="ib bad" type="submit" data-tip="Cancel" aria-label="Cancel">@include('admin.icon', ['n' => 'x'])</button>
                 </form>
               @endif

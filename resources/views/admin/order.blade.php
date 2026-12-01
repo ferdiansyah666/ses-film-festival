@@ -29,17 +29,13 @@
     <div class="card">
       <h2>Order details</h2>
       <dl class="kv">
-        <dt>Type</dt><dd>{{ $order->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $order->qty }}</dd>
+        <dt>Tickets</dt><dd>{{ Booking::ticketSummary($order) }}</dd>
         <dt>Buyer</dt><dd>{{ $order->buyer_name }}</dd>
         <dt>Email</dt><dd>{{ $order->buyer_email }}</dd>
         <dt>WhatsApp</dt><dd><a href="https://wa.me/{{ preg_replace(['/\D/', '/^0/'], ['', '62'], $order->buyer_phone) }}" target="_blank" rel="noopener">{{ $order->buyer_phone }}</a></dd>
-        @if ($order->ticket_type === 'STUDENT')
-          <dt>ID Number</dt><dd>{{ $order->id_number }}</dd>
-        @else
-          <dt>Child's name</dt><dd>{{ $order->student_name }}</dd>
-          <dt>Child's ID Number</dt><dd>{{ $order->id_number ?: '-' }}</dd>
-        @endif
-        <dt>Class</dt><dd>{{ $order->class_name ?: '-' }}</dd>
+        @unless ($order->student_qty)
+          <dt>Child</dt><dd>{{ $order->student_name }} &middot; {{ $order->class_name ?: '-' }}<div class="muted small">ID Number {{ $order->id_number ?: '-' }}</div></dd>
+        @endunless
         <dt>Studio</dt><dd>{{ $order->studio }}</dd>
         <dt>Created</dt><dd>{{ Carbon::parse($order->created_at)->format('d M Y H:i') }}</dd>
         @if ($order->status === 'PENDING')<dt>Pay by</dt><dd>{{ Carbon::parse($order->expires_at)->format('d M Y H:i') }}</dd>@endif
@@ -50,11 +46,12 @@
 
     <div class="card tablewrap">
       <table>
-        <thead><tr><th>Seat</th><th>Ticket status</th><th>Check-in</th></tr></thead>
+        <thead><tr><th>Seat</th><th>Ticket</th><th>Ticket status</th><th>Check-in</th></tr></thead>
         <tbody>
           @foreach ($tickets as $t)
             <tr>
               <td><b>{{ $t->seat }}</b></td>
+              <td>@if ($t->ticket_type === 'STUDENT')Student &middot; {{ $t->holder_name }}<div class="muted small">ID Number {{ $t->id_number }}{{ $t->year ? ' · Year '.$t->year : '' }}</div>@else Parents @endif</td>
               <td><span class="badge b-{{ strtolower($t->status) }}">{{ ['HELD' => 'Held', 'VALID' => 'Valid', 'USED' => 'Checked in', 'RELEASED' => 'Released'][$t->status] }}</span></td>
               <td class="muted">{{ $t->checked_in_at ? Carbon::parse($t->checked_in_at)->format('H:i') : '-' }}</td>
             </tr>
@@ -68,7 +65,7 @@
     <div class="card">
       <small class="muted">Amount to receive</small>
       <div class="amount">{{ Booking::rupiah($order->total_amount) }}</div>
-      <p class="muted small">{{ $order->qty }} &times; {{ Booking::rupiah($order->unit_price) }} + unique code {{ $order->unique_code }}. Match it against the bank statement.</p>
+      <p class="muted small">{{ Booking::priceBreakdown($tickets) }} + unique code {{ $order->unique_code }}. Match it against the bank statement.</p>
     </div>
 
     @if ($order->status === 'WAITING_VERIFY')
@@ -104,6 +101,7 @@ SES Short Film Festival Committee";
 
 "
             ."*Booking code:* {$order->booking_code}
+*Tickets:* ".Booking::ticketSummary($order)."
 *Studio:* {$order->studio}
 *Seat(s):* {$seatList}
 *Date:* ".config('festival.date').', '.config('festival.venue')."
@@ -131,10 +129,10 @@ SES Short Film Festival Committee";
 
     @if ($active)
       <div class="card">
-        <form method="POST" action="{{ route('admin.orders.cancel', $order->id) }}" onsubmit="return confirm('Cancel order {{ $order->booking_code }}? The seats and ID Number will be released and this cannot be undone.')">
+        <form method="POST" action="{{ route('admin.orders.cancel', $order->id) }}" onsubmit="return confirm('Cancel order {{ $order->booking_code }}? The seats and students will be released and this cannot be undone.')">
           @csrf<button class="btn bad block" type="submit">@include('admin.icon', ['n' => 'x'])Cancel order</button>
         </form>
-        <p class="muted small" style="margin-top:8px">Seats and ID Number are released permanently.{{ $order->status === 'PAID' ? ' Refunds are handled outside the system.' : '' }}</p>
+        <p class="muted small" style="margin-top:8px">Seats and students are released permanently.{{ $order->status === 'PAID' ? ' Refunds are handled outside the system.' : '' }}</p>
       </div>
     @endif
 

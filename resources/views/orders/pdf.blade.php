@@ -19,7 +19,7 @@
 <table>
   <tr><th>Name</th><td>{{ $order->buyer_name }}</td></tr>
   <tr><th>Email / WhatsApp</th><td>{{ $order->buyer_email }} / {{ $order->buyer_phone }}</td></tr>
-  <tr><th>Ticket</th><td>{{ $order->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $order->qty }} ({{ Booking::rupiah($order->unit_price) }} each)</td></tr>
+  <tr><th>Tickets</th><td>{{ Booking::priceBreakdown($tickets) }}</td></tr>
   <tr><th>Studio</th><td>{{ $order->studio_name }}, starts {{ $order->studio_time }}</td></tr>
   <tr class="tot"><th>Total paid</th><td>{{ Booking::rupiah($order->total_amount) }} (includes unique code {{ $order->unique_code }})</td></tr>
 </table>
@@ -29,7 +29,7 @@
 @foreach ($tickets as $t)
   <div class="ticket"><table><tr>
     <td style="width:170px"><img width="150" height="150" src="data:image/svg+xml;base64,{{ base64_encode(Booking::qrSvg($t->qr_token)) }}"></td>
-    <td><div class="seat">Seat {{ $t->seat }}</div>{{ $order->studio_name }}<br>{{ $order->studio_time }}<br><b>{{ $t->holder_name }}</b>
+    <td><div class="seat">Seat {{ $t->seat }}</div>{{ $order->studio_name }}<br>{{ $order->studio_time }}<br><b>{{ $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &middot; {{ $t->holder_name }}</b>
       <div class="muted" style="margin-top:8px">Show this QR code at the door. Each ticket can be scanned once.</div></td>
   </tr></table></div>
 @endforeach

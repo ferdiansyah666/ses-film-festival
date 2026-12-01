@@ -32,13 +32,16 @@
     <div class="card">
       <h2>Order summary</h2>
       <dl class="kv">
-        <dt>Ticket</dt><dd>{{ $order->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &times; {{ $order->qty }}</dd>
+        <dt>Tickets</dt><dd>{{ Booking::ticketSummary($order) }}</dd>
         <dt>Studio</dt><dd>{{ $order->studio_name }} &middot; starts {{ $order->studio_time }}</dd>
         <dt>Seats</dt><dd>{{ $seatList }}</dd>
         <dt>Date</dt><dd>{{ config('festival.date') }}, {{ config('festival.venue') }}</dd>
         <dt>Name</dt><dd>{{ $order->buyer_name }}</dd>
-        @if ($order->ticket_type === 'PARENTS')<dt>Child</dt><dd>{{ $order->student_name }}@if($order->class_name) ({{ $order->class_name }})@endif</dd>
-        @else<dt>ID Number</dt><dd>{{ $order->id_number }}@if($order->class_name) &middot; {{ $order->class_name }}@endif</dd>@endif
+        @if ($order->student_qty)
+          <dt>Students</dt><dd>@foreach ($tickets as $t)@if ($t->ticket_type === 'STUDENT'){{ $t->holder_name }} <span class="muted">(Year {{ $t->year }})</span>@if (! $loop->last)<br>@endif @endif @endforeach</dd>
+        @else
+          <dt>Child</dt><dd>{{ $order->student_name }}@if($order->class_name) ({{ $order->class_name }})@endif</dd>
+        @endif
         <dt>Email</dt><dd>{{ $order->buyer_email }}</dd>
       </dl>
     </div>
@@ -52,7 +55,7 @@
         <h2>Pay by bank transfer</h2>
         <small>Transfer exactly</small>
         <div class="amount grad-text">{{ Booking::rupiah($order->total_amount) }}</div>
-        <p class="muted small">{{ $order->qty }} &times; {{ Booking::rupiah($order->unit_price) }} + unique code {{ $order->unique_code }}. The unique code helps us match your transfer, so please do not round the amount.</p>
+        <p class="muted small">{{ Booking::priceBreakdown($tickets) }} + unique code {{ $order->unique_code }}. The unique code helps us match your transfer, so please do not round the amount.</p>
         <div class="bank">
           @if (trim($bank) !== '')
             {!! nl2br(e($bank)) !!}
@@ -82,7 +85,7 @@
             <div class="qr">{!! Booking::qrSvg($t->qr_token) !!}</div>
             <b>Seat {{ $t->seat }}</b>
             <small>{{ $order->studio_name }} &middot; {{ $order->studio_time }}</small>
-            <small>{{ $t->holder_name }}</small>
+            <small>{{ $t->ticket_type === 'STUDENT' ? 'Student' : 'Parents' }} &middot; {{ $t->holder_name }}</small>
             @if ($t->status === 'USED')<span class="pill">Checked in</span>@endif
           </div>
         @endforeach

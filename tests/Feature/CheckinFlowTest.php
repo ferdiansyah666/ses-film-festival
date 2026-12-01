@@ -26,8 +26,8 @@ class CheckinFlowTest extends TestCase
     private function ticket(string $seat = 'A5', string $studio = 'Studio 2', bool $paid = true, string $id_number = '2026200302'): string
     {
         $this->withSession(['ticket_access' => true])->post('/tickets/book', [
-            'type' => 'student', 'studio_id' => $this->studio($studio), 'seats' => [$this->seat($seat, $studio)],
-            'buyer_name' => 'Budi Santoso', 'buyer_email' => 'budi@example.com', 'buyer_phone' => '081234567890', 'id_number' => $id_number,
+            'student_qty' => 1, 'parents_qty' => 0, 'studio_id' => $this->studio($studio), 'seats' => [$this->seat($seat, $studio)],
+            'buyer_name' => 'Budi Santoso', 'buyer_email' => 'budi@example.com', 'buyer_phone' => '081234567890', 'students' => [$id_number],
         ])->assertSessionHasNoErrors();
 
         $orderId = DB::table('orders')->latest('id')->value('id');
