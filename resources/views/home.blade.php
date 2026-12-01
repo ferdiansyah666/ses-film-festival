@@ -65,8 +65,8 @@
       <div>
         <div class="eyebrow">About SFF</div>
         <h2>Bringing Learning to Life: The SES Short Film Festival</h2>
-        <p>Our commitment to holistic education and creative expression finds its newest celebration in the inaugural SES Short Film Festival (SFF). Students from Montessori to Secondary level have worked in groups to direct, produce, and star in their own original short films.</p>
-        <p>Rather than a competition, the festival is a joyful community celebration and premiere screening. There are no judges, scores, or winners; every single film is honoured and showcased on the big screen.</p>
+        <p>Our commitment to the arts and creative expression has seen us embark on a bold new adventure: the inaugural SES Film Festival. Students and staff throughout the school have gone above and beyond to create short films that embody our school motto of Open Eyes, Open Minds, Open Hearts.</p>
+        <p>The idea of presenting our students on the big screen has become a reality through countless hours of writing, producing, directing, filming, acting and editing. Our students have learned to work collaboratively while exploring the technical aspects of filmmaking in a hands-on way. Seeing their creations come to life in a real cinema is a once-in-a-lifetime opportunity for everyone involved, and we hope that watching our students on the big screen will be just as memorable for our families and the wider school community.</p>
         <div class="cta" style="justify-content:flex-start">
           <a class="btn sm" href="{{ route('about') }}">Read More</a>
           <a class="btn ghost sm" href="{{ $c['school_url'] }}" target="_blank" rel="noopener">Visit SES Website</a>
