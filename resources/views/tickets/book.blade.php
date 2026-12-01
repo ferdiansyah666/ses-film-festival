@@ -96,12 +96,12 @@
             <label class="field">
               <span>WhatsApp number</span>
               <input type="tel" name="buyer_phone" value="{{ old('buyer_phone') }}" required maxlength="20" placeholder="08xx or +62" autocomplete="tel">
+              <small class="hint">Your QR tickets will be sent here.</small>
               @error('buyer_phone')<small class="err">{{ $message }}</small>@enderror
             </label>
             <label class="field">
               <span>Email</span>
               <input type="email" name="buyer_email" value="{{ old('buyer_email') }}" required maxlength="120" autocomplete="email">
-              <small class="hint">Your QR tickets will be sent here.</small>
               @error('buyer_email')<small class="err">{{ $message }}</small>@enderror
             </label>
           </div>
