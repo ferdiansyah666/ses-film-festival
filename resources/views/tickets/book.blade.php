@@ -27,7 +27,7 @@
           @foreach ([['student_qty', 'Student', $priceStudent, $maxStudents, $studentQty, "For SES students. One ticket per student; choose each name in step 3."],
                      ['parents_qty', 'Parents', $priceParents, $maxParents, $parentsQty, "For parents and family. Up to $maxParents per order."]] as [$name, $label, $price, $max, $val, $desc])
             <div class="qty">
-              <div><b>{{ $label }}</b><em>{{ Booking::rupiah($price) }} / seat</em><small>{{ $desc }}</small></div>
+              <div><b>{{ $label }}</b><em>{{ Booking::rupiah($price) }} / seat</em><small>Price includes popcorn, drink and stixx.<br>{{ $desc }}</small></div>
               <div class="stepper">
                 <button type="button" data-step="-1" aria-label="Fewer {{ $label }} tickets">&minus;</button>
                 <input type="number" name="{{ $name }}" value="{{ $val }}" min="0" max="{{ $max }}" inputmode="numeric" aria-label="{{ $label }} tickets">

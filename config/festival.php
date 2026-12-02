@@ -2,7 +2,7 @@
 
 // Konten landing page. Nanti dipindah ke DB/admin (fase tiket); sementara satu tempat edit.
 return [
-    'title' => 'BIG IDEAS. BIG SCREEN.',
+    'title' => 'OPEN EYES, OPEN MINDS, OPEN HEARTS',
     'tagline' => 'Their imagination comes to life.',
     'date' => 'Tuesday, 8 December 2026',
     'venue' => 'Pakuwon Mall XXI Surabaya',
@@ -15,8 +15,8 @@ return [
     ],
 
     'tickets' => [
-        ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['For SES students', 'Pick your name from the student list', 'One ticket per student', 'Choose your studio and seat']],
-        ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['For parents of SES students', "Pick your child's name from the list", 'Book more than one seat', 'Choose your studio and seat']],
+        ['name' => 'Student', 'price' => 'Rp100.000', 'feat' => false, 'perks' => ['Price includes popcorn, drink and stixx', 'For SES students','Pick your name from the student list', 'One ticket per student', 'Choose your studio and seat']],
+        ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['Price includes popcorn, drink and stixx', 'For parents of SES students',"Pick your child's name from the list", 'Book more than one seat', 'Choose your studio and seat']],
     ],
 
     // Sponsor: logo null = tampil kotak "Logo". Ganti: 'logo' => '/img/sponsors/xxx.webp', 'url' => 'https://...'
@@ -27,7 +27,7 @@ return [
     'faqs' => [
         ['Who can attend the festival?', 'The festival is exclusively for the SES community: SES students and their parents. Booking requires the SES community passkey.'],
         ['When and where is it held?', 'Tuesday, 8 December 2026 at Pakuwon Mall XXI Surabaya. Studio 2 starts at 18:30 and Studio 3 starts at 18:45.'],
-        ['How much are tickets?', 'Student tickets are Rp100.000 and Parents tickets are Rp200.000 per seat.'],
+        ['How much are tickets?', 'Student tickets are Rp100.000 and Parents tickets are Rp200.000 per seat. Prices include popcorn, drink and stixx.'],
         ['How do I book?', 'Click BUY TICKET, enter the SES community passkey, choose your ticket type, studio and seats, fill in your details, then pay by bank transfer and upload your receipt.'],
         ['Does a student need their own ticket?', 'Yes. Each student needs a Student ticket under their own name, chosen from the SES student list, and there is one ticket per student. Parents may book as many Parents tickets as they need.'],
         ['Do I choose which film to watch?', 'No. One ticket is valid for the whole festival evening. You choose your studio and seat, and all films are screened.'],
