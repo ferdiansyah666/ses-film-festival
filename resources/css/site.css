@@ -152,6 +152,7 @@ button.btn{font-family:inherit}
 .logorow{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:32px}
 .logorow a span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8b8fa8}
 .logorow a{display:flex;align-items:center;justify-content:center;width:170px;height:84px;padding:10px;border-radius:14px;background:#fff}
+.logorow a.ondark{background:#14163A;border:1px solid var(--line)}
 
 /* footer */
 footer{position:relative;background:#000;color:var(--mute);padding:64px 0 0}

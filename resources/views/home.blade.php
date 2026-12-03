@@ -102,7 +102,7 @@
     <div class="sec-head"><h2>Sponsorship</h2><p>Proudly supported by our partners and sponsors.</p></div>
     <div class="logorow">
       @foreach ($c['sponsors'] as $sp)
-        <a @if ($sp['url']) href="{{ $sp['url'] }}" rel="noopener" @endif title="{{ $sp['name'] }}">
+        <a @class(['ondark' => $sp['dark'] ?? false]) @if ($sp['url']) href="{{ $sp['url'] }}" rel="noopener" @endif title="{{ $sp['name'] }}">
           @if ($sp['logo'])<img src="{{ $sp['logo'] }}" alt="{{ $sp['name'] }}" style="max-width:100%;max-height:100%">@else<span>Logo</span>@endif
         </a>
       @endforeach

@@ -19,8 +19,13 @@ return [
         ['name' => 'Parents', 'price' => 'Rp200.000', 'feat' => true, 'perks' => ['Price includes popcorn, drink and stixx', 'For parents of SES students',"Pick your child's name from the list", 'Book more than one seat', 'Choose your studio and seat']],
     ],
 
-    // Sponsor: logo null = tampil kotak "Logo". Ganti: 'logo' => '/img/sponsors/xxx.webp', 'url' => 'https://...'
-    'sponsors' => array_map(fn ($i) => ['name' => "Sponsor $i", 'logo' => null, 'url' => null], range(1, 6)),
+    // Sponsor: logo null = tampil kotak "Logo"; url null = tidak bisa diklik; dark = kotak gelap (untuk logo putih).
+    'sponsors' => [
+        ['name' => 'Pure Kids', 'logo' => '/img/sponsors/purekids.webp', 'url' => null],
+        ['name' => 'Nuhayasha Souvenir Custom', 'logo' => '/img/sponsors/nuhayasha.webp', 'url' => null],
+        ['name' => 'Clariskin', 'logo' => '/img/sponsors/clariskin.webp', 'url' => null, 'dark' => true],
+        ['name' => 'Jungle Padel Surabaya', 'logo' => '/img/sponsors/junglepadel.webp', 'url' => null],
+    ],
 
     // Placeholder sampai data 10 film dari SES masuk.
 
