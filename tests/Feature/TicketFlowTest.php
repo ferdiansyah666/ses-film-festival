@@ -79,6 +79,19 @@ class TicketFlowTest extends TestCase
         $this->assertNull($this->seat('K1', 'Studio 3'));
     }
 
+    public function test_nursery_reception_and_year_1_students_are_in_the_roster(): void
+    {
+        $this->assertSame(127, DB::table('students')->count());
+        $this->assertEqualsCanonicalizing(['Nursery' => 10, 'Reception' => 6, 'Year 1' => 10], DB::table('students')->whereIn('year', ['Nursery', 'Reception', 'Year 1'])->groupBy('year')->pluck(DB::raw('COUNT(*)'), 'year')->all());
+
+        $this->book(['students' => ['2026100067']])->assertSessionHasNoErrors(); // Choi Woo Joo, Nursery
+        $this->assertSame('Choi Woo Joo', DB::table('tickets')->value('holder_name'));
+
+        $this->bookParents([$this->seat('B5')], ['child_id_number' => '2024100046'])->assertSessionHasNoErrors(); // Reception
+        $this->assertSame('Reception', DB::table('orders')->latest('id')->value('class_name'));
+        $this->withSession(['ticket_access' => true])->get('/tickets/book')->assertOk()->assertSee('Nursery'); // roster dikirim ke picker nama
+    }
+
     public function test_student_name_and_class_come_from_roster(): void
     {
         $this->book(['buyer_name' => 'Mama Hugo'])->assertSessionHasNoErrors();

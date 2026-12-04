@@ -260,7 +260,7 @@
     const open = on => { list.hidden = !on; input.setAttribute('aria-expanded', on); };
     const choose = s => {
       input.value = s.name; hidden.value = s.id_number; input.setCustomValidity('');
-      info.textContent = `ID Number ${s.id_number} · Year ${s.year}`; info.classList.add('ok');
+      info.textContent = `ID Number ${s.id_number} · ${s.year}`; info.classList.add('ok');
       open(false);
     };
     const mark = () => list.querySelectorAll('[role=option]').forEach((li, i) => {
@@ -276,7 +276,7 @@
         const li = document.createElement('li');
         li.id = list.id + '-' + i; li.setAttribute('role', 'option');
         li.append(Object.assign(document.createElement('b'), { textContent: s.name }),
-                  Object.assign(document.createElement('small'), { textContent: `Year ${s.year} · ID ${s.id_number}` }));
+                  Object.assign(document.createElement('small'), { textContent: `${s.year} · ID ${s.id_number}` }));
         li.addEventListener('mousedown', e => { e.preventDefault(); choose(s); });
         list.append(li);
       });

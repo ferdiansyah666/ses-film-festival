@@ -38,7 +38,7 @@
         <dt>Date</dt><dd>{{ config('festival.date') }}, {{ config('festival.venue') }}</dd>
         <dt>Name</dt><dd>{{ $order->buyer_name }}</dd>
         @if ($order->student_qty)
-          <dt>Students</dt><dd>@foreach ($tickets as $t)@if ($t->ticket_type === 'STUDENT'){{ $t->holder_name }} <span class="muted">(Year {{ $t->year }})</span>@if (! $loop->last)<br>@endif @endif @endforeach</dd>
+          <dt>Students</dt><dd>@foreach ($tickets as $t)@if ($t->ticket_type === 'STUDENT'){{ $t->holder_name }} <span class="muted">({{ $t->year }})</span>@if (! $loop->last)<br>@endif @endif @endforeach</dd>
         @else
           <dt>Child</dt><dd>{{ $order->student_name }}@if($order->class_name) ({{ $order->class_name }})@endif</dd>
         @endif

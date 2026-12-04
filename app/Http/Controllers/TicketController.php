@@ -193,7 +193,7 @@ class TicketController extends Controller
                     'buyer_email' => $data['buyer_email'],
                     'id_number' => $child->id_number,
                     'student_name' => $child->name,
-                    'class_name' => 'Year '.$child->year,
+                    'class_name' => $child->year,
                     'studio_id' => $data['studio_id'],
                     'qty' => $total,
                     'student_qty' => $sq,
