@@ -33,7 +33,7 @@
       <h2>Order summary</h2>
       <dl class="kv">
         <dt>Tickets</dt><dd>{{ Booking::ticketSummary($order) }}</dd>
-        <dt>Studio</dt><dd>{{ $order->studio_name }} &middot; starts {{ $order->studio_time }}</dd>
+        <dt>Studio</dt><dd>{{ $order->studio_name }} &middot; opens {{ $order->studio_time }}</dd>
         <dt>Seats</dt><dd>{{ $seatList }}</dd>
         <dt>Date</dt><dd>{{ config('festival.date') }}, {{ config('festival.venue') }}</dd>
         <dt>Name</dt><dd>{{ $order->buyer_name }}</dd>

@@ -47,7 +47,7 @@
           @foreach ($studios as $s)
             <label class="choice">
               <input type="radio" name="studio_id" value="{{ $s->id }}" @checked($studioId === $s->id)>
-              <span><b>{{ $s->name }}</b><em>Starts {{ $s->starts_at }}</em><small>{{ $s->free }} seats available</small></span>
+              <span><b>{{ $s->name }}</b><em>Opens {{ $s->starts_at }}</em><small>{{ $s->free }} seats available</small></span>
             </label>
           @endforeach
         </div>

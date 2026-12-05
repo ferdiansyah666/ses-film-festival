@@ -20,7 +20,7 @@
   <tr><th>Name</th><td>{{ $order->buyer_name }}</td></tr>
   <tr><th>Email / WhatsApp</th><td>{{ $order->buyer_email }} / {{ $order->buyer_phone }}</td></tr>
   <tr><th>Tickets</th><td>{{ Booking::priceBreakdown($tickets) }}</td></tr>
-  <tr><th>Studio</th><td>{{ $order->studio_name }}, starts {{ $order->studio_time }}</td></tr>
+  <tr><th>Studio</th><td>{{ $order->studio_name }}, opens {{ $order->studio_time }}</td></tr>
   <tr class="tot"><th>Total paid</th><td>{{ Booking::rupiah($order->total_amount) }} (includes unique code {{ $order->unique_code }})</td></tr>
 </table>
 <div class="muted" style="margin-top:6px">Status: PAID by bank transfer.</div>

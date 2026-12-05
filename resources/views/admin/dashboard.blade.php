@@ -83,7 +83,7 @@
       $pc = fn ($n) => round($n / max(1, $s->total) * 100, 2);
     @endphp
     <div class="card">
-      <div class="row"><h2 style="margin:0">{{ $s->name }}</h2><span class="muted small">starts {{ $s->starts_at }}</span></div>
+      <div class="row"><h2 style="margin:0">{{ $s->name }}</h2><span class="muted small">opens {{ $s->starts_at }}</span></div>
       <div class="big" style="margin-top:8px">{{ $sold }}<span class="muted small" style="font-weight:400"> / {{ $s->total }} seats sold</span></div>
       <div class="prog">
         <span style="width:{{ $pc($sold) }}%;background:var(--ok)"></span>

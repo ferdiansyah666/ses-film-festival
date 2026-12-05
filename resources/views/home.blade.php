@@ -63,17 +63,10 @@
   <div class="wrap">
     <div class="about">
       <div class="snack-pic">
-        <img src="/img/snack-combo.webp" alt="Snack combo: popcorn, soft drink and Stixx" width="1112" height="922" loading="lazy">
+        <img src="/img/snack-combo.webp" alt="Popcorn, soft drink and Stixx" width="1112" height="922" loading="lazy">
       </div>
       <div>
-        <div class="eyebrow">Included with every ticket</div>
-        <h2>Your Snack Combo</h2>
-        <p>Every Student and Parents ticket comes with a snack combo to enjoy during the screening.</p>
-        <ul class="combo">
-          <li><b>01</b>Popcorn Salt Kids</li>
-          <li><b>02</b>Softdrink Kids</li>
-          <li><b>03</b>Stixx</li>
-        </ul>
+        <h2>Snacks and beverages included with every ticket</h2>
       </div>
     </div>
   </div>
