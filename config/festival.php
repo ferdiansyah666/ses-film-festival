@@ -6,7 +6,7 @@ return [
     'tagline' => 'Their imagination comes to life.',
     'date' => 'Tuesday, 8 December 2026',
     'venue' => 'Pakuwon Mall XXI Surabaya',
-    'studios' => 'Both studios open at 18:15',
+    'studios' => 'Both studios open at 18:00',
 
     'school_url' => 'https://www.surabayaeuropeanschool.com/',
 
@@ -31,7 +31,7 @@ return [
 
     'faqs' => [
         ['Who can attend the festival?', 'The festival is exclusively for the SES community: SES students and their parents. Booking requires the SES community passkey.'],
-        ['When and where is it held?', 'Tuesday, 8 December 2026 at Pakuwon Mall XXI Surabaya. Both studios open at 18:15.'],
+        ['When and where is it held?', 'Tuesday, 8 December 2026 at Pakuwon Mall XXI Surabaya. Both studios open at 18:00.'],
         ['How much are tickets?', 'Student tickets are Rp100.000 and Parents tickets are Rp200.000 per seat. Prices include popcorn, drink and stixx.'],
         ['How do I book?', 'Click BUY TICKET, enter the SES community passkey, choose your ticket type, studio and seats, fill in your details, then pay by bank transfer and upload your receipt.'],
         ['Does a student need their own ticket?', 'Yes. Each student needs a Student ticket under their own name, chosen from the SES student list, and there is one ticket per student. Parents may book as many Parents tickets as they need.'],
