@@ -25,6 +25,9 @@ return [
         ['name' => 'Nuhayasha Souvenir Custom', 'logo' => '/img/sponsors/nuhayasha.webp', 'url' => null],
         ['name' => 'Clariskin', 'logo' => '/img/sponsors/clariskin.webp', 'url' => null, 'dark' => true],
         ['name' => 'Jungle Padel Surabaya', 'logo' => '/img/sponsors/junglepadel.webp', 'url' => null],
+        ['name' => 'Bless Art', 'logo' => '/img/sponsors/blessart.webp', 'url' => null],
+        ['name' => 'Kudo Toys', 'logo' => '/img/sponsors/kudotoys.webp', 'url' => null],
+        ['name' => 'Ladang Lima', 'logo' => '/img/sponsors/ladanglima.webp', 'url' => null, 'dark' => true],
     ],
 
     // Placeholder sampai data 10 film dari SES masuk.
