@@ -28,6 +28,7 @@ return [
         ['name' => 'Jungle Padel Surabaya', 'logo' => '/img/sponsors/junglepadel.webp', 'url' => null],
         ['name' => 'Bless Art', 'logo' => '/img/sponsors/blessart.webp', 'url' => null],
         ['name' => 'Kudo Toys', 'logo' => '/img/sponsors/kudotoys.webp', 'url' => null],
+        ['name' => 'Shifoo Eatery & Pastry', 'logo' => '/img/sponsors/shifoo.webp', 'url' => null],
     ],
 
     // Placeholder sampai data 10 film dari SES masuk.
