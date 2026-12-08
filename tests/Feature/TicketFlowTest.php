@@ -81,7 +81,8 @@ class TicketFlowTest extends TestCase
 
     public function test_nursery_reception_and_year_1_students_are_in_the_roster(): void
     {
-        $this->assertSame(127, DB::table('students')->count());
+        $this->assertSame(128, DB::table('students')->count());
+        $this->assertSame('Year 3', DB::table('students')->where('name', 'Guinevere van Eijden')->value('year'));
         $this->assertEqualsCanonicalizing(['Nursery' => 10, 'Reception' => 6, 'Year 1' => 10], DB::table('students')->whereIn('year', ['Nursery', 'Reception', 'Year 1'])->groupBy('year')->pluck(DB::raw('COUNT(*)'), 'year')->all());
 
         $this->book(['students' => ['2026100067']])->assertSessionHasNoErrors(); // Choi Woo Joo, Nursery
