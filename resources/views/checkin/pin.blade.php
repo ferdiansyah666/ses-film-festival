@@ -18,7 +18,7 @@
   <h1>Check-in SFF</h1>
   @if ($enabled)
     <p>Enter the scanner PIN from the committee.</p>
-    <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="off" required autofocus maxlength="30"></label>
+    <label>PIN<input type="password" name="pin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus maxlength="30"></label>
     @error('pin')<p class="err">{{ $message }}</p>@enderror
     <button class="btn" type="submit" style="margin-top:12px;width:100%">Unlock</button>
   @else
